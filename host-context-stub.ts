@@ -8,20 +8,24 @@ const context: IRemoteComponentContext = {
   theme: Theme.Default,
   clientId: '',
   logger: {
-    error(errorOrmessageTemplate: Error | string, messageTemplateOrArgs?: string | string[], ...args: string[]) {
+    error(
+      errorOrmessageTemplate: Error | string,
+      messageTemplateOrArgs?: string | string[],
+      ...args: string[]
+    ) {
       console.error(errorOrmessageTemplate, messageTemplateOrArgs, args);
     },
-    warning(messageTemplate: string, ...args: string[]){
+    warning(messageTemplate: string, ...args: string[]) {
       console.warn(messageTemplate, args);
     },
     info(messageTemplate: string, ...args: string[]) {
       console.log(messageTemplate, args);
     },
-    debug(messageTemplate: string, ...args: string[]){
+    debug(messageTemplate: string, ...args: string[]) {
       console.log(messageTemplate, args);
     }
   } as unknown as ILogger,
-  moduleLicenses: [ 
+  moduleLicenses: [
     { name: 'module1', version: '1.0' },
     { name: 'module2', version: '1.0' }
   ]

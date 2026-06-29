@@ -3,7 +3,7 @@ import { IEntity, IRemoteComponentCardApi } from '@directum/sungero-remote-compo
 /** Заглушка API для отладки в режиме standalone. */
 class HostStubApi implements IRemoteComponentCardApi {
   public executeAction(actionName: string): Promise<void> {
-    console.log(`Action ${actionName} executed.`)
+    console.log(`Action ${actionName} executed.`);
     return Promise.resolve();
   }
 
@@ -16,15 +16,28 @@ class HostStubApi implements IRemoteComponentCardApi {
       Id: 1,
       DisplayValue: 'Test Entity',
       PerformedWorkDetails: [
-        { Id: 42, DisplayValue: 'Child Entity', Title: 'Work', JobKind: 1, Duration: 8, Comment: 'Работал' },
-        { Id: 43, DisplayValue: 'Child Entity', Title: 'Work', JobKind: 1, Duration: 5, Comment: 'Работал' }
+        {
+          Id: 42,
+          DisplayValue: 'Child Entity',
+          Title: 'Work',
+          JobKind: 1,
+          Duration: 8,
+          Comment: 'Работал'
+        },
+        {
+          Id: 43,
+          DisplayValue: 'Child Entity',
+          Title: 'Work',
+          JobKind: 1,
+          Duration: 5,
+          Comment: 'Работал'
+        }
       ]
     } as unknown as T;
   }
 
-  public onControlUpdate?: (() => void);
+  public onControlUpdate?: () => void;
 }
-  
+
 const api: IRemoteComponentCardApi = new HostStubApi();
 export default api;
-  

@@ -15,15 +15,14 @@ const DEFAULT_THEME_ICON = '☀';
 const NIGHT_THEME_ICON = '☾';
 
 const StringControlView: React.FC<IProps> = ({ label, value, onChange, theme, isEnabled }) => {
-  const [ editorValue, setEditorValue ] = React.useState(value ?? '');
+  const [editorValue, setEditorValue] = React.useState(value ?? '');
 
-  React.useEffect(() => setEditorValue(value ?? ''), [ value ]);
+  React.useEffect(() => setEditorValue(value ?? ''), [value]);
 
   const handleBlur = React.useCallback(() => {
-    if (editorValue !== value)
-      onChange(editorValue);
-  }, [ onChange, value, editorValue ]);
-  
+    if (editorValue !== value) onChange(editorValue);
+  }, [onChange, value, editorValue]);
+
   const icon = theme === Theme.Default ? DEFAULT_THEME_ICON : NIGHT_THEME_ICON;
 
   const labelClassName = `string-control__label${!isEnabled ? ' string-control__label_disabled' : ''}`;
@@ -31,7 +30,9 @@ const StringControlView: React.FC<IProps> = ({ label, value, onChange, theme, is
 
   return (
     <div className='string-control'>
-      <span className={labelClassName}>{icon} {label}</span>
+      <span className={labelClassName}>
+        {icon} {label}
+      </span>
       <input
         className={inputClassName}
         type='text'
@@ -43,5 +44,5 @@ const StringControlView: React.FC<IProps> = ({ label, value, onChange, theme, is
     </div>
   );
 };
-  
+
 export default StringControlView;

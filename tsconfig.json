@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "es5",
-    "lib": [
-      "es6",
-      "dom",
-      "es2016.array.include"
-    ],
+    "lib": ["es6", "dom", "es2016.array.include"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -20,18 +16,7 @@
     "noEmit": true,
     "jsx": "react-jsx"
   },
-  "exclude": [
-    "dist",
-    "locales",
-    "images",
-    "node_modules",
-    "etc"
-  ],
-  "include": [
-    "./src/**/*",
-  ],
-  "types": [
-    "node",
-    "webpack-env"
-  ]
+  "exclude": ["dist", "locales", "images", "node_modules", "etc"],
+  "include": ["./src/**/*"],
+  "types": ["node", "webpack-env"]
 }

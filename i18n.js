@@ -1,7 +1,7 @@
-import i18n from 'i18next'
-import Backend from 'i18next-http-backend'
-import LanguageDetector from 'i18next-browser-languagedetector'
-import {initReactI18next} from 'react-i18next'
+import i18n from 'i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+import Backend from 'i18next-http-backend';
+import { initReactI18next } from 'react-i18next';
 
 import localesEN from './locales/common.en.json';
 import localesRU from './locales/common.ru.json';
@@ -25,11 +25,11 @@ if (!i18nInstance) {
     .use(initReactI18next)
     .init({
       resources,
-      debug: true,    
+      debug: true,
       fallbackLng: 'en',
-      supportedLngs: [ 'en', 'ru', 'en-US', 'ru-RU' ],    
+      supportedLngs: ['en', 'ru', 'en-US', 'ru-RU'],
       initImmediate: false
-    })  
+    });
 }
 
 export default i18nInstance;

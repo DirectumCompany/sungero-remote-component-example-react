@@ -28,7 +28,7 @@
 
 .string-control__input:focus {
   border-color: var(--theme_focused-editor-border-color);
-  border-width: 2px; 
+  border-width: 2px;
   outline: none;
 }
 
