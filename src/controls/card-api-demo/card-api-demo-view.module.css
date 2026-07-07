@@ -1,5 +1,11 @@
 .root {
-  padding: 12px;
+  --card-demo-padding: 12px;
+  --card-demo-gap: 8px;
+  --card-demo-code-font: Consolas, 'Courier New', monospace;
+  --card-demo-border-radius: 3px;
+  --card-demo-disabled-opacity: 0.5;
+
+  padding: var(--card-demo-padding);
   overflow-y: auto;
   height: 100%;
   box-sizing: border-box;
@@ -8,7 +14,7 @@
 }
 
 .section {
-  padding: 12px;
+  padding: var(--card-demo-padding);
   border: 1px solid var(--theme_border-color-dark);
   border-radius: 4px;
   min-width: 0;
@@ -45,11 +51,11 @@
 .code {
   margin: 0 0 10px 0;
   padding: 8px 12px;
-  font-family: Consolas, 'Courier New', monospace;
+  font-family: var(--card-demo-code-font);
   font-size: var(--theme_font-size-xs);
   background-color: var(--theme_hover);
   color: var(--theme_text-primary);
-  border-radius: 3px;
+  border-radius: var(--card-demo-border-radius);
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
@@ -58,7 +64,7 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--card-demo-gap);
 }
 
 .subheader {
@@ -105,7 +111,7 @@
 
 .actions {
   display: flex;
-  gap: 8px;
+  gap: var(--card-demo-gap);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -113,7 +119,7 @@
 .button {
   padding: 5px 12px;
   border: 1px solid var(--theme_button-border-color);
-  border-radius: 3px;
+  border-radius: var(--card-demo-border-radius);
   background-color: var(--theme_button-background);
   color: var(--theme_text-primary);
   font-family: var(--theme_font-family);
@@ -126,19 +132,19 @@
 }
 
 .button:disabled {
-  opacity: 0.5;
+  opacity: var(--card-demo-disabled-opacity);
   cursor: default;
 }
 
 .buttonDisabled {
-  opacity: 0.5;
+  opacity: var(--card-demo-disabled-opacity);
   cursor: default;
 }
 
 .field {
   padding: 4px 6px;
   border: 1px solid var(--theme_border-color-dark);
-  border-radius: 3px;
+  border-radius: var(--card-demo-border-radius);
   background-color: transparent;
   color: var(--theme_text-primary);
   font-family: var(--theme_font-family);
@@ -153,7 +159,7 @@
 }
 
 .field:disabled {
-  opacity: 0.5;
+  opacity: var(--card-demo-disabled-opacity);
 }
 
 .fieldLabel {
@@ -166,7 +172,7 @@
 .badge {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: 3px;
+  border-radius: var(--card-demo-border-radius);
   font-family: var(--theme_font-family);
   font-size: var(--theme_font-size-m);
 }
