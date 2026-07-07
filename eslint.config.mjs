@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import checkFilePlugin from 'eslint-plugin-check-file';
 import prettier from 'eslint-config-prettier';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
@@ -25,12 +26,26 @@ export default tseslint.config(
   {
     plugins: {
       'react': reactPlugin,
-      'react-hooks': reactHooksPlugin
+      'react-hooks': reactHooksPlugin,
+      'check-file': checkFilePlugin
     },
     rules: {
       'react/jsx-uses-react': 'off',
       'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn'
+      'react-hooks/exhaustive-deps': 'warn',
+      'check-file/filename-naming-convention': [
+        'error',
+        {
+          'src/**/*.{ts,tsx}': 'KEBAB_CASE'
+        },
+        { ignoreMiddleExtensions: true }
+      ],
+      'check-file/folder-naming-convention': [
+        'error',
+        {
+          'src/**/': 'KEBAB_CASE'
+        }
+      ]
     }
   },
   prettier

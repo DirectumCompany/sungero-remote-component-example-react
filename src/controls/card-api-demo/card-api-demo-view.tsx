@@ -13,6 +13,7 @@ import ExecuteActionSection from './sections/execute-action-section';
 import InfoSection from './sections/info-section';
 import LockInfoSection from './sections/lock-info-section';
 import LoggerSection from './sections/logger-section';
+import UiDemoSection from './sections/ui-demo-section';
 import SettingsSection from './sections/settings-section';
 import StateSection from './sections/state-section';
 import UpdateSection from './sections/update-section';
@@ -95,6 +96,7 @@ const CardApiDemoView: React.FC<IViewProps> = ({
         onExecuteAction={onExecuteAction}
       />
       <UpdateSection updateCount={updateCount} lastUpdateTime={lastUpdateTime} />
+      <UiDemoSection />
     </div>
   </div>
 );

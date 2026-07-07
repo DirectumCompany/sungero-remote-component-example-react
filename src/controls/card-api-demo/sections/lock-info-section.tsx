@@ -3,8 +3,8 @@ import { ILockInfo } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
 import styles from '../card-api-demo-view.module.css';
-import KeyValueRow from '../shared/KeyValueRow';
-import Section from '../shared/Section';
+import KeyValueRow from '../shared/key-value-row';
+import Section from '../shared/section';
 
 interface IProps {
   lockInfo: ILockInfo | null;

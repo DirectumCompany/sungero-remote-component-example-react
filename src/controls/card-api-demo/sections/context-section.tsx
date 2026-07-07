@@ -3,8 +3,8 @@ import { IRemoteComponentContext, Theme } from '@directum/sungero-remote-compone
 import { useTranslation } from 'react-i18next';
 
 import styles from '../card-api-demo-view.module.css';
-import KeyValueRow from '../shared/KeyValueRow';
-import Section from '../shared/Section';
+import KeyValueRow from '../shared/key-value-row';
+import Section from '../shared/section';
 
 interface IProps {
   context: IRemoteComponentContext;

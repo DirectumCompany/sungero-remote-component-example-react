@@ -63,6 +63,12 @@
       "onControlUpdate": {
         "title": "onControlUpdate",
         "hint": "Колбек, вызываемый хостом при изменении карточки. Контрол должен обновить сущность и контекст."
+      },
+      "ui": {
+        "title": "Модалы, тултипы, тосты",
+        "hint": "Модал: Portal + фокус. Тултип: getBoundingClientRect + Portal + scroll-слежение. Тосты: Portal-стек с автоудалением.",
+        "tooltipText": "Это тултип, отрендеренный через Portal. Он отслеживает позицию триггера при resize и scroll.",
+        "toastText": "{{type}}-уведомление: Portal + автоудаление через 4 сек"
       }
     },
     "labels": {
@@ -92,7 +98,12 @@
       "loadSettings": "Загрузить настройки",
       "loading": "Загрузка...",
       "changeProperty": "Изменить",
-      "executeAction": "Выполнить"
+      "executeAction": "Выполнить",
+      "openModal": "Открыть модальное окно",
+      "showTooltip": "Показать тултип",
+      "toastInfo": "Info тост",
+      "toastSuccess": "Success тост",
+      "toastError": "Error тост"
     },
     "placeholders": {
       "actionName": "например, Save"
@@ -109,6 +120,15 @@
       "yes": "да",
       "no": "нет",
       "empty": "пусто"
+    },
+    "modal": {
+      "title": "Демо-окно",
+      "portal": "Это окно отрендерено через Portal в document.body — его нет в DOM-дереве контрола.",
+      "cssModules": "Все классы взяты из CSS Modules — они хешированы и не конфликтуют с хостом.",
+      "theme": "Цвета и шрифты используют переменные --theme_* хоста — окно наследует тему.",
+      "escape": "При открытии блокируется прокрутка body и ловится клавиша Escape.",
+      "focus": "При закрытии фокус возвращается на элемент, который был активен до открытия.",
+      "stopPropagation": "stopPropagation на контенте предотвращает закрытие при клике внутри окна."
     }
   }
 }

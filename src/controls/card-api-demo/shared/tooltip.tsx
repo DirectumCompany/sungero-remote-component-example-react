@@ -1,0 +1,80 @@
+import React from 'react';
+import { createPortal } from 'react-dom';
+
+import styles from '../card-api-demo-view.module.css';
+
+interface IProps {
+  content: string;
+  children: React.ReactNode;
+}
+
+const Tooltip: React.FC<IProps> = ({ content, children }) => {
+  const triggerRef = React.useRef<HTMLSpanElement>(null);
+  const tooltipRef = React.useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = React.useState(false);
+  const [position, setPosition] = React.useState({ top: 0, left: 0 });
+
+  const updatePosition = React.useCallback(() => {
+    if (!triggerRef.current || !tooltipRef.current) return;
+    const rect = triggerRef.current.getBoundingClientRect();
+    const tooltipHeight = tooltipRef.current.offsetHeight;
+    setPosition({
+      top: rect.top - tooltipHeight - 6,
+      left: rect.left + rect.width / 2
+    });
+  }, []);
+
+  React.useEffect(() => {
+    if (!visible) return;
+    const raf = requestAnimationFrame(updatePosition);
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', updatePosition, true);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', updatePosition, true);
+    };
+  }, [visible, updatePosition]);
+
+  const show = React.useCallback(() => {
+    setVisible(true);
+  }, []);
+
+  const hide = React.useCallback(() => {
+    setVisible(false);
+  }, []);
+
+  return (
+    <>
+      <span
+        ref={triggerRef}
+        className={styles.tooltipTrigger}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
+      >
+        {children}
+      </span>
+      {visible &&
+        createPortal(
+          <div
+            ref={tooltipRef}
+            className={styles.tooltip}
+            style={{
+              position: 'fixed',
+              top: `${position.top}px`,
+              left: `${position.left}px`,
+              transform: 'translateX(-50%)'
+            }}
+            role='tooltip'
+          >
+            {content}
+          </div>,
+          document.body
+        )}
+    </>
+  );
+};
+
+export default Tooltip;

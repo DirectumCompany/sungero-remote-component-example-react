@@ -63,6 +63,12 @@
       "onControlUpdate": {
         "title": "onControlUpdate",
         "hint": "Callback invoked by the host when the card changes. The control must update the entity and context."
+      },
+      "ui": {
+        "title": "Modals, tooltips, toasts",
+        "hint": "Modal: Portal + focus. Tooltip: getBoundingClientRect + Portal + scroll tracking. Toasts: Portal stack with auto-dismiss.",
+        "tooltipText": "This is a tooltip rendered via Portal. It tracks trigger position on resize and scroll.",
+        "toastText": "{{type}} notification: Portal + auto-dismiss in 4 sec"
       }
     },
     "labels": {
@@ -92,7 +98,12 @@
       "loadSettings": "Load settings",
       "loading": "Loading...",
       "changeProperty": "Change",
-      "executeAction": "Execute"
+      "executeAction": "Execute",
+      "openModal": "Open modal",
+      "showTooltip": "Show tooltip",
+      "toastInfo": "Info toast",
+      "toastSuccess": "Success toast",
+      "toastError": "Error toast"
     },
     "placeholders": {
       "actionName": "e.g. Save"
@@ -109,6 +120,15 @@
       "yes": "yes",
       "no": "no",
       "empty": "empty"
+    },
+    "modal": {
+      "title": "Demo window",
+      "portal": "This window is rendered via Portal to document.body — it is not in the control's DOM tree.",
+      "cssModules": "All classes come from CSS Modules — they are hashed and do not conflict with the host.",
+      "theme": "Colors and fonts use the host's --theme_* variables — the window inherits the host theme.",
+      "escape": "When opened: body scroll is locked, Escape key closes the window.",
+      "focus": "When closed: focus returns to the element that was active before opening.",
+      "stopPropagation": "stopPropagation on content prevents closing when clicking inside the window."
     }
   }
 }

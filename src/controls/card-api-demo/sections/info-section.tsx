@@ -3,7 +3,7 @@ import { IEntityInfo } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
 import styles from '../card-api-demo-view.module.css';
-import Section from '../shared/Section';
+import Section from '../shared/section';
 
 interface IProps {
   entityInfo: IEntityInfo;
