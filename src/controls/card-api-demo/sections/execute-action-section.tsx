@@ -46,7 +46,7 @@ if (api.canExecuteAction('Save')) {
         <button
           className={styles.button}
           onClick={onExecuteAction}
-          disabled={!actionName || actionStatus === 'pending'}
+          disabled={!actionName || actionStatus === 'pending' || canExecute === false}
         >
           {t('cardApiDemo.buttons.executeAction')}
         </button>

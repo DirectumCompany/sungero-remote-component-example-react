@@ -11,6 +11,7 @@
   padding: 12px;
   border: 1px solid var(--theme_border-color-dark);
   border-radius: 4px;
+  min-width: 0;
 }
 
 .grid {
@@ -19,7 +20,7 @@
   gap: 16px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -174,7 +175,10 @@
   font-family: var(--theme_font-family);
   font-size: var(--theme_font-size-xl);
   font-weight: var(--theme_font-weight-bold);
-  color: var(--theme_primary);
+  color: var(--theme_text-primary);
+  background: var(--theme_hover);
+  padding: 2px 10px;
+  border-radius: 4px;
 }
 
 .empty {
@@ -186,14 +190,8 @@
 
 .licenseGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 2px 12px;
-}
-
-@media (min-width: 900px) {
-  .licenseGrid {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
 }
 
 .licenseItem {
@@ -215,5 +213,4 @@
   font-family: var(--theme_font-family);
   font-size: var(--theme_font-size-xs);
   color: var(--theme_text-secondary);
-  flex-shrink: 0;
 }

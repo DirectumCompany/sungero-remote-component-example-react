@@ -114,6 +114,10 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
 
   const handleExecuteAction = React.useCallback(async () => {
     if (!actionName) return;
+    if (!api.canExecuteAction(actionName)) {
+      setActionStatus('error');
+      return;
+    }
     setActionStatus('pending');
     try {
       await api.executeAction(actionName);
