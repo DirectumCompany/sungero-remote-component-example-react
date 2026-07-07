@@ -1,0 +1,34 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import styles from '../card-api-demo-view.module.css';
+import KeyValueRow from '../shared/KeyValueRow';
+import Section from '../shared/Section';
+
+interface IProps {
+  entityId: number;
+  entityDisplayValue: string;
+}
+
+const EntitySection: React.FC<IProps> = ({ entityId, entityDisplayValue }) => {
+  const { t } = useTranslation();
+
+  return (
+    <Section
+      title={t('cardApiDemo.sections.getEntity.title')}
+      hint={t('cardApiDemo.sections.getEntity.hint')}
+      code={`// api.getEntity<T extends IEntity>(): T
+const entity = api.getEntity<IMyEntity>();
+const { Id, DisplayValue } = entity;`}
+    >
+      <table className={styles.table}>
+        <tbody>
+          <KeyValueRow label="Id" value={entityId} />
+          <KeyValueRow label="DisplayValue" value={entityDisplayValue} />
+        </tbody>
+      </table>
+    </Section>
+  );
+};
+
+export default EntitySection;

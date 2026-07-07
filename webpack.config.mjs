@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const { dependencies } = require('./package.json');
 const manifest = require('./component.manifest');
 const { ModuleFederationPlugin } = require('webpack').container;
+const path = require('path');
 
 export default (env, argv) => {
   const devMode = argv.mode === 'development';
@@ -23,7 +24,7 @@ export default (env, argv) => {
     },
     devtool: devMode ? 'eval-source-map' : 'nosources-source-map',
     output: {
-      //  path: path.resolve('D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/Sungero.MySuperSolution.Components/MarkedCountV1'),
+      path: path.resolve('D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/Sungero.MySuperSolution.Components/DemoComponent'),
       publicPath: '',
       clean: true,
       filename: devMode

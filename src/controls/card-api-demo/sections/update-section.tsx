@@ -1,0 +1,43 @@
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import styles from '../card-api-demo-view.module.css';
+import KeyValueRow from '../shared/KeyValueRow';
+import Section from '../shared/Section';
+
+interface IProps {
+  updateCount: number;
+  lastUpdateTime: string | null;
+}
+
+const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
+  const { t } = useTranslation();
+
+  return (
+    <Section
+      title={t('cardApiDemo.sections.onControlUpdate.title')}
+      hint={t('cardApiDemo.sections.onControlUpdate.hint')}
+      code={`// api.onControlUpdate: ControlUpdateHandler
+api.onControlUpdate = (updatedContext) => {
+  const entity = api.getEntity<IMyEntity>();
+  setEntity(entity);
+  setContext(updatedContext);
+};`}
+    >
+      <table className={styles.table}>
+        <tbody>
+          <KeyValueRow
+            label={t('cardApiDemo.labels.updateCount')}
+            value={<span className={styles.counter}>{updateCount}</span>}
+          />
+          <KeyValueRow
+            label={t('cardApiDemo.labels.lastUpdate')}
+            value={lastUpdateTime ?? t('cardApiDemo.values.notYet')}
+          />
+        </tbody>
+      </table>
+    </Section>
+  );
+};
+
+export default UpdateSection;
