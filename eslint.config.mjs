@@ -1,8 +1,8 @@
 import js from '@eslint/js';
-import tseslint from 'typescript-eslint';
+import prettier from 'eslint-config-prettier';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
-import prettier from 'eslint-config-prettier';
+import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
@@ -15,21 +15,23 @@ export default tseslint.config(
       'images/**',
       '*.js',
       '*.ts',
+      '*.mjs',
       'webpack.config.mjs',
-    ],
+      'public-path.js'
+    ]
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
     plugins: {
-      react: reactPlugin,
-      'react-hooks': reactHooksPlugin,
+      'react': reactPlugin,
+      'react-hooks': reactHooksPlugin
     },
     rules: {
       'react/jsx-uses-react': 'off',
       'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
-    },
+      'react-hooks/exhaustive-deps': 'warn'
+    }
   },
-  prettier,
+  prettier
 );

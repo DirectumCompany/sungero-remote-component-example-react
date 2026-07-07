@@ -1,0 +1,154 @@
+import React from 'react';
+import {
+  ControlUpdateHandler,
+  IEntity,
+  IRemoteComponentCardApi,
+  IRemoteComponentContext,
+  IRemoteControlInfo
+} from '@directum/sungero-remote-component-types';
+import { useTranslation } from 'react-i18next';
+
+import '../../../i18n';
+
+import CardApiDemoView from './card-api-demo-view';
+
+const DEFAULT_CULTURE = 'en';
+
+interface IEntityWithProperties extends IEntity {
+  [property: string]: unknown;
+}
+
+interface IProps {
+  initialContext: IRemoteComponentContext;
+  api: IRemoteComponentCardApi;
+  controlInfo: IRemoteControlInfo;
+}
+
+const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => {
+  const [context, setContext] = React.useState(initialContext);
+  const [entity, setEntity] = React.useState<IEntityWithProperties>(
+    () => api.getEntity<IEntityWithProperties>()
+  );
+
+  const currentCulture = context.currentCulture ?? DEFAULT_CULTURE;
+  const { i18n } = useTranslation();
+  React.useEffect(() => {
+    i18n.changeLanguage(currentCulture);
+  }, [currentCulture, i18n]);
+
+  const [updateCount, setUpdateCount] = React.useState(0);
+  const [lastUpdateTime, setLastUpdateTime] = React.useState<string | null>(null);
+
+  const handleControlUpdate: ControlUpdateHandler = React.useCallback(
+    updatedContext => {
+      setEntity(api.getEntity<IEntityWithProperties>());
+      setContext(updatedContext);
+      setUpdateCount(c => c + 1);
+      setLastUpdateTime(new Date().toLocaleTimeString());
+    },
+    [api]
+  );
+  api.onControlUpdate = handleControlUpdate;
+
+  const [logCount, setLogCount] = React.useState({ info: 0, warn: 0, error: 0 });
+  const handleLog = React.useCallback(
+    (level: 'info' | 'warn' | 'error') => {
+      const message = `CardApiDemo: test ${level} message at ${new Date().toISOString()}`;
+      if (level === 'error') {
+        context.logger.error(new Error(message), message);
+      } else if (level === 'warn') {
+        context.logger.warning(message);
+      } else {
+        context.logger.info(message);
+      }
+      setLogCount(c => ({ ...c, [level]: c[level] + 1 }));
+    },
+    [context.logger]
+  );
+
+  const [settings, setSettings] = React.useState<Record<string, string> | null>(null);
+  const [settingsLoading, setSettingsLoading] = React.useState(false);
+  const handleLoadSettings = React.useCallback(async () => {
+    setSettingsLoading(true);
+    try {
+      const result = await api.getSettings();
+      setSettings(result);
+    } finally {
+      setSettingsLoading(false);
+    }
+  }, [api]);
+
+  const propertyName = controlInfo.propertyName ?? entity.Info.properties[0]?.name ?? 'Subject';
+  const propertyState = entity.State.Properties?.find(p => p.Name === propertyName);
+  const isLocked =
+    entity.LockInfo &&
+    entity.LockInfo.IsLocked &&
+    (!entity.LockInfo.IsLockedByMe || !entity.LockInfo.IsLockedHere);
+  const isPropertyEnabled = (propertyState?.IsEnabled ?? true) && !isLocked;
+
+  const [propertyValue, setPropertyValue] = React.useState(
+    () => (entity[propertyName] as string | undefined) ?? ''
+  );
+  React.useEffect(() => {
+    setPropertyValue((entity[propertyName] as string | undefined) ?? '');
+  }, [entity, propertyName]);
+
+  const handleChangeProperty = React.useCallback(
+    async (newValue: string) => {
+      await entity.changeProperty(propertyName, newValue);
+      setPropertyValue(newValue);
+    },
+    [entity, propertyName]
+  );
+
+  const [actionName, setActionName] = React.useState('');
+  const [actionStatus, setActionStatus] = React.useState<
+    'idle' | 'pending' | 'success' | 'error'
+  >('idle');
+  const canExecute = actionName ? api.canExecuteAction(actionName) : null;
+
+  const handleActionNameChange = React.useCallback((name: string) => {
+    setActionName(name);
+    setActionStatus('idle');
+  }, []);
+
+  const handleExecuteAction = React.useCallback(async () => {
+    if (!actionName) return;
+    setActionStatus('pending');
+    try {
+      await api.executeAction(actionName);
+      setActionStatus('success');
+    } catch {
+      setActionStatus('error');
+    }
+  }, [api, actionName]);
+
+  return (
+    <CardApiDemoView
+      context={context}
+      logCount={logCount}
+      onLog={handleLog}
+      settings={settings}
+      settingsLoading={settingsLoading}
+      onLoadSettings={handleLoadSettings}
+      entityId={entity.Id}
+      entityDisplayValue={entity.DisplayValue}
+      lockInfo={entity.LockInfo}
+      entityState={entity.State}
+      entityInfo={entity.Info}
+      propertyName={propertyName}
+      propertyValue={propertyValue}
+      isPropertyEnabled={isPropertyEnabled}
+      onChangeProperty={handleChangeProperty}
+      actionName={actionName}
+      onActionNameChange={handleActionNameChange}
+      canExecute={canExecute}
+      actionStatus={actionStatus}
+      onExecuteAction={handleExecuteAction}
+      updateCount={updateCount}
+      lastUpdateTime={lastUpdateTime}
+    />
+  );
+};
+
+export default CardApiDemo;

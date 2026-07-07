@@ -21,5 +21,94 @@
     "summary": {
       "total": "Итого"
     }
+  },
+  "cardApiDemo": {
+    "sections": {
+      "context": {
+        "title": "Контекст",
+        "hint": "Данные из IRemoteComponentContext, переданного хостом при инициализации контрола."
+      },
+      "logger": {
+        "title": "Logger",
+        "hint": "Логирование через context.logger. Сообщения попадают в лог-файл хоста."
+      },
+      "settings": {
+        "title": "getSettings",
+        "hint": "Асинхронное получение настроек компонента через api.getSettings(). Настройки читаются из config.yaml."
+      },
+      "getEntity": {
+        "title": "getEntity",
+        "hint": "Получение сущности карточки через api.getEntity<T>(). Возвращает прокси-объект."
+      },
+      "lockInfo": {
+        "title": "LockInfo",
+        "hint": "Информация о блокировке сущности: entity.LockInfo. Заблокированная не мной сущность недоступна для редактирования."
+      },
+      "state": {
+        "title": "State",
+        "hint": "Состояние сущности: entity.State. Содержит флаг доступности и состояние каждого свойства."
+      },
+      "info": {
+        "title": "Info",
+        "hint": "Метаданные свойств сущности: entity.Info.properties. Имя, тип, отображаемое значение."
+      },
+      "changeProperty": {
+        "title": "changeProperty",
+        "hint": "Изменение свойства через прокси: entity.changeProperty(name, value). С проверкой доступности свойства и блокировки."
+      },
+      "executeAction": {
+        "title": "executeAction / canExecuteAction",
+        "hint": "Выполнение действия сущности. canExecuteAction проверяет доступность перед выполнением."
+      },
+      "onControlUpdate": {
+        "title": "onControlUpdate",
+        "hint": "Колбек, вызываемый хостом при изменении карточки. Контрол должен обновить сущность и контекст."
+      }
+    },
+    "labels": {
+      "userId": "userId",
+      "currentCulture": "currentCulture",
+      "theme": "theme",
+      "clientId": "clientId",
+      "tenant": "tenant",
+      "moduleLicenses": "moduleLicenses",
+      "name": "Имя",
+      "version": "Версия",
+      "type": "Тип",
+      "displayValue": "Отображаемое имя",
+      "properties": "Свойства",
+      "isEnabled": "Доступно",
+      "isRequired": "Обязательно",
+      "isVisible": "Видимо",
+      "actionName": "Имя действия",
+      "status": "Статус",
+      "updateCount": "Счетчик вызовов",
+      "lastUpdate": "Последний вызов"
+    },
+    "buttons": {
+      "logInfo": "Info",
+      "logWarn": "Warn",
+      "logError": "Error",
+      "loadSettings": "Загрузить настройки",
+      "loading": "Загрузка...",
+      "changeProperty": "Изменить",
+      "executeAction": "Выполнить"
+    },
+    "placeholders": {
+      "actionName": "например, Save"
+    },
+    "status": {
+      "idle": "ожидание",
+      "pending": "выполняется...",
+      "success": "успешно",
+      "error": "ошибка"
+    },
+    "values": {
+      "notSet": "не задано",
+      "notYet": "еще не вызывался",
+      "yes": "да",
+      "no": "нет",
+      "empty": "пусто"
+    }
   }
 }

@@ -10,13 +10,12 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
-    "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["node"]
   },
   "exclude": ["dist", "locales", "images", "node_modules", "etc"],
-  "include": ["./src/**/*"],
-  "types": ["node", "webpack-env"]
+  "include": ["src/**/*"]
 }

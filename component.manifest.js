@@ -61,6 +61,19 @@ module.exports = {
         { locale: 'en', name: 'String property editor' },
         { locale: 'ru', name: 'Редактор строкового свойства' }
       ]
+    },
+    {
+      name: 'CardApiDemo',
+      loaders: [
+        {
+          name: 'card-api-demo-card-loader',
+          scope: 'Card'
+        }
+      ],
+      displayNames: [
+        { locale: 'en', name: 'Card API demo' },
+        { locale: 'ru', name: 'Демо Card API' }
+      ]
     }
   ]
 };

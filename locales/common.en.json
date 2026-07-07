@@ -21,5 +21,94 @@
     "summary": {
       "total": "Total"
     }
+  },
+  "cardApiDemo": {
+    "sections": {
+      "context": {
+        "title": "Context",
+        "hint": "Data from IRemoteComponentContext, passed by the host when initializing the control."
+      },
+      "logger": {
+        "title": "Logger",
+        "hint": "Logging via context.logger. Messages are written to the host's log file."
+      },
+      "settings": {
+        "title": "getSettings",
+        "hint": "Asynchronous retrieval of component settings via api.getSettings(). Settings are read from config.yaml."
+      },
+      "getEntity": {
+        "title": "getEntity",
+        "hint": "Retrieving the card entity via api.getEntity<T>(). Returns a proxy object."
+      },
+      "lockInfo": {
+        "title": "LockInfo",
+        "hint": "Entity lock information: entity.LockInfo. An entity locked by another user cannot be edited."
+      },
+      "state": {
+        "title": "State",
+        "hint": "Entity state: entity.State. Contains the enabled flag and the state of each property."
+      },
+      "info": {
+        "title": "Info",
+        "hint": "Entity property metadata: entity.Info.properties. Name, type, display value."
+      },
+      "changeProperty": {
+        "title": "changeProperty",
+        "hint": "Changing a property via proxy: entity.changeProperty(name, value). Checks property availability and lock status."
+      },
+      "executeAction": {
+        "title": "executeAction / canExecuteAction",
+        "hint": "Executing an entity action. canExecuteAction checks availability before execution."
+      },
+      "onControlUpdate": {
+        "title": "onControlUpdate",
+        "hint": "Callback invoked by the host when the card changes. The control must update the entity and context."
+      }
+    },
+    "labels": {
+      "userId": "userId",
+      "currentCulture": "currentCulture",
+      "theme": "theme",
+      "clientId": "clientId",
+      "tenant": "tenant",
+      "moduleLicenses": "moduleLicenses",
+      "name": "Name",
+      "version": "Version",
+      "type": "Type",
+      "displayValue": "Display value",
+      "properties": "Properties",
+      "isEnabled": "Enabled",
+      "isRequired": "Required",
+      "isVisible": "Visible",
+      "actionName": "Action name",
+      "status": "Status",
+      "updateCount": "Call count",
+      "lastUpdate": "Last call"
+    },
+    "buttons": {
+      "logInfo": "Info",
+      "logWarn": "Warn",
+      "logError": "Error",
+      "loadSettings": "Load settings",
+      "loading": "Loading...",
+      "changeProperty": "Change",
+      "executeAction": "Execute"
+    },
+    "placeholders": {
+      "actionName": "e.g. Save"
+    },
+    "status": {
+      "idle": "idle",
+      "pending": "pending...",
+      "success": "success",
+      "error": "error"
+    },
+    "values": {
+      "notSet": "not set",
+      "notYet": "not called yet",
+      "yes": "yes",
+      "no": "no",
+      "empty": "empty"
+    }
   }
 }

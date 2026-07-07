@@ -12,8 +12,7 @@ out/
 .tsconfig.tsbuildinfo
 
 # --- Статика и Конфиги сборки ---
-webpack.config.js
-babel.config.js
+webpack.config.mjs
 
 # --- Окружение и секреты ---
 .env
@@ -26,5 +25,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 coverage/
+
+# --- Блокирующие файлы ---
+package-lock.json
+
+# --- Минифицированные файлы ---
+*.min.js
+*.min.css
 
 README.md

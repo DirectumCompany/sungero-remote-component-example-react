@@ -23,6 +23,7 @@ export default (env, argv) => {
     },
     devtool: devMode ? 'eval-source-map' : 'nosources-source-map',
     output: {
+      //  path: path.resolve('D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/Sungero.MySuperSolution.Components/MarkedCountV1'),
       publicPath: '',
       clean: true,
       filename: devMode
@@ -39,11 +40,22 @@ export default (env, argv) => {
     module: {
       rules: [
         {
-          test: /\.(jpg|png|gif|jpeg)$/,
-          loader: 'url-loader',
+          test: /\.module\.css$/,
+          use: [
+            { loader: standaloneMode ? 'style-loader' : MiniCssExtractPlugin.loader },
+            {
+              loader: 'css-loader',
+              options: {
+                modules: {
+                  localIdentName: devMode ? '[name]__[local]--[hash:base64:5]' : '[hash:base64:8]',
+                },
+              },
+            },
+          ],
         },
         {
           test: /\.css$/,
+          exclude: /\.module\.css$/,
           use: [
             { loader: standaloneMode ? 'style-loader' : MiniCssExtractPlugin.loader },
             { loader: 'css-loader' },
@@ -98,7 +110,7 @@ export default (env, argv) => {
       : [
           new MiniCssExtractPlugin({
             filename: devMode ? 'css/[name].css' : 'css/[name].[contenthash:8].css',
-            // Убрать insert, если требуется поднять приоритет стилей стороннего контрола над стилями веб клиента.
+            // Крайне не рекомендуется убирать эту настройку.
             insert: (linkTag) => document.head.prepend(linkTag),
           }),
           new ModuleFederationPlugin({

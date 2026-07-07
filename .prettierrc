@@ -1,7 +1,7 @@
 {
   "arrowParens": "avoid",
   "bracketSpacing": true,
-  "endOfLine": "crlf",
+  "endOfLine": "auto",
   "bracketSameLine": false,
   "jsxSingleQuote": true,
   "printWidth": 100,
@@ -20,7 +20,7 @@
     "^.(?!.*.module.css$)",
     "^..*.module.css$"
   ],
-  "importOrderTypeScriptVersion": "5.7.3",
+  "importOrderTypeScriptVersion": "5.4.0",
   "plugins": ["@ianvs/prettier-plugin-sort-imports"],
   "overrides": [
     {
