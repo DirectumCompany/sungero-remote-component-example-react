@@ -164,8 +164,46 @@
 }
 
 .buttonDisabled {
-  opacity: var(--card-demo-disabled-opacity);
+  opacity: 0.5;
   cursor: default;
+}
+
+.loggerBlock {
+  padding: 8px 10px;
+  border: 1px solid var(--theme_border-color-dark);
+  border-radius: var(--card-demo-border-radius);
+}
+
+.loggerBlockTitle {
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-xs);
+  color: var(--theme_text-secondary);
+  margin-bottom: 6px;
+}
+
+.errorFallback {
+  padding: 10px;
+  border: 1px solid #c62828;
+  border-radius: var(--card-demo-border-radius);
+  background: rgba(198, 40, 40, 0.08);
+  margin-bottom: 8px;
+}
+
+.errorTitle {
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  font-weight: var(--theme_font-weight-bold);
+  color: #c62828;
+  margin-bottom: 4px;
+}
+
+.errorMessage {
+  font-family: var(--card-demo-code-font);
+  font-size: var(--theme_font-size-xs);
+  color: var(--theme_text-primary);
+  margin: 0 0 8px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .field {

@@ -29,8 +29,8 @@
         "hint": "Data from IRemoteComponentContext, passed by the host when initializing the control."
       },
       "logger": {
-        "title": "Logger",
-        "hint": "Logging via context.logger. Messages are written to the host's log file."
+        "title": "Logging",
+        "hint": "Logging via context.logger. Messages are written to the host's unified log, accessible to the admin."
       },
       "settings": {
         "title": "getSettings",
@@ -69,6 +69,10 @@
         "hint": "Modal: Portal + focus. Tooltip: getBoundingClientRect + Portal + scroll tracking. Toasts: Portal stack with auto-dismiss.",
         "tooltipText": "This is a tooltip rendered via Portal. It tracks trigger position on resize and scroll.",
         "toastText": "{{type}} notification: Portal + auto-dismiss in 4 sec"
+      },
+      "errorHandling": {
+        "title": "Error handling",
+        "hint": "ErrorBoundary for render errors. Async errors require try/catch + context.logger.error(). All errors must be logged."
       }
     },
     "advice": {
@@ -82,7 +86,8 @@
       "changeProperty": "Only `entity.changeProperty(name, value)`. Direct mutation (`entity[prop] = val`) bypasses the proxy interceptor and never reaches the server.",
       "executeAction": "Always check `canExecuteAction(actionName)` before calling `executeAction`. If the action is unavailable — the host will return an error.",
       "onControlUpdate": "Always call `api.getEntity()` again inside the callback. The old `entity` reference may point to stale data.",
-      "ui": "Portal + CSS Modules + `--theme_*` = safe and isolated UI. Do not write global styles, do not inject DOM directly into the host container."
+      "ui": "Portal + CSS Modules + `--theme_*` = safe and isolated UI. Do not write global styles, do not inject DOM directly into the host container.",
+      "errorHandling": "All errors must be logged via `context.logger.error()`. ErrorBoundary catches only render errors — async errors (`Promise`, `setTimeout`) pass through and require `try/catch`."
     },
     "labels": {
       "userId": "userId",
@@ -117,7 +122,10 @@
       "toastInfo": "Info toast",
       "toastSuccess": "Success toast",
       "toastError": "Error toast",
-      "touchProperty": "Check"
+      "touchProperty": "Check",
+      "throwRenderError": "Throw render error",
+      "throwAsyncError": "Throw async error",
+      "safeAsyncCall": "Safe async call"
     },
     "placeholders": {
       "actionName": "e.g. Save"
@@ -134,6 +142,12 @@
       "yes": "yes",
       "no": "no",
       "empty": "empty"
+    },
+    "errors": {
+      "caught": "Error caught by ErrorBoundary!",
+      "catchesRender": "Catches render errors",
+      "asyncNotCaught": "Async errors (NOT caught)",
+      "caughtAndLogged": "✓ Error caught & logged"
     },
     "modal": {
       "title": "Demo window",

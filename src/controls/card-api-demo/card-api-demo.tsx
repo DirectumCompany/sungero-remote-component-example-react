@@ -156,6 +156,34 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     }
   }, [api, actionName]);
 
+  const [renderCrash, setRenderCrash] = React.useState(false);
+
+  const handleThrowRenderError = React.useCallback(() => {
+    setRenderCrash(true);
+  }, []);
+
+  const handleThrowAsyncError = React.useCallback(() => {
+    setTimeout(() => {
+      throw new Error('Async error: not caught by ErrorBoundary');
+    }, 0);
+  }, []);
+
+  const [safeAsyncResult, setSafeAsyncResult] = React.useState<
+    'idle' | 'success' | 'error'
+  >('idle');
+
+  const handleSafeAsyncCall = React.useCallback(async () => {
+    setSafeAsyncResult('idle');
+    try {
+      await Promise.reject(new Error('Caught async error'));
+    } catch (err) {
+      context.logger.error(err as Error, 'Safe async call caught an error');
+      setSafeAsyncResult('error');
+      return;
+    }
+    setSafeAsyncResult('success');
+  }, [context.logger]);
+
   return (
     <>
       <CardApiDemoView
@@ -183,6 +211,11 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
       lastUpdateTime={lastUpdateTime}
       onTouchProperty={handleTouchProperty}
       operationStatus={operationStatus}
+      renderCrash={renderCrash}
+      onThrowRenderError={handleThrowRenderError}
+      onThrowAsyncError={handleThrowAsyncError}
+      onSafeAsyncCall={handleSafeAsyncCall}
+      safeAsyncResult={safeAsyncResult}
     />
       <ToastContainer toasts={toasts} />
     </>

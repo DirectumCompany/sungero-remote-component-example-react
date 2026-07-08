@@ -29,8 +29,8 @@
         "hint": "Данные из IRemoteComponentContext, переданного хостом при инициализации контрола."
       },
       "logger": {
-        "title": "Logger",
-        "hint": "Логирование через context.logger. Сообщения попадают в лог-файл хоста."
+        "title": "Логирование",
+        "hint": "Логирование через context.logger. Сообщения попадают в лог-файл хоста, доступный администратору."
       },
       "settings": {
         "title": "getSettings",
@@ -69,6 +69,10 @@
         "hint": "Модал: Portal + фокус. Тултип: getBoundingClientRect + Portal + scroll-слежение. Тосты: Portal-стек с автоудалением.",
         "tooltipText": "Это тултип, отрендеренный через Portal. Он отслеживает позицию триггера при resize и scroll.",
         "toastText": "{{type}}-уведомление: Portal + автоудаление через 4 сек"
+      },
+      "errorHandling": {
+        "title": "Обработка ошибок",
+        "hint": "ErrorBoundary — для ошибок рендера. Асинхронные ошибки — только try/catch + context.logger.error(). Все ошибки должны логироваться."
       }
     },
     "advice": {
@@ -82,7 +86,8 @@
       "changeProperty": "Только `entity.changeProperty(name, value)`. Прямая мутация (`entity[prop] = val`) проходит мимо прокси-перехватчика и не доходит до сервера.",
       "executeAction": "Всегда проверяй `canExecuteAction(actionName)` перед вызовом `executeAction`. Если действие недоступно — хост вернёт ошибку.",
       "onControlUpdate": "Внутри колбека всегда делай `api.getEntity()` заново. Старая ссылка на `entity` может указывать на устаревшие данные.",
-      "ui": "Portal + CSS Modules + `--theme_*` = безопасный и изолированный UI. Не пиши стили глобально, не вставляй DOM напрямую в контейнер хоста."
+      "ui": "Portal + CSS Modules + `--theme_*` = безопасный и изолированный UI. Не пиши стили глобально, не вставляй DOM напрямую в контейнер хоста.",
+      "errorHandling": "Все ошибки должны логироваться через `context.logger.error()`. ErrorBoundary ловит только ошибки рендера — асинхронные (`Promise`, `setTimeout`) пролетают мимо и требуют `try/catch`."
     },
     "labels": {
       "userId": "userId",
@@ -117,7 +122,10 @@
       "toastInfo": "Info тост",
       "toastSuccess": "Success тост",
       "toastError": "Error тост",
-      "touchProperty": "Проверка"
+      "touchProperty": "Проверка",
+      "throwRenderError": "Бросить render-ошибку",
+      "throwAsyncError": "Бросить async-ошибку",
+      "safeAsyncCall": "Безопасный async-вызов"
     },
     "placeholders": {
       "actionName": "например, Save"
@@ -134,6 +142,12 @@
       "yes": "да",
       "no": "нет",
       "empty": "пусто"
+    },
+    "errors": {
+      "caught": "Ошибка перехвачена ErrorBoundary!",
+      "catchesRender": "Ловит ошибки рендера",
+      "asyncNotCaught": "Асинхронные ошибки (НЕ ловятся)",
+      "caughtAndLogged": "✓ Ошибка перехвачена и залогирована"
     },
     "modal": {
       "title": "Демо-окно",

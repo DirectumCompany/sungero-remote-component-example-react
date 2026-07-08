@@ -134,6 +134,10 @@ export default (env, argv) => {
                 singleton: true,
                 requiredVersion: dependencies.i18next,
               },
+              'react-error-boundary': {
+                eager: false,
+                singleton: true,
+              },
             },
           }),
           generateMetadataPlugin,

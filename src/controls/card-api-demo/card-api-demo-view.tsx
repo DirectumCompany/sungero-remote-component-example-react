@@ -9,6 +9,7 @@ import {
 import ChangePropertySection from './sections/change-property-section';
 import ContextSection from './sections/context-section';
 import EntitySection from './sections/entity-section';
+import ErrorHandlingSection from './sections/error-handling-section';
 import ExecuteActionSection from './sections/execute-action-section';
 import InfoSection from './sections/info-section';
 import LockInfoSection from './sections/lock-info-section';
@@ -45,6 +46,11 @@ interface IViewProps {
   lastUpdateTime: string | null;
   onTouchProperty: () => Promise<void>;
   operationStatus: 'idle' | 'pending' | 'success' | 'error';
+  renderCrash: boolean;
+  onThrowRenderError: () => void;
+  onThrowAsyncError: () => void;
+  onSafeAsyncCall: () => void;
+  safeAsyncResult: 'idle' | 'success' | 'error';
 }
 
 const CardApiDemoView: React.FC<IViewProps> = ({
@@ -71,12 +77,24 @@ const CardApiDemoView: React.FC<IViewProps> = ({
   updateCount,
   lastUpdateTime,
   onTouchProperty,
-  operationStatus
+  operationStatus,
+  renderCrash,
+  onThrowRenderError,
+  onThrowAsyncError,
+  onSafeAsyncCall,
+  safeAsyncResult
 }) => (
   <div className={styles.root}>
     <div className={styles.grid}>
       <ContextSection context={context} />
       <LoggerSection logCount={logCount} onLog={onLog} />
+      <ErrorHandlingSection
+        renderCrash={renderCrash}
+        onThrowRenderError={onThrowRenderError}
+        onThrowAsyncError={onThrowAsyncError}
+        onSafeAsyncCall={onSafeAsyncCall}
+        safeAsyncResult={safeAsyncResult}
+      />
       <SettingsSection
         settings={settings}
         settingsLoading={settingsLoading}
