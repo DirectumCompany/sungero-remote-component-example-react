@@ -116,7 +116,8 @@
       "showTooltip": "Показать тултип",
       "toastInfo": "Info тост",
       "toastSuccess": "Success тост",
-      "toastError": "Error тост"
+      "toastError": "Error тост",
+      "touchProperty": "Проверка"
     },
     "placeholders": {
       "actionName": "например, Save"

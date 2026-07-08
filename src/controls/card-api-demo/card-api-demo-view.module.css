@@ -364,8 +364,8 @@
 }
 
 .toastInfo {
-  background: var(--theme_button-background);
-  border: 1px solid var(--theme_button-border-color);
+  background: var(--theme_background);
+  border: 1px solid var(--theme_border-color-dark);
 }
 
 .toastSuccess {

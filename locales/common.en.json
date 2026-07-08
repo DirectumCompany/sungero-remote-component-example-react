@@ -116,7 +116,8 @@
       "showTooltip": "Show tooltip",
       "toastInfo": "Info toast",
       "toastSuccess": "Success toast",
-      "toastError": "Error toast"
+      "toastError": "Error toast",
+      "touchProperty": "Check"
     },
     "placeholders": {
       "actionName": "e.g. Save"

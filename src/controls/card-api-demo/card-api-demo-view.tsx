@@ -43,6 +43,8 @@ interface IViewProps {
   onExecuteAction: () => void;
   updateCount: number;
   lastUpdateTime: string | null;
+  onTouchProperty: () => Promise<void>;
+  operationStatus: 'idle' | 'pending' | 'success' | 'error';
 }
 
 const CardApiDemoView: React.FC<IViewProps> = ({
@@ -67,7 +69,9 @@ const CardApiDemoView: React.FC<IViewProps> = ({
   actionStatus,
   onExecuteAction,
   updateCount,
-  lastUpdateTime
+  lastUpdateTime,
+  onTouchProperty,
+  operationStatus
 }) => (
   <div className={styles.root}>
     <div className={styles.grid}>
@@ -95,7 +99,12 @@ const CardApiDemoView: React.FC<IViewProps> = ({
         actionStatus={actionStatus}
         onExecuteAction={onExecuteAction}
       />
-      <UpdateSection updateCount={updateCount} lastUpdateTime={lastUpdateTime} />
+      <UpdateSection
+        updateCount={updateCount}
+        lastUpdateTime={lastUpdateTime}
+        onTouchProperty={onTouchProperty}
+        operationStatus={operationStatus}
+      />
       <UiDemoSection />
     </div>
   </div>

@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import '../../../i18n';
 
 import CardApiDemoView from './card-api-demo-view';
+import ToastContainer, { IToast } from './shared/toast';
 
 const DEFAULT_CULTURE = 'en';
 
@@ -39,16 +40,44 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
   const [updateCount, setUpdateCount] = React.useState(0);
   const [lastUpdateTime, setLastUpdateTime] = React.useState<string | null>(null);
 
+  let toastIdCounter = 0;
+  const [toasts, setToasts] = React.useState<IToast[]>([]);
+
+  const addToast = React.useCallback((type: IToast['type'], message: string) => {
+    const id = String(++toastIdCounter);
+    setToasts(prev => [...prev, { id, type, message }]);
+    setTimeout(() => {
+      setToasts(prev => prev.filter(t => t.id !== id));
+    }, 4000);
+  }, []);
+
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(
     updatedContext => {
+      const newCount = updateCount + 1;
       setEntity(api.getEntity<IEntityWithProperties>());
       setContext(updatedContext);
-      setUpdateCount(c => c + 1);
+      setUpdateCount(newCount);
       setLastUpdateTime(new Date().toLocaleTimeString());
+      addToast('info', `onControlUpdate #${newCount}`);
     },
-    [api]
+    [api, updateCount, addToast]
   );
   api.onControlUpdate = handleControlUpdate;
+
+  const [operationStatus, setOperationStatus] = React.useState<
+    'idle' | 'pending' | 'success' | 'error'
+  >('idle');
+
+  const handleTouchProperty = React.useCallback(async () => {
+    setOperationStatus('pending');
+    try {
+      const propName = controlInfo.propertyName ?? entity.Info.properties[0]?.name ?? 'Subject';
+      await entity.changeProperty(propName, (entity[propName] as string | undefined) ?? '');
+      setOperationStatus('success');
+    } catch {
+      setOperationStatus('error');
+    }
+  }, [entity, controlInfo]);
 
   const [logCount, setLogCount] = React.useState({ info: 0, warn: 0, error: 0 });
   const handleLog = React.useCallback(
@@ -128,7 +157,8 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
   }, [api, actionName]);
 
   return (
-    <CardApiDemoView
+    <>
+      <CardApiDemoView
       context={context}
       logCount={logCount}
       onLog={handleLog}
@@ -151,7 +181,11 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
       onExecuteAction={handleExecuteAction}
       updateCount={updateCount}
       lastUpdateTime={lastUpdateTime}
+      onTouchProperty={handleTouchProperty}
+      operationStatus={operationStatus}
     />
+      <ToastContainer toasts={toasts} />
+    </>
   );
 };
 

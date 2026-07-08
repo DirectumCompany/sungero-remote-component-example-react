@@ -8,9 +8,16 @@ import Section from '../shared/section';
 interface IProps {
   updateCount: number;
   lastUpdateTime: string | null;
+  onTouchProperty: () => Promise<void>;
+  operationStatus: 'idle' | 'pending' | 'success' | 'error';
 }
 
-const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
+const UpdateSection: React.FC<IProps> = ({
+  updateCount,
+  lastUpdateTime,
+  onTouchProperty,
+  operationStatus
+}) => {
   const { t } = useTranslation();
 
   return (
@@ -23,7 +30,10 @@ api.onControlUpdate = (updatedContext) => {
   const entity = api.getEntity<IMyEntity>();
   setEntity(entity);
   setContext(updatedContext);
-};`}
+};
+
+// changeProperty может заставить хост обновить карточку
+await entity.changeProperty('Subject', 'value');`}
     >
       <table className={styles.table}>
         <tbody>
@@ -37,6 +47,22 @@ api.onControlUpdate = (updatedContext) => {
           />
         </tbody>
       </table>
+      <div className={styles.actions}>
+        <button
+          className={styles.button}
+          onClick={onTouchProperty}
+          disabled={operationStatus === 'pending'}
+        >
+          {t('cardApiDemo.buttons.touchProperty')}
+        </button>
+        {operationStatus === 'pending' ? (
+          <span className={styles.badge}>{t('cardApiDemo.status.pending')}</span>
+        ) : operationStatus === 'success' ? (
+          <span className={styles.badge}>{t('cardApiDemo.status.success')}</span>
+        ) : operationStatus === 'error' ? (
+          <span className={styles.badge}>{t('cardApiDemo.status.error')}</span>
+        ) : null}
+      </div>
     </Section>
   );
 };
