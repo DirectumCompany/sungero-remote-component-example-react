@@ -17,6 +17,7 @@ const ContextSection: React.FC<IProps> = ({ context }) => {
     <Section
       title={t('cardApiDemo.sections.context.title')}
       hint={t('cardApiDemo.sections.context.hint')}
+      advice={t('cardApiDemo.advice.context')}
       code={`// IRemoteComponentContext
 const { userId, currentCulture, theme, moduleLicenses } = initialContext;`}
     >

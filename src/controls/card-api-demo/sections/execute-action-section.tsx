@@ -26,6 +26,7 @@ const ExecuteActionSection: React.FC<IProps> = ({
     <Section
       title={t('cardApiDemo.sections.executeAction.title')}
       hint={t('cardApiDemo.sections.executeAction.hint')}
+      advice={t('cardApiDemo.advice.executeAction')}
       code={`// api.canExecuteAction(actionName): boolean
 // api.executeAction(actionName): Promise<void>
 if (api.canExecuteAction('Save')) {

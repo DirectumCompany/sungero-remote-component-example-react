@@ -71,6 +71,19 @@
         "toastText": "{{type}} notification: Portal + auto-dismiss in 4 sec"
       }
     },
+    "advice": {
+      "context": "`context` comes from the host and is read-only. Do not modify its fields — changes will not apply and will not be visible to the host.",
+      "logger": "Use `context.logger` instead of `console.log`. Messages go to the web client's unified log, accessible to the admin. `console.log` stays in DevTools only.",
+      "settings": "Never read `window`, `window.parent` or `document.cookie` to get settings. The only legitimate way is `api.getSettings()`.",
+      "getEntity": "`entity` is a proxy object. Do not assign properties directly (`entity.Subject = '...'`). Always use `entity.changeProperty()`.",
+      "lockInfo": "Always check `LockInfo` before allowing the user to edit. If `IsLocked && !IsLockedByMe && !IsLockedHere` — the entity is locked by another client.",
+      "state": "Check the entity's `IsEnabled` and each property's `IsEnabled`/`IsVisible`. A property may be visible but not editable.",
+      "info": "Use `Info.properties` to dynamically bind UI to entity metadata. The property name from `controlInfo.propertyName` can always be found in this array.",
+      "changeProperty": "Only `entity.changeProperty(name, value)`. Direct mutation (`entity[prop] = val`) bypasses the proxy interceptor and never reaches the server.",
+      "executeAction": "Always check `canExecuteAction(actionName)` before calling `executeAction`. If the action is unavailable — the host will return an error.",
+      "onControlUpdate": "Always call `api.getEntity()` again inside the callback. The old `entity` reference may point to stale data.",
+      "ui": "Portal + CSS Modules + `--theme_*` = safe and isolated UI. Do not write global styles, do not inject DOM directly into the host container."
+    },
     "labels": {
       "userId": "userId",
       "currentCulture": "currentCulture",

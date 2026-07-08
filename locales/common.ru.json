@@ -71,6 +71,19 @@
         "toastText": "{{type}}-уведомление: Portal + автоудаление через 4 сек"
       }
     },
+    "advice": {
+      "context": "`context` приходит от хоста и доступен только для чтения. Не пытайся модифицировать его поля — изменения не применятся и не будут видны хосту.",
+      "logger": "Используй `context.logger` вместо `console.log`. Сообщения попадают в единый лог веб-клиента, доступный администратору. `console.log` остаётся только в DevTools.",
+      "settings": "Никогда не читай `window`, `window.parent` или `document.cookie` для получения настроек. Единственный легальный способ — `api.getSettings()`.",
+      "getEntity": "`entity` — это прокси-объект. Не присваивай свойства напрямую (`entity.Subject = '...'`). Всегда используй `entity.changeProperty()`.",
+      "lockInfo": "Всегда проверяй `LockInfo` перед тем, как позволить пользователю редактировать. Если `IsLocked && !IsLockedByMe && !IsLockedHere` — сущность заблокирована другим клиентом.",
+      "state": "Проверяй `IsEnabled` сущности и `IsEnabled`/`IsVisible` каждого свойства. Свойство может быть видимо, но недоступно для редактирования.",
+      "info": "Используй `Info.properties` для динамического связывания UI с метаданными сущности. Имя свойства из `controlInfo.propertyName` всегда можно найти в этом массиве.",
+      "changeProperty": "Только `entity.changeProperty(name, value)`. Прямая мутация (`entity[prop] = val`) проходит мимо прокси-перехватчика и не доходит до сервера.",
+      "executeAction": "Всегда проверяй `canExecuteAction(actionName)` перед вызовом `executeAction`. Если действие недоступно — хост вернёт ошибку.",
+      "onControlUpdate": "Внутри колбека всегда делай `api.getEntity()` заново. Старая ссылка на `entity` может указывать на устаревшие данные.",
+      "ui": "Portal + CSS Modules + `--theme_*` = безопасный и изолированный UI. Не пиши стили глобально, не вставляй DOM напрямую в контейнер хоста."
+    },
     "labels": {
       "userId": "userId",
       "currentCulture": "currentCulture",

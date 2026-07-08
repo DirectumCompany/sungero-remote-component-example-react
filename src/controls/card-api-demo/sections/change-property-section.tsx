@@ -27,6 +27,7 @@ const ChangePropertySection: React.FC<IProps> = ({
     <Section
       title={t('cardApiDemo.sections.changeProperty.title')}
       hint={t('cardApiDemo.sections.changeProperty.hint', { propertyName })}
+      advice={t('cardApiDemo.advice.changeProperty')}
       code={`await entity.changeProperty('${propertyName}', 'newValue');`}
     >
       <div className={styles.actions}>

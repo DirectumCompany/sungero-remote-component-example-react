@@ -17,6 +17,7 @@ const EntitySection: React.FC<IProps> = ({ entityId, entityDisplayValue }) => {
     <Section
       title={t('cardApiDemo.sections.getEntity.title')}
       hint={t('cardApiDemo.sections.getEntity.hint')}
+      advice={t('cardApiDemo.advice.getEntity')}
       code={`// api.getEntity<T extends IEntity>(): T
 const entity = api.getEntity<IMyEntity>();
 const { Id, DisplayValue } = entity;`}

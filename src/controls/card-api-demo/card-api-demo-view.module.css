@@ -32,12 +32,39 @@
   }
 }
 
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
 .header {
   font-family: var(--theme_font-family);
   font-size: var(--theme_font-size-l);
   font-weight: var(--theme_font-weight-bold);
   color: var(--theme_text-primary);
-  margin-bottom: 4px;
+}
+
+.adviceIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--theme_button-border-color);
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-xs);
+  font-weight: var(--theme_font-weight-bold);
+  color: var(--theme_text-secondary);
+  cursor: help;
+  flex-shrink: 0;
+}
+
+.adviceIcon:hover {
+  background: var(--theme_button-background);
+  color: var(--theme_text-primary);
 }
 
 .hint {
@@ -294,12 +321,22 @@
   border: 1px solid var(--theme_border-color-dark);
   border-radius: var(--card-demo-border-radius);
   padding: 6px 10px;
-  max-width: 240px;
+  max-width: 280px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   pointer-events: none;
   z-index: 10001;
   white-space: normal;
-  text-align: center;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.tooltipCode {
+  font-family: var(--card-demo-code-font);
+  font-size: var(--theme_font-size-xs);
+  background: var(--theme_hover);
+  color: var(--theme_text-primary);
+  padding: 0 3px;
+  border-radius: 2px;
 }
 
 .toastContainer {

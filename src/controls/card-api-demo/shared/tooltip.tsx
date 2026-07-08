@@ -8,6 +8,20 @@ interface IProps {
   children: React.ReactNode;
 }
 
+const renderText = (text: string): React.ReactNode => {
+  const parts = text.split(/(`[^`]+`)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code key={i} className={styles.tooltipCode}>
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+};
+
 const Tooltip: React.FC<IProps> = ({ content, children }) => {
   const triggerRef = React.useRef<HTMLSpanElement>(null);
   const tooltipRef = React.useRef<HTMLDivElement>(null);
@@ -69,7 +83,7 @@ const Tooltip: React.FC<IProps> = ({ content, children }) => {
             }}
             role='tooltip'
           >
-            {content}
+            {renderText(content)}
           </div>,
           document.body
         )}

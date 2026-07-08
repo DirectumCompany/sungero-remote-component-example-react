@@ -18,6 +18,7 @@ const SettingsSection: React.FC<IProps> = ({ settings, settingsLoading, onLoadSe
     <Section
       title={t('cardApiDemo.sections.settings.title')}
       hint={t('cardApiDemo.sections.settings.hint')}
+      advice={t('cardApiDemo.advice.settings')}
       code={`// api.getSettings(): Promise<Record<string, string>>
 const settings = await api.getSettings();`}
     >

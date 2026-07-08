@@ -17,6 +17,7 @@ const LockInfoSection: React.FC<IProps> = ({ lockInfo }) => {
     <Section
       title={t('cardApiDemo.sections.lockInfo.title')}
       hint={t('cardApiDemo.sections.lockInfo.hint')}
+      advice={t('cardApiDemo.advice.lockInfo')}
       code={`// entity.LockInfo: ILockInfo | null
 const { IsLocked, IsLockedByMe, IsLockedHere, OwnerName } = entity.LockInfo;`}
     >

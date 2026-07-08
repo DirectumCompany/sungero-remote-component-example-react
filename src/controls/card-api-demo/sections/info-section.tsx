@@ -16,6 +16,7 @@ const InfoSection: React.FC<IProps> = ({ entityInfo }) => {
     <Section
       title={t('cardApiDemo.sections.info.title')}
       hint={t('cardApiDemo.sections.info.hint')}
+      advice={t('cardApiDemo.advice.info')}
       code={`// entity.Info: IEntityInfo
 const { properties } = entity.Info;
 properties.map(p => ({ name, type, displayValue }));`}

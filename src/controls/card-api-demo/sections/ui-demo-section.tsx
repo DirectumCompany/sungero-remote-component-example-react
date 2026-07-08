@@ -27,6 +27,7 @@ const UiDemoSection: React.FC = () => {
       <Section
         title={t('cardApiDemo.sections.ui.title')}
         hint={t('cardApiDemo.sections.ui.hint')}
+        advice={t('cardApiDemo.advice.ui')}
         code={`// Модал: createPortal в document.body
 // Тултип: getBoundingClientRect + Portal + scroll-слежение
 // Тосты: Portal-стек с автоудалением через setTimeout`}

@@ -17,6 +17,7 @@ const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
     <Section
       title={t('cardApiDemo.sections.onControlUpdate.title')}
       hint={t('cardApiDemo.sections.onControlUpdate.hint')}
+      advice={t('cardApiDemo.advice.onControlUpdate')}
       code={`// api.onControlUpdate: ControlUpdateHandler
 api.onControlUpdate = (updatedContext) => {
   const entity = api.getEntity<IMyEntity>();

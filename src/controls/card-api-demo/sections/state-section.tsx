@@ -17,6 +17,7 @@ const StateSection: React.FC<IProps> = ({ entityState }) => {
     <Section
       title={t('cardApiDemo.sections.state.title')}
       hint={t('cardApiDemo.sections.state.hint')}
+      advice={t('cardApiDemo.advice.state')}
       code={`// entity.State: IEntityState
 const { IsEnabled, Properties } = entity.State;
 Properties.map(p => ({ Name, IsEnabled, IsRequired, IsVisible }));`}

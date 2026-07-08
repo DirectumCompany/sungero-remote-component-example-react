@@ -17,6 +17,7 @@ const LoggerSection: React.FC<IProps> = ({ logCount, onLog }) => {
     <Section
       title={t('cardApiDemo.sections.logger.title')}
       hint={t('cardApiDemo.sections.logger.hint')}
+      advice={t('cardApiDemo.advice.logger')}
       code={`context.logger.info('message');
 context.logger.warning('message');
 context.logger.error(new Error(msg), 'template', ...args);`}
