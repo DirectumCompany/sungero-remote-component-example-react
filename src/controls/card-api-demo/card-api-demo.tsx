@@ -75,16 +75,48 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     'idle' | 'pending' | 'success' | 'error'
   >('idle');
 
+  const propertyName = React.useMemo(() => {
+    if (controlInfo.propertyName) return controlInfo.propertyName;
+    for (const prop of entity.Info.properties) {
+      const state = entity.State.Properties?.find(s => s.Name === prop.name);
+      if (state?.IsEnabled) return prop.name;
+    }
+    return '';
+  }, [controlInfo.propertyName, entity.Info.properties, entity.State.Properties]);
+
+  const propertyState = entity.State.Properties?.find(p => p.Name === propertyName);
+  const isLocked =
+    entity.LockInfo &&
+    entity.LockInfo.IsLocked &&
+    (!entity.LockInfo.IsLockedByMe || !entity.LockInfo.IsLockedHere);
+  const isPropertyEnabled = (propertyState?.IsEnabled ?? false) && !isLocked;
+
+  const [propertyValue, setPropertyValue] = React.useState(
+    () => (entity[propertyName] as string | undefined) ?? ''
+  );
+  React.useEffect(() => {
+    setPropertyValue((entity[propertyName] as string | undefined) ?? '');
+  }, [entity, propertyName]);
+
+  const handleChangeProperty = React.useCallback(
+    async (newValue: string) => {
+      if (!propertyName) return;
+      await entity.changeProperty(propertyName, newValue);
+      setPropertyValue(newValue);
+    },
+    [entity, propertyName]
+  );
+
   const handleTouchProperty = React.useCallback(async () => {
+    if (!propertyName) return;
     setOperationStatus('pending');
     try {
-      const propName = controlInfo.propertyName ?? entity.Info.properties[0]?.name ?? 'Subject';
-      await entity.changeProperty(propName, (entity[propName] as string | undefined) ?? '');
+      await entity.changeProperty(propertyName, (entity[propertyName] as string | undefined) ?? '');
       setOperationStatus('success');
     } catch {
       setOperationStatus('error');
     }
-  }, [entity, controlInfo]);
+  }, [entity, controlInfo, propertyName]);
 
   const [logCount, setLogCount] = React.useState({ info: 0, warn: 0, error: 0 });
   const handleLog = React.useCallback(
@@ -113,29 +145,6 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
       setSettingsLoading(false);
     }
   }, [api]);
-
-  const propertyName = controlInfo.propertyName ?? entity.Info.properties[0]?.name ?? 'Subject';
-  const propertyState = entity.State.Properties?.find(p => p.Name === propertyName);
-  const isLocked =
-    entity.LockInfo &&
-    entity.LockInfo.IsLocked &&
-    (!entity.LockInfo.IsLockedByMe || !entity.LockInfo.IsLockedHere);
-  const isPropertyEnabled = (propertyState?.IsEnabled ?? true) && !isLocked;
-
-  const [propertyValue, setPropertyValue] = React.useState(
-    () => (entity[propertyName] as string | undefined) ?? ''
-  );
-  React.useEffect(() => {
-    setPropertyValue((entity[propertyName] as string | undefined) ?? '');
-  }, [entity, propertyName]);
-
-  const handleChangeProperty = React.useCallback(
-    async (newValue: string) => {
-      await entity.changeProperty(propertyName, newValue);
-      setPropertyValue(newValue);
-    },
-    [entity, propertyName]
-  );
 
   const [actionName, setActionName] = React.useState('');
   const [actionStatus, setActionStatus] = React.useState<

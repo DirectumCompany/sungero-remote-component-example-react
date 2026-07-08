@@ -23,32 +23,40 @@ const ChangePropertySection: React.FC<IProps> = ({
   }, [propertyValue]);
   const { t } = useTranslation();
 
+  const hasNoEditableProperty = !propertyName;
+
   return (
     <Section
       title={t('cardApiDemo.sections.changeProperty.title')}
-      hint={t('cardApiDemo.sections.changeProperty.hint', { propertyName })}
+      hint={t('cardApiDemo.sections.changeProperty.hint', { propertyName: propertyName || '—' })}
       advice={t('cardApiDemo.advice.changeProperty')}
-      code={`await entity.changeProperty('${propertyName}', 'newValue');`}
+      code={propertyName ? `await entity.changeProperty('${propertyName}', 'newValue');` : '// No editable property available'}
     >
-      <div className={styles.actions}>
-        <label>
-          <span className={styles.fieldLabel}>{propertyName}:</span>
-          <input
-            className={styles.field}
-            type="text"
-            value={editorValue}
-            onChange={e => setEditorValue(e.target.value)}
+      {hasNoEditableProperty ? (
+        <div className={styles.noEditableProperty}>
+          {t('cardApiDemo.errors.noEditableProperty')}
+        </div>
+      ) : (
+        <div className={styles.actions}>
+          <label>
+            <span className={styles.fieldLabel}>{propertyName}:</span>
+            <input
+              className={styles.field}
+              type="text"
+              value={editorValue}
+              onChange={e => setEditorValue(e.target.value)}
+              disabled={!isPropertyEnabled}
+            />
+          </label>
+          <button
+            className={`${styles.button}${!isPropertyEnabled ? ` ${styles.buttonDisabled}` : ''}`}
+            onClick={() => onChangeProperty(editorValue)}
             disabled={!isPropertyEnabled}
-          />
-        </label>
-        <button
-          className={`${styles.button}${!isPropertyEnabled ? ` ${styles.buttonDisabled}` : ''}`}
-          onClick={() => onChangeProperty(editorValue)}
-          disabled={!isPropertyEnabled}
-        >
-          {t('cardApiDemo.buttons.changeProperty')}
-        </button>
-      </div>
+          >
+            {t('cardApiDemo.buttons.changeProperty')}
+          </button>
+        </div>
+      )}
     </Section>
   );
 };

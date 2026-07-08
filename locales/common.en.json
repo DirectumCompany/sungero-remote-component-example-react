@@ -156,6 +156,7 @@
       "asyncNotCaught": "Async errors (NOT caught)",
       "caughtAndLogged": "✓ Error caught & logged",
       "noCollection": "This entity has no child collections. Section is disabled.",
+      "noEditableProperty": "No editable properties found. Properties are either missing from State or disabled. Section is disabled.",
       "proxyNote": "Child entity properties are not accessible via reflection — they are host proxy objects. Correct approach: static TypeScript interface + direct property access. Example: src/controls/performed-work-details-grid/"
     },
     "modal": {

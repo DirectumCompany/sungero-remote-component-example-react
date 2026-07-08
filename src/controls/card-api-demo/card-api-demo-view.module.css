@@ -265,6 +265,14 @@
   font-style: italic;
 }
 
+.noEditableProperty {
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  color: var(--theme_text-secondary);
+  font-style: italic;
+  padding: 8px 0;
+}
+
 .licenseGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
