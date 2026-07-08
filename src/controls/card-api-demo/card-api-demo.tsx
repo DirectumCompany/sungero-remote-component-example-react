@@ -1,11 +1,14 @@
 import React from 'react';
 import {
   ControlUpdateHandler,
+  IChildEntity,
+  IChildEntityCollection,
   IEntity,
   IRemoteComponentCardApi,
   IRemoteComponentContext,
   IRemoteControlInfo
 } from '@directum/sungero-remote-component-types';
+import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 
 import '../../../i18n';
@@ -16,6 +19,10 @@ import ToastContainer, { IToast } from './shared/toast';
 const DEFAULT_CULTURE = 'en';
 
 interface IEntityWithProperties extends IEntity {
+  [property: string]: unknown;
+}
+
+interface IChildEntityWithProperties extends IChildEntity<IEntityWithProperties> {
   [property: string]: unknown;
 }
 
@@ -184,9 +191,107 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     setSafeAsyncResult('success');
   }, [context.logger]);
 
-  return (
-    <>
-      <CardApiDemoView
+  const collectionNames = React.useMemo(() => {
+    return entity.Info.properties
+      .filter(p => p.type.toLowerCase().includes('collection'))
+      .map(p => p.name);
+  }, [entity.Info.properties]);
+
+  const [selectedCollectionName, setSelectedCollectionName] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (collectionNames.length > 0 && !selectedCollectionName) {
+      setSelectedCollectionName(
+        collectionNames.includes(controlInfo.propertyName ?? '')
+          ? controlInfo.propertyName!
+          : collectionNames[0]
+      );
+    }
+  }, [collectionNames, selectedCollectionName, controlInfo.propertyName]);
+
+  const collection = selectedCollectionName
+    ? (entity[selectedCollectionName] as
+        | IChildEntityCollection<IEntityWithProperties, IChildEntityWithProperties>
+        | undefined)
+    : undefined;
+  const collectionLength = collection?.length ?? 0;
+
+  const [collResult, setCollResult] = React.useState('');
+
+  const handleCollectionAddNew = React.useCallback(async () => {
+    if (!collection) return;
+    await collection.addNew();
+    setEntity(api.getEntity<IEntityWithProperties>());
+  }, [collection, api]);
+
+  const handleCollectionRemoveLast = React.useCallback(async () => {
+    if (!collection || collection.length === 0) return;
+    const items = collection.filter(() => true);
+    await collection.remove(items[items.length - 1]);
+    setEntity(api.getEntity<IEntityWithProperties>());
+  }, [collection, api]);
+
+  const handleCollectionForEach = React.useCallback(() => {
+    if (!collection) return;
+    let c = 0;
+    collection.forEach(() => c++);
+    setCollResult(`forEach: ${c} elements`);
+  }, [collection]);
+
+  const handleCollectionFilter = React.useCallback(() => {
+    if (!collection) return;
+    const filtered = collection.filter((_item, i) => i % 2 === 0);
+    setCollResult(
+      `filter((_, i) => i % 2 === 0): ${filtered.length} of ${collection.length} matched`
+    );
+  }, [collection]);
+
+  const handleCollectionFind = React.useCallback(() => {
+    if (!collection) return;
+    const found = collection.find((_item, i) => i > 0);
+    setCollResult(
+      found
+        ? `find((_, i) => i > 0): Id = ${found.Id}`
+        : 'find((_, i) => i > 0): not found'
+    );
+  }, [collection]);
+
+  const handleCollectionMap = React.useCallback(() => {
+    if (!collection) return;
+    const indices = collection.map((_item, i) => i);
+    setCollResult(`map((_, i) => i): [${indices.join(', ')}]`);
+  }, [collection]);
+
+  const handleCollectionSort = React.useCallback(() => {
+    if (!collection) return;
+    const shuffled = collection.sort(() => Math.random() - 0.5);
+    const ids = shuffled.map(item => item.Id);
+    setCollResult(`sort(() => random): [${ids.join(', ')}]`);
+  }, [collection]);
+
+  const RootErrorFallback: React.FC<FallbackProps> = ({ error }) => (
+    <div
+      style={{
+        padding: 20,
+        border: '2px solid #c62828',
+        borderRadius: 4,
+        background: 'rgba(198,40,40,0.08)',
+        color: 'var(--theme_text-primary)',
+        fontFamily: 'var(--theme_font-family)',
+        margin: 12
+      }}
+    >
+      <div style={{ fontWeight: 'bold', color: '#c62828', marginBottom: 8 }}>
+        CardApiDemo crashed
+      </div>
+      <pre style={{ fontSize: 12, whiteSpace: 'pre-wrap', margin: 0 }}>
+        {error.message}
+      </pre>
+    </div>
+  );
+
+  const view = (
+    <CardApiDemoView
       context={context}
       logCount={logCount}
       onLog={handleLog}
@@ -216,7 +321,24 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
       onThrowAsyncError={handleThrowAsyncError}
       onSafeAsyncCall={handleSafeAsyncCall}
       safeAsyncResult={safeAsyncResult}
+      collectionName={selectedCollectionName}
+      collectionNames={collectionNames}
+      onCollectionNameChange={setSelectedCollectionName}
+      collectionLength={collectionLength}
+      collResult={collResult}
+      onCollectionAddNew={handleCollectionAddNew}
+      onCollectionRemoveLast={handleCollectionRemoveLast}
+      onCollectionForEach={handleCollectionForEach}
+      onCollectionFilter={handleCollectionFilter}
+      onCollectionFind={handleCollectionFind}
+      onCollectionMap={handleCollectionMap}
+      onCollectionSort={handleCollectionSort}
     />
+  );
+
+  return (
+    <>
+      <ErrorBoundary FallbackComponent={RootErrorFallback}>{view}</ErrorBoundary>
       <ToastContainer toasts={toasts} />
     </>
   );

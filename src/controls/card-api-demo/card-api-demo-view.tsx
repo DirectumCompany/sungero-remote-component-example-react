@@ -7,6 +7,7 @@ import {
 } from '@directum/sungero-remote-component-types';
 
 import ChangePropertySection from './sections/change-property-section';
+import ChildCollectionSection from './sections/child-collection-section';
 import ContextSection from './sections/context-section';
 import EntitySection from './sections/entity-section';
 import ErrorHandlingSection from './sections/error-handling-section';
@@ -51,6 +52,18 @@ interface IViewProps {
   onThrowAsyncError: () => void;
   onSafeAsyncCall: () => void;
   safeAsyncResult: 'idle' | 'success' | 'error';
+  collectionName: string | null;
+  collectionNames: string[];
+  onCollectionNameChange: (name: string) => void;
+  collectionLength: number;
+  collResult: string;
+  onCollectionAddNew: () => void;
+  onCollectionRemoveLast: () => void;
+  onCollectionForEach: () => void;
+  onCollectionFilter: () => void;
+  onCollectionFind: () => void;
+  onCollectionMap: () => void;
+  onCollectionSort: () => void;
 }
 
 const CardApiDemoView: React.FC<IViewProps> = ({
@@ -82,7 +95,19 @@ const CardApiDemoView: React.FC<IViewProps> = ({
   onThrowRenderError,
   onThrowAsyncError,
   onSafeAsyncCall,
-  safeAsyncResult
+  safeAsyncResult,
+  collectionName,
+  collectionNames,
+  onCollectionNameChange,
+  collectionLength,
+  collResult,
+  onCollectionAddNew,
+  onCollectionRemoveLast,
+  onCollectionForEach,
+  onCollectionFilter,
+  onCollectionFind,
+  onCollectionMap,
+  onCollectionSort
 }) => (
   <div className={styles.root}>
     <div className={styles.grid}>
@@ -101,6 +126,20 @@ const CardApiDemoView: React.FC<IViewProps> = ({
         onLoadSettings={onLoadSettings}
       />
       <EntitySection entityId={entityId} entityDisplayValue={entityDisplayValue} />
+      <ChildCollectionSection
+        collectionName={collectionName}
+        collectionNames={collectionNames}
+        onCollectionNameChange={onCollectionNameChange}
+        collectionLength={collectionLength}
+        operationResult={collResult}
+        onAddNew={onCollectionAddNew}
+        onRemoveLast={onCollectionRemoveLast}
+        onForEach={onCollectionForEach}
+        onFilter={onCollectionFilter}
+        onFind={onCollectionFind}
+        onMap={onCollectionMap}
+        onSort={onCollectionSort}
+      />
       <LockInfoSection lockInfo={lockInfo} />
       <StateSection entityState={entityState} />
       <InfoSection entityInfo={entityInfo} />

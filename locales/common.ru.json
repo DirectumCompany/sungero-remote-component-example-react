@@ -73,6 +73,10 @@
       "errorHandling": {
         "title": "Обработка ошибок",
         "hint": "ErrorBoundary — для ошибок рендера. Асинхронные ошибки — только try/catch + context.logger.error(). Все ошибки должны логироваться."
+      },
+      "childCollection": {
+        "title": "Дочерние коллекции",
+        "hint": "Методы IChildEntityCollection: addNew, remove, forEach, filter, find, map, sort. Свойство-коллекцию можно выбрать ниже."
       }
     },
     "advice": {
@@ -87,7 +91,8 @@
       "executeAction": "Всегда проверяй `canExecuteAction(actionName)` перед вызовом `executeAction`. Если действие недоступно — хост вернёт ошибку.",
       "onControlUpdate": "Внутри колбека всегда делай `api.getEntity()` заново. Старая ссылка на `entity` может указывать на устаревшие данные.",
       "ui": "Portal + CSS Modules + `--theme_*` = безопасный и изолированный UI. Не пиши стили глобально, не вставляй DOM напрямую в контейнер хоста.",
-      "errorHandling": "Все ошибки должны логироваться через `context.logger.error()`. ErrorBoundary ловит только ошибки рендера — асинхронные (`Promise`, `setTimeout`) пролетают мимо и требуют `try/catch`."
+      "errorHandling": "Все ошибки должны логироваться через `context.logger.error()`. ErrorBoundary ловит только ошибки рендера — асинхронные (`Promise`, `setTimeout`) пролетают мимо и требуют `try/catch`.",
+      "childCollection": "Все операции с дочерними сущностями — через методы коллекции. Не мутируй массив напрямую. `addNew` и `remove` асинхронные — после них обнови entity через `api.getEntity()`."
     },
     "labels": {
       "userId": "userId",
@@ -107,7 +112,9 @@
       "actionName": "Имя действия",
       "status": "Статус",
       "updateCount": "Счетчик вызовов",
-      "lastUpdate": "Последний вызов"
+      "lastUpdate": "Последний вызов",
+      "result": "Результат",
+      "selectCollection": "Коллекция"
     },
     "buttons": {
       "logInfo": "Info",
@@ -147,7 +154,9 @@
       "caught": "Ошибка перехвачена ErrorBoundary!",
       "catchesRender": "Ловит ошибки рендера",
       "asyncNotCaught": "Асинхронные ошибки (НЕ ловятся)",
-      "caughtAndLogged": "✓ Ошибка перехвачена и залогирована"
+      "caughtAndLogged": "✓ Ошибка перехвачена и залогирована",
+      "noCollection": "У этой сущности нет дочерних коллекций. Секция отключена.",
+      "proxyNote": "Свойства дочерних сущностей недоступны через рефлексию — это прокси-объекты хоста. Правильный подход: статический TypeScript-интерфейс + прямое обращение к свойствам. Пример: src/controls/performed-work-details-grid/"
     },
     "modal": {
       "title": "Демо-окно",

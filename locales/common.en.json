@@ -73,6 +73,10 @@
       "errorHandling": {
         "title": "Error handling",
         "hint": "ErrorBoundary for render errors. Async errors require try/catch + context.logger.error(). All errors must be logged."
+      },
+      "childCollection": {
+        "title": "Child collections",
+        "hint": "IChildEntityCollection methods: addNew, remove, forEach, filter, find, map, sort. Select a collection property below."
       }
     },
     "advice": {
@@ -87,7 +91,8 @@
       "executeAction": "Always check `canExecuteAction(actionName)` before calling `executeAction`. If the action is unavailable — the host will return an error.",
       "onControlUpdate": "Always call `api.getEntity()` again inside the callback. The old `entity` reference may point to stale data.",
       "ui": "Portal + CSS Modules + `--theme_*` = safe and isolated UI. Do not write global styles, do not inject DOM directly into the host container.",
-      "errorHandling": "All errors must be logged via `context.logger.error()`. ErrorBoundary catches only render errors — async errors (`Promise`, `setTimeout`) pass through and require `try/catch`."
+      "errorHandling": "All errors must be logged via `context.logger.error()`. ErrorBoundary catches only render errors — async errors (`Promise`, `setTimeout`) pass through and require `try/catch`.",
+      "childCollection": "All child entity operations go through the collection methods. Do not mutate the array directly. `addNew` and `remove` are async — refresh entity via `api.getEntity()` after."
     },
     "labels": {
       "userId": "userId",
@@ -107,7 +112,9 @@
       "actionName": "Action name",
       "status": "Status",
       "updateCount": "Call count",
-      "lastUpdate": "Last call"
+      "lastUpdate": "Last call",
+      "result": "Result",
+      "selectCollection": "Collection"
     },
     "buttons": {
       "logInfo": "Info",
@@ -147,7 +154,9 @@
       "caught": "Error caught by ErrorBoundary!",
       "catchesRender": "Catches render errors",
       "asyncNotCaught": "Async errors (NOT caught)",
-      "caughtAndLogged": "✓ Error caught & logged"
+      "caughtAndLogged": "✓ Error caught & logged",
+      "noCollection": "This entity has no child collections. Section is disabled.",
+      "proxyNote": "Child entity properties are not accessible via reflection — they are host proxy objects. Correct approach: static TypeScript interface + direct property access. Example: src/controls/performed-work-details-grid/"
     },
     "modal": {
       "title": "Demo window",

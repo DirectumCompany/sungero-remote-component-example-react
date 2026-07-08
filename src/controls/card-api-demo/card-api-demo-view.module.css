@@ -181,6 +181,12 @@
   margin-bottom: 6px;
 }
 
+.collTableWrap {
+  overflow-x: auto;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
 .errorFallback {
   padding: 10px;
   border: 1px solid #c62828;
