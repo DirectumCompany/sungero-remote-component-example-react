@@ -2,9 +2,9 @@ import React from 'react';
 import { ILockInfo } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import KeyValueRow from '../../../shared/components/key-value-row';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   lockInfo: ILockInfo | null;
@@ -25,26 +25,19 @@ const { IsLocked, IsLockedByMe, IsLockedHere, OwnerName } = entity.LockInfo;`}
         <table className={sharedStyles.table}>
           <tbody>
             <KeyValueRow
-              label="IsLocked"
+              label='IsLocked'
               value={lockInfo.IsLocked ? t('demo.values.yes') : t('demo.values.no')}
             />
             <KeyValueRow
-              label="IsLockedByMe"
-              value={
-                lockInfo.IsLockedByMe ? t('demo.values.yes') : t('demo.values.no')
-              }
+              label='IsLockedByMe'
+              value={lockInfo.IsLockedByMe ? t('demo.values.yes') : t('demo.values.no')}
             />
             <KeyValueRow
-              label="IsLockedHere"
-              value={
-                lockInfo.IsLockedHere ? t('demo.values.yes') : t('demo.values.no')
-              }
+              label='IsLockedHere'
+              value={lockInfo.IsLockedHere ? t('demo.values.yes') : t('demo.values.no')}
             />
-            <KeyValueRow label="OwnerName" value={lockInfo.OwnerName} />
-            <KeyValueRow
-              label="LockTime"
-              value={new Date(lockInfo.LockTime).toLocaleString()}
-            />
+            <KeyValueRow label='OwnerName' value={lockInfo.OwnerName} />
+            <KeyValueRow label='LockTime' value={new Date(lockInfo.LockTime).toLocaleString()} />
           </tbody>
         </table>
       ) : (

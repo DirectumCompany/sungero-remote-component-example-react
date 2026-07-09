@@ -35,9 +35,9 @@ context.logger.error(new Error(msg), 'template', ...args);`}
       </div>
       <table className={styles.table}>
         <tbody>
-          <KeyValueRow label="Info" value={logCount.info} />
-          <KeyValueRow label="Warn" value={logCount.warn} />
-          <KeyValueRow label="Error" value={logCount.error} />
+          <KeyValueRow label='Info' value={logCount.info} />
+          <KeyValueRow label='Warn' value={logCount.warn} />
+          <KeyValueRow label='Error' value={logCount.error} />
         </tbody>
       </table>
     </Section>

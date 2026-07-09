@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   propertyName: string;
@@ -30,19 +30,21 @@ const ChangePropertySection: React.FC<IProps> = ({
       title={t('demo.sections.changeProperty.title')}
       hint={t('demo.sections.changeProperty.hint', { propertyName: propertyName || '—' })}
       advice={t('demo.advice.changeProperty')}
-      code={propertyName ? `await entity.changeProperty('${propertyName}', 'newValue');` : '// No editable property available'}
+      code={
+        propertyName
+          ? `await entity.changeProperty('${propertyName}', 'newValue');`
+          : '// No editable property available'
+      }
     >
       {hasNoEditableProperty ? (
-        <div className={sharedStyles.noEditableProperty}>
-          {t('demo.errors.noEditableProperty')}
-        </div>
+        <div className={sharedStyles.noEditableProperty}>{t('demo.errors.noEditableProperty')}</div>
       ) : (
         <div className={sharedStyles.actions}>
           <label>
             <span className={sharedStyles.fieldLabel}>{propertyName}:</span>
             <input
               className={sharedStyles.field}
-              type="text"
+              type='text'
               value={editorValue}
               onChange={e => setEditorValue(e.target.value)}
               disabled={!isPropertyEnabled}

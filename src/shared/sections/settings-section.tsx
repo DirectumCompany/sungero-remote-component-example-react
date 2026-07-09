@@ -24,9 +24,7 @@ const settings = await api.getSettings();`}
     >
       <div className={styles.actions}>
         <button className={styles.button} onClick={onLoadSettings} disabled={settingsLoading}>
-          {settingsLoading
-            ? t('demo.buttons.loading')
-            : t('demo.buttons.loadSettings')}
+          {settingsLoading ? t('demo.buttons.loading') : t('demo.buttons.loadSettings')}
         </button>
       </div>
       {settings && (

@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import KeyValueRow from '../../../shared/components/key-value-row';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   actionName: string;
@@ -38,7 +38,7 @@ if (api.canExecuteAction('Save')) {
           <span className={sharedStyles.fieldLabel}>{t('demo.labels.actionName')}:</span>
           <input
             className={sharedStyles.field}
-            type="text"
+            type='text'
             value={actionName}
             onChange={e => onActionNameChange(e.target.value)}
             placeholder={t('demo.placeholders.actionName')}
@@ -56,13 +56,9 @@ if (api.canExecuteAction('Save')) {
         <table className={sharedStyles.table}>
           <tbody>
             <KeyValueRow
-              label="canExecuteAction"
+              label='canExecuteAction'
               value={
-                canExecute === null
-                  ? ''
-                  : canExecute
-                    ? t('demo.values.yes')
-                    : t('demo.values.no')
+                canExecute === null ? '' : canExecute ? t('demo.values.yes') : t('demo.values.no')
               }
             />
             <KeyValueRow

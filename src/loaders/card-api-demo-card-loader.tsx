@@ -1,10 +1,10 @@
 import * as React from 'react';
-import { createRoot } from 'react-dom/client';
 import {
   ControlCleanupCallback,
   ILoaderArgs,
   IRemoteComponentCardApi
 } from '@directum/sungero-remote-component-types';
+import { createRoot } from 'react-dom/client';
 
 import CardApiDemo from '../controls/card-api-demo/card-api-demo';
 

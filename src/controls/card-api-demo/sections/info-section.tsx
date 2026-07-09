@@ -2,8 +2,8 @@ import React from 'react';
 import { IEntityInfo } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   entityInfo: IEntityInfo;

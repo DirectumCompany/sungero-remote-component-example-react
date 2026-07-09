@@ -13,9 +13,8 @@ import UiDemoSection from '../../shared/sections/ui-demo-section';
 import UpdateSection from '../../shared/sections/update-section';
 import ActionsMetadataSection from './sections/actions-metadata-section';
 import CoverExecuteActionSection from './sections/cover-execute-action-section';
-
-import styles from './cover-api-demo-view.module.css';
 import sharedStyles from '../../shared/styles/demo-view.module.css';
+import styles from './cover-api-demo-view.module.css';
 
 interface IViewProps {
   context: IRemoteComponentContext;
@@ -57,44 +56,38 @@ const CoverApiDemoView: React.FC<IViewProps> = ({
   const { t } = useTranslation();
 
   return (
-  <div className={styles.root}>
-    <div className={sharedStyles.layout}>
-      <div className={sharedStyles.column}>
-        <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
-        <ContextSection context={context} />
-        <LoggerSection logCount={logCount} onLog={onLog} />
-        <ErrorHandlingSection
-          renderCrash={renderCrash}
-          onThrowRenderError={onThrowRenderError}
-          onThrowAsyncError={onThrowAsyncError}
-          onSafeAsyncCall={onSafeAsyncCall}
-          safeAsyncResult={safeAsyncResult}
-        />
-        <SettingsSection
-          settings={settings}
-          settingsLoading={settingsLoading}
-          onLoadSettings={onLoadSettings}
-        />
-        <UpdateSection
-          updateCount={updateCount}
-          lastUpdateTime={lastUpdateTime}
-        />
-        <UiDemoSection />
-      </div>
-      <div className={sharedStyles.column}>
-        <h2 className={sharedStyles.groupTitle}>{t('demo.sections.coverGroup')}</h2>
-        <ActionsMetadataSection
-          actions={actions}
-          onExecute={onExecuteAction}
-          actionStatus={actionStatus}
-        />
-        <CoverExecuteActionSection
-          actionStatus={actionStatus}
-          onExecute={onExecuteAction}
-        />
+    <div className={styles.root}>
+      <div className={sharedStyles.layout}>
+        <div className={sharedStyles.column}>
+          <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
+          <ContextSection context={context} />
+          <LoggerSection logCount={logCount} onLog={onLog} />
+          <ErrorHandlingSection
+            renderCrash={renderCrash}
+            onThrowRenderError={onThrowRenderError}
+            onThrowAsyncError={onThrowAsyncError}
+            onSafeAsyncCall={onSafeAsyncCall}
+            safeAsyncResult={safeAsyncResult}
+          />
+          <SettingsSection
+            settings={settings}
+            settingsLoading={settingsLoading}
+            onLoadSettings={onLoadSettings}
+          />
+          <UpdateSection updateCount={updateCount} lastUpdateTime={lastUpdateTime} />
+          <UiDemoSection />
+        </div>
+        <div className={sharedStyles.column}>
+          <h2 className={sharedStyles.groupTitle}>{t('demo.sections.coverGroup')}</h2>
+          <ActionsMetadataSection
+            actions={actions}
+            onExecute={onExecuteAction}
+            actionStatus={actionStatus}
+          />
+          <CoverExecuteActionSection actionStatus={actionStatus} onExecute={onExecuteAction} />
+        </div>
       </div>
     </div>
-  </div>
   );
 };
 

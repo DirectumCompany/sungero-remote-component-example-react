@@ -25,7 +25,10 @@ const ToastContainer: React.FC<IToastContainerProps> = ({ toasts }) => {
   return createPortal(
     <div className={styles.toastContainer}>
       {toasts.map(t => (
-        <div key={t.id} className={`${styles.toast} ${styles[`toast${t.type[0].toUpperCase() + t.type.slice(1)}`] || ''}`}>
+        <div
+          key={t.id}
+          className={`${styles.toast} ${styles[`toast${t.type[0].toUpperCase() + t.type.slice(1)}`] || ''}`}
+        >
           <span className={styles.toastIcon}>{TOAST_ICONS[t.type]}</span>
           <span className={styles.toastMessage}>{t.message}</span>
         </div>

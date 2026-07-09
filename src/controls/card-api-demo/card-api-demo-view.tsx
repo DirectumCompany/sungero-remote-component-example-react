@@ -7,6 +7,12 @@ import {
 } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
+import ContextSection from '../../shared/sections/context-section';
+import ErrorHandlingSection from '../../shared/sections/error-handling-section';
+import LoggerSection from '../../shared/sections/logger-section';
+import SettingsSection from '../../shared/sections/settings-section';
+import UiDemoSection from '../../shared/sections/ui-demo-section';
+import UpdateSection from '../../shared/sections/update-section';
 import ChangePropertySection from './sections/change-property-section';
 import ChildCollectionSection from './sections/child-collection-section';
 import EntitySection from './sections/entity-section';
@@ -14,16 +20,8 @@ import ExecuteActionSection from './sections/execute-action-section';
 import InfoSection from './sections/info-section';
 import LockInfoSection from './sections/lock-info-section';
 import StateSection from './sections/state-section';
-
-import ContextSection from '../../shared/sections/context-section';
-import ErrorHandlingSection from '../../shared/sections/error-handling-section';
-import LoggerSection from '../../shared/sections/logger-section';
-import SettingsSection from '../../shared/sections/settings-section';
-import UiDemoSection from '../../shared/sections/ui-demo-section';
-import UpdateSection from '../../shared/sections/update-section';
-
-import styles from './card-api-demo-view.module.css';
 import sharedStyles from '../../shared/styles/demo-view.module.css';
+import styles from './card-api-demo-view.module.css';
 
 interface IViewProps {
   context: IRemoteComponentContext;
@@ -115,66 +113,63 @@ const CardApiDemoView: React.FC<IViewProps> = ({
   const { t } = useTranslation();
 
   return (
-  <div className={styles.root}>
-    <div className={sharedStyles.layout}>
-      <div className={sharedStyles.column}>
-        <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
-        <ContextSection context={context} />
-        <LoggerSection logCount={logCount} onLog={onLog} />
-        <ErrorHandlingSection
-          renderCrash={renderCrash}
-          onThrowRenderError={onThrowRenderError}
-          onThrowAsyncError={onThrowAsyncError}
-          onSafeAsyncCall={onSafeAsyncCall}
-          safeAsyncResult={safeAsyncResult}
-        />
-        <SettingsSection
-          settings={settings}
-          settingsLoading={settingsLoading}
-          onLoadSettings={onLoadSettings}
-        />
-        <UpdateSection
-          updateCount={updateCount}
-          lastUpdateTime={lastUpdateTime}
-        />
-        <UiDemoSection />
-      </div>
-      <div className={sharedStyles.column}>
-        <h2 className={sharedStyles.groupTitle}>{t('demo.sections.cardGroup')}</h2>
-        <EntitySection entityId={entityId} entityDisplayValue={entityDisplayValue} />
-        <ChildCollectionSection
-          collectionName={collectionName}
-          collectionNames={collectionNames}
-          onCollectionNameChange={onCollectionNameChange}
-          collectionLength={collectionLength}
-          operationResult={collResult}
-          onAddNew={onCollectionAddNew}
-          onRemoveLast={onCollectionRemoveLast}
-          onForEach={onCollectionForEach}
-          onFilter={onCollectionFilter}
-          onFind={onCollectionFind}
-          onMap={onCollectionMap}
-          onSort={onCollectionSort}
-        />
-        <LockInfoSection lockInfo={lockInfo} />
-        <StateSection entityState={entityState} />
-        <InfoSection entityInfo={entityInfo} />
-        <ChangePropertySection
-          propertyName={propertyName}
-          propertyValue={propertyValue}
-          isPropertyEnabled={isPropertyEnabled}
-          onChangeProperty={onChangeProperty}
-        />
-        <ExecuteActionSection
-          actionName={actionName}
-          onActionNameChange={onActionNameChange}
-          canExecute={canExecute}
-          actionStatus={actionStatus}
-          onExecuteAction={onExecuteAction}
-        />
+    <div className={styles.root}>
+      <div className={sharedStyles.layout}>
+        <div className={sharedStyles.column}>
+          <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
+          <ContextSection context={context} />
+          <LoggerSection logCount={logCount} onLog={onLog} />
+          <ErrorHandlingSection
+            renderCrash={renderCrash}
+            onThrowRenderError={onThrowRenderError}
+            onThrowAsyncError={onThrowAsyncError}
+            onSafeAsyncCall={onSafeAsyncCall}
+            safeAsyncResult={safeAsyncResult}
+          />
+          <SettingsSection
+            settings={settings}
+            settingsLoading={settingsLoading}
+            onLoadSettings={onLoadSettings}
+          />
+          <UpdateSection updateCount={updateCount} lastUpdateTime={lastUpdateTime} />
+          <UiDemoSection />
+        </div>
+        <div className={sharedStyles.column}>
+          <h2 className={sharedStyles.groupTitle}>{t('demo.sections.cardGroup')}</h2>
+          <EntitySection entityId={entityId} entityDisplayValue={entityDisplayValue} />
+          <ChildCollectionSection
+            collectionName={collectionName}
+            collectionNames={collectionNames}
+            onCollectionNameChange={onCollectionNameChange}
+            collectionLength={collectionLength}
+            operationResult={collResult}
+            onAddNew={onCollectionAddNew}
+            onRemoveLast={onCollectionRemoveLast}
+            onForEach={onCollectionForEach}
+            onFilter={onCollectionFilter}
+            onFind={onCollectionFind}
+            onMap={onCollectionMap}
+            onSort={onCollectionSort}
+          />
+          <LockInfoSection lockInfo={lockInfo} />
+          <StateSection entityState={entityState} />
+          <InfoSection entityInfo={entityInfo} />
+          <ChangePropertySection
+            propertyName={propertyName}
+            propertyValue={propertyValue}
+            isPropertyEnabled={isPropertyEnabled}
+            onChangeProperty={onChangeProperty}
+          />
+          <ExecuteActionSection
+            actionName={actionName}
+            onActionNameChange={onActionNameChange}
+            canExecute={canExecute}
+            actionStatus={actionStatus}
+            onExecuteAction={onExecuteAction}
+          />
+        </div>
       </div>
     </div>
-  </div>
   );
 };
 

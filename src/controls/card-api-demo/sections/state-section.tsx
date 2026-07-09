@@ -2,9 +2,9 @@ import React from 'react';
 import { IEntityState } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import KeyValueRow from '../../../shared/components/key-value-row';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   entityState: IEntityState;
@@ -25,7 +25,7 @@ Properties.map(p => ({ Name, IsEnabled, IsRequired, IsVisible }));`}
       <table className={sharedStyles.table}>
         <tbody>
           <KeyValueRow
-            label="IsEnabled"
+            label='IsEnabled'
             value={entityState.IsEnabled ? t('demo.values.yes') : t('demo.values.no')}
           />
         </tbody>

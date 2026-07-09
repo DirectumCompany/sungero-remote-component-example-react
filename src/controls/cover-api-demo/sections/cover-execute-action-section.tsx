@@ -10,10 +10,7 @@ interface IProps {
   onExecute: (id: string) => void;
 }
 
-const CoverExecuteActionSection: React.FC<IProps> = ({
-  actionStatus,
-  onExecute
-}) => {
+const CoverExecuteActionSection: React.FC<IProps> = ({ actionStatus, onExecute }) => {
   const { t } = useTranslation();
   const [actionId, setActionId] = React.useState('');
 
@@ -28,15 +25,13 @@ await api.executeAction(guid);`}
     >
       <div className={sharedStyles.actions}>
         <label>
-          <span className={sharedStyles.fieldLabel}>
-            {t('coverApiDemo.labels.actionGuid')}:
-          </span>
+          <span className={sharedStyles.fieldLabel}>{t('coverApiDemo.labels.actionGuid')}:</span>
           <input
             className={sharedStyles.field}
-            type="text"
+            type='text'
             value={actionId}
             onChange={e => setActionId(e.target.value)}
-            placeholder="00000000-0000-0000-0000-000000000000"
+            placeholder='00000000-0000-0000-0000-000000000000'
           />
         </label>
         <button

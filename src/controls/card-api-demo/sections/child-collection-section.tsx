@@ -2,9 +2,9 @@ import React from 'react';
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import KeyValueRow from '../../../shared/components/key-value-row';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   collectionName: string | null;
@@ -74,9 +74,7 @@ col.sort(() => Math.random() - 0.5);
       {collectionName ? (
         <ErrorBoundary FallbackComponent={CollectionErrorFallback}>
           <div className={sharedStyles.loggerBlock}>
-            <div className={sharedStyles.loggerBlockTitle}>
-              {t('demo.errors.proxyNote')}
-            </div>
+            <div className={sharedStyles.loggerBlockTitle}>{t('demo.errors.proxyNote')}</div>
           </div>
 
           {collectionNames.length > 1 && (
@@ -163,18 +161,13 @@ col.sort(() => Math.random() - 0.5);
           {operationResult && (
             <table className={sharedStyles.table}>
               <tbody>
-                <KeyValueRow
-                  label={t('demo.labels.result')}
-                  value={operationResult}
-                />
+                <KeyValueRow label={t('demo.labels.result')} value={operationResult} />
               </tbody>
             </table>
           )}
         </ErrorBoundary>
       ) : (
-        <div className={sharedStyles.empty}>
-          {t('demo.errors.noCollection')}
-        </div>
+        <div className={sharedStyles.empty}>{t('demo.errors.noCollection')}</div>
       )}
     </Section>
   );

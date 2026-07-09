@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import KeyValueRow from '../../../shared/components/key-value-row';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   entityId: number;
@@ -24,8 +24,8 @@ const { Id, DisplayValue } = entity;`}
     >
       <table className={sharedStyles.table}>
         <tbody>
-          <KeyValueRow label="Id" value={entityId} />
-          <KeyValueRow label="DisplayValue" value={entityDisplayValue} />
+          <KeyValueRow label='Id' value={entityId} />
+          <KeyValueRow label='DisplayValue' value={entityDisplayValue} />
         </tbody>
       </table>
     </Section>

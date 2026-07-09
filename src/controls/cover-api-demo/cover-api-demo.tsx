@@ -11,8 +11,8 @@ import { useTranslation } from 'react-i18next';
 
 import '../../../i18n';
 
-import CoverApiDemoView from './cover-api-demo-view';
 import ToastContainer, { IToast } from '../../shared/components/toast';
+import CoverApiDemoView from './cover-api-demo-view';
 
 const DEFAULT_CULTURE = 'en';
 
@@ -90,9 +90,9 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
     [api]
   );
 
-  const [actionStatus, setActionStatus] = React.useState<
-    'idle' | 'pending' | 'success' | 'error'
-  >('idle');
+  const [actionStatus, setActionStatus] = React.useState<'idle' | 'pending' | 'success' | 'error'>(
+    'idle'
+  );
 
   const handleExecuteAction = React.useCallback(
     async (id: string) => {
@@ -120,9 +120,9 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
     }, 0);
   }, []);
 
-  const [safeAsyncResult, setSafeAsyncResult] = React.useState<
-    'idle' | 'success' | 'error'
-  >('idle');
+  const [safeAsyncResult, setSafeAsyncResult] = React.useState<'idle' | 'success' | 'error'>(
+    'idle'
+  );
 
   const handleSafeAsyncCall = React.useCallback(async () => {
     setSafeAsyncResult('idle');
@@ -151,9 +151,7 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
       <div style={{ fontWeight: 'bold', color: '#c62828', marginBottom: 8 }}>
         CoverApiDemo crashed
       </div>
-      <pre style={{ fontSize: 12, whiteSpace: 'pre-wrap', margin: 0 }}>
-        {error.message}
-      </pre>
+      <pre style={{ fontSize: 12, whiteSpace: 'pre-wrap', margin: 0 }}>{error.message}</pre>
     </div>
   );
 

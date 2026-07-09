@@ -10,10 +10,7 @@ interface IProps {
   lastUpdateTime: string | null;
 }
 
-const UpdateSection: React.FC<IProps> = ({
-  updateCount,
-  lastUpdateTime
-}) => {
+const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
   const { t } = useTranslation();
 
   return (

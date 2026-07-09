@@ -1,7 +1,7 @@
 import React from 'react';
 
-import styles from '../styles/demo-view.module.css';
 import Tooltip from './tooltip';
+import styles from '../styles/demo-view.module.css';
 
 interface IProps {
   title: string;

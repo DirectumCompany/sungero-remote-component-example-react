@@ -2,8 +2,8 @@ import React from 'react';
 import { IRemoteCoverActionMetadata } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
-import sharedStyles from '../../../shared/styles/demo-view.module.css';
 import Section from '../../../shared/components/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   actions: IRemoteCoverActionMetadata[];
@@ -11,11 +11,7 @@ interface IProps {
   actionStatus: 'idle' | 'pending' | 'success' | 'error';
 }
 
-const ActionsMetadataSection: React.FC<IProps> = ({
-  actions,
-  onExecute,
-  actionStatus
-}) => {
+const ActionsMetadataSection: React.FC<IProps> = ({ actions, onExecute, actionStatus }) => {
   const { t } = useTranslation();
 
   return (

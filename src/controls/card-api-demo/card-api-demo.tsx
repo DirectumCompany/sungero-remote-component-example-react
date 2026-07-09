@@ -13,8 +13,8 @@ import { useTranslation } from 'react-i18next';
 
 import '../../../i18n';
 
-import CardApiDemoView from './card-api-demo-view';
 import ToastContainer, { IToast } from '../../shared/components/toast';
+import CardApiDemoView from './card-api-demo-view';
 
 const DEFAULT_CULTURE = 'en';
 
@@ -34,8 +34,8 @@ interface IProps {
 
 const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => {
   const [context, setContext] = React.useState(initialContext);
-  const [entity, setEntity] = React.useState<IEntityWithProperties>(
-    () => api.getEntity<IEntityWithProperties>()
+  const [entity, setEntity] = React.useState<IEntityWithProperties>(() =>
+    api.getEntity<IEntityWithProperties>()
   );
 
   const currentCulture = context.currentCulture ?? DEFAULT_CULTURE;
@@ -147,9 +147,9 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
   }, [api]);
 
   const [actionName, setActionName] = React.useState('');
-  const [actionStatus, setActionStatus] = React.useState<
-    'idle' | 'pending' | 'success' | 'error'
-  >('idle');
+  const [actionStatus, setActionStatus] = React.useState<'idle' | 'pending' | 'success' | 'error'>(
+    'idle'
+  );
   const canExecute = actionName ? api.canExecuteAction(actionName) : null;
 
   const handleActionNameChange = React.useCallback((name: string) => {
@@ -184,9 +184,9 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     }, 0);
   }, []);
 
-  const [safeAsyncResult, setSafeAsyncResult] = React.useState<
-    'idle' | 'success' | 'error'
-  >('idle');
+  const [safeAsyncResult, setSafeAsyncResult] = React.useState<'idle' | 'success' | 'error'>(
+    'idle'
+  );
 
   const handleSafeAsyncCall = React.useCallback(async () => {
     setSafeAsyncResult('idle');
@@ -220,8 +220,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
 
   const collection = selectedCollectionName
     ? (entity[selectedCollectionName] as
-        | IChildEntityCollection<IEntityWithProperties, IChildEntityWithProperties>
-        | undefined)
+        IChildEntityCollection<IEntityWithProperties, IChildEntityWithProperties> | undefined)
     : undefined;
   const collectionLength = collection?.length ?? 0;
 
@@ -259,9 +258,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     if (!collection) return;
     const found = collection.find((_item, i) => i > 0);
     setCollResult(
-      found
-        ? `find((_, i) => i > 0): Id = ${found.Id}`
-        : 'find((_, i) => i > 0): not found'
+      found ? `find((_, i) => i > 0): Id = ${found.Id}` : 'find((_, i) => i > 0): not found'
     );
   }, [collection]);
 
@@ -293,9 +290,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
       <div style={{ fontWeight: 'bold', color: '#c62828', marginBottom: 8 }}>
         CardApiDemo crashed
       </div>
-      <pre style={{ fontSize: 12, whiteSpace: 'pre-wrap', margin: 0 }}>
-        {error.message}
-      </pre>
+      <pre style={{ fontSize: 12, whiteSpace: 'pre-wrap', margin: 0 }}>{error.message}</pre>
     </div>
   );
 

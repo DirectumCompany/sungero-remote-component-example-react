@@ -14,13 +14,19 @@ const UiDemoSection: React.FC = () => {
   const [modalOpen, setModalOpen] = React.useState(false);
   const [toasts, setToasts] = React.useState<IToast[]>([]);
 
-  const addToast = React.useCallback((type: IToast['type']) => {
-    const id = String(++toastId);
-    setToasts(prev => [...prev, { id, type, message: t(`demo.sections.ui.toastText`, { type }) }]);
-    setTimeout(() => {
-      setToasts(prev => prev.filter(t => t.id !== id));
-    }, 4000);
-  }, [t]);
+  const addToast = React.useCallback(
+    (type: IToast['type']) => {
+      const id = String(++toastId);
+      setToasts(prev => [
+        ...prev,
+        { id, type, message: t(`demo.sections.ui.toastText`, { type }) }
+      ]);
+      setTimeout(() => {
+        setToasts(prev => prev.filter(t => t.id !== id));
+      }, 4000);
+    },
+    [t]
+  );
 
   return (
     <>
@@ -37,9 +43,7 @@ const UiDemoSection: React.FC = () => {
             {t('demo.buttons.openModal')}
           </button>
           <Tooltip content={t('demo.sections.ui.tooltipText')}>
-            <button className={styles.button}>
-              {t('demo.buttons.showTooltip')}
-            </button>
+            <button className={styles.button}>{t('demo.buttons.showTooltip')}</button>
           </Tooltip>
           <button className={styles.button} onClick={() => addToast('info')}>
             {t('demo.buttons.toastInfo')}

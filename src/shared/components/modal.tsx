@@ -47,11 +47,7 @@ const Modal: React.FC<IProps> = ({ isOpen, onClose, title, children }) => {
       <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
         <div className={styles.modalHeader}>
           <span className={styles.modalTitle}>{title}</span>
-          <button
-            className={styles.modalClose}
-            onClick={onClose}
-            aria-label='Закрыть'
-          >
+          <button className={styles.modalClose} onClick={onClose} aria-label='Закрыть'>
             ×
           </button>
         </div>

@@ -60,9 +60,7 @@ try {
 }`}
     >
       <div className={styles.loggerBlock}>
-        <div className={styles.loggerBlockTitle}>
-          {t('demo.errors.catchesRender')}
-        </div>
+        <div className={styles.loggerBlockTitle}>{t('demo.errors.catchesRender')}</div>
         <ErrorBoundary FallbackComponent={ErrorFallback} resetKeys={[renderCrash]}>
           <CrashableBlock crash={renderCrash} />
         </ErrorBoundary>
@@ -74,9 +72,7 @@ try {
       </div>
 
       <div className={styles.loggerBlock}>
-        <div className={styles.loggerBlockTitle}>
-          {t('demo.errors.asyncNotCaught')}
-        </div>
+        <div className={styles.loggerBlockTitle}>{t('demo.errors.asyncNotCaught')}</div>
         <div className={styles.actions}>
           <button className={styles.button} onClick={onThrowAsyncError}>
             {t('demo.buttons.throwAsyncError')}
@@ -85,17 +81,13 @@ try {
       </div>
 
       <div className={styles.loggerBlock}>
-        <div className={styles.loggerBlockTitle}>
-          try/catch + context.logger.error
-        </div>
+        <div className={styles.loggerBlockTitle}>try/catch + context.logger.error</div>
         <div className={styles.actions}>
           <button className={styles.button} onClick={onSafeAsyncCall}>
             {t('demo.buttons.safeAsyncCall')}
           </button>
           {safeAsyncResult === 'error' && (
-            <span className={styles.badge}>
-              {t('demo.errors.caughtAndLogged')}
-            </span>
+            <span className={styles.badge}>{t('demo.errors.caughtAndLogged')}</span>
           )}
         </div>
       </div>
