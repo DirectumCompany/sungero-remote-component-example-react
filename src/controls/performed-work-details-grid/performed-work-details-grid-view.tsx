@@ -76,7 +76,7 @@ const rowKeyGetter = (row: IRowData): number => {
 const handleRowsChange = (rows: IRowData[], info: RowsChangeData<IRowData>) => {
   const index = info.indexes[0];
   if (index === undefined) return;
-  const changedRow = rows[index] as IRowData;
+  const changedRow = rows[index];
   let newValue = changedRow[info.column.key as keyof IRowData] as string | number;
   if (info.column.key === 'Duration') {
     newValue = parseInt(String(newValue), 10);

@@ -177,8 +177,8 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     setSafeAsyncResult('idle');
     try {
       await Promise.reject(new Error('Caught async error'));
-    } catch (err) {
-      context.logger.error(err as Error, 'Safe async call caught an error');
+    } catch (error) {
+      context.logger.error(error as Error, 'Safe async call caught an error');
       setSafeAsyncResult('error');
       return;
     }
@@ -219,7 +219,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
   const handleCollectionRemoveLast = React.useCallback(async () => {
     if (!collection || collection.length === 0) return;
     const items = collection.filter(() => true);
-    const lastItem = items[items.length - 1];
+    const lastItem = items.at(-1);
     if (lastItem) {
       await collection.remove(lastItem);
     }

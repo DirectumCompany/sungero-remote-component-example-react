@@ -128,8 +128,8 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
     setSafeAsyncResult('idle');
     try {
       await Promise.reject(new Error('Caught async error'));
-    } catch (err) {
-      context.logger.error(err as Error, 'Safe async call caught an error');
+    } catch (error) {
+      context.logger.error(error as Error, 'Safe async call caught an error');
       setSafeAsyncResult('error');
       return;
     }
