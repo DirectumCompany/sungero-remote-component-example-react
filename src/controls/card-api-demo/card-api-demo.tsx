@@ -285,8 +285,8 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
         border: '2px solid #c62828',
         borderRadius: 4,
         background: 'rgba(198,40,40,0.08)',
-        color: 'var(--theme_text-primary)',
-        fontFamily: 'var(--theme_font-family)',
+        color: 'var(--demo-text)',
+        fontFamily: 'var(--demo-font)',
         margin: 12
       }}
     >

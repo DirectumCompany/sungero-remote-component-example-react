@@ -1,4 +1,36 @@
+/*
+ * === ТЕМА ХОСТА ===
+ * Единая точка входа для всех зависимостей от хоста.
+ * Каждая переменная ссылается на хост-токен (--theme_*)
+ * с фоллбэком. Если хост не определил переменную —
+ * используется дефолт из светлой темы.
+ *
+ * Разработчик: чтобы адаптировать под своего хоста,
+ * замени имена --theme_* только здесь. Остальной CSS
+ * использует локальные --demo-* и ничего не знает о хосте.
+ */
 .root {
+  --demo-bg: var(--theme_background, #ffffff);
+  --demo-text: var(--theme_text-primary, #121416);
+  --demo-text-secondary: var(--theme_text-secondary, #727272);
+  --demo-font: var(--theme_font-family, -apple-system, 'Segoe UI', sans-serif);
+  --demo-font-size-xs: var(--theme_font-size-xs, 11px);
+  --demo-font-size-m: var(--theme_font-size-m, 13px);
+  --demo-font-size-l: var(--theme_font-size-l, 15px);
+  --demo-font-size-xl: var(--theme_font-size-xl, 18px);
+  --demo-font-weight: var(--theme_font-weight-regular, 400);
+  --demo-font-weight-bold: var(--theme_font-weight-bold, 600);
+  --demo-border: var(--theme_border-color-dark, #d9d9de);
+  --demo-button-border: var(--theme_button-border-color, #dfe0e3);
+  --demo-button-bg: var(--theme_button-background, #f7f7f8);
+  --demo-button-bg-hover: var(--theme_hovered-button-background, #ecedf0);
+  --demo-hover-bg: var(--theme_hover, #f7f7f8);
+  --demo-focus: var(--theme_focused-editor-border-color, #0054a0);
+
+  /*
+   * === ЛОКАЛЬНЫЕ ПЕРЕМЕННЫЕ ===
+   * Не зависят от хоста. Меняй под свой проект.
+   */
   --demo-padding: 12px;
   --demo-gap: 8px;
   --demo-code-font: Consolas, 'Courier New', monospace;
@@ -9,6 +41,6 @@
   overflow: hidden auto;
   height: 100%;
   box-sizing: border-box;
-  background-color: var(--theme_background);
-  color: var(--theme_text-primary);
+  background-color: var(--demo-bg);
+  color: var(--demo-text);
 }
