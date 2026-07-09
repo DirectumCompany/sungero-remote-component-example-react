@@ -77,7 +77,10 @@
       "childCollection": {
         "title": "Дочерние коллекции",
         "hint": "Методы IChildEntityCollection: addNew, remove, forEach, filter, find, map, sort. Свойство-коллекцию можно выбрать ниже."
-      }
+      },
+      "commonGroup": "Общие возможности",
+      "cardGroup": "Card API",
+      "coverGroup": "Cover API"
     },
     "advice": {
       "context": "`context` приходит от хоста и доступен только для чтения. Не пытайся модифицировать его поля — изменения не применятся и не будут видны хосту.",

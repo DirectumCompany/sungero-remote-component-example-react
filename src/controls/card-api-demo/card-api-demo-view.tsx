@@ -5,6 +5,7 @@ import {
   ILockInfo,
   IRemoteComponentContext
 } from '@directum/sungero-remote-component-types';
+import { useTranslation } from 'react-i18next';
 
 import ChangePropertySection from './sections/change-property-section';
 import ChildCollectionSection from './sections/child-collection-section';
@@ -22,6 +23,7 @@ import UiDemoSection from '../../shared/sections/ui-demo-section';
 import UpdateSection from '../../shared/sections/update-section';
 
 import styles from './card-api-demo-view.module.css';
+import sharedStyles from '../../shared/styles/demo-view.module.css';
 
 interface IViewProps {
   context: IRemoteComponentContext;
@@ -109,61 +111,71 @@ const CardApiDemoView: React.FC<IViewProps> = ({
   onCollectionFind,
   onCollectionMap,
   onCollectionSort
-}) => (
+}) => {
+  const { t } = useTranslation();
+
+  return (
   <div className={styles.root}>
-    <div className={styles.grid}>
-      <ContextSection context={context} />
-      <LoggerSection logCount={logCount} onLog={onLog} />
-      <ErrorHandlingSection
-        renderCrash={renderCrash}
-        onThrowRenderError={onThrowRenderError}
-        onThrowAsyncError={onThrowAsyncError}
-        onSafeAsyncCall={onSafeAsyncCall}
-        safeAsyncResult={safeAsyncResult}
-      />
-      <SettingsSection
-        settings={settings}
-        settingsLoading={settingsLoading}
-        onLoadSettings={onLoadSettings}
-      />
-      <EntitySection entityId={entityId} entityDisplayValue={entityDisplayValue} />
-      <ChildCollectionSection
-        collectionName={collectionName}
-        collectionNames={collectionNames}
-        onCollectionNameChange={onCollectionNameChange}
-        collectionLength={collectionLength}
-        operationResult={collResult}
-        onAddNew={onCollectionAddNew}
-        onRemoveLast={onCollectionRemoveLast}
-        onForEach={onCollectionForEach}
-        onFilter={onCollectionFilter}
-        onFind={onCollectionFind}
-        onMap={onCollectionMap}
-        onSort={onCollectionSort}
-      />
-      <LockInfoSection lockInfo={lockInfo} />
-      <StateSection entityState={entityState} />
-      <InfoSection entityInfo={entityInfo} />
-      <ChangePropertySection
-        propertyName={propertyName}
-        propertyValue={propertyValue}
-        isPropertyEnabled={isPropertyEnabled}
-        onChangeProperty={onChangeProperty}
-      />
-      <ExecuteActionSection
-        actionName={actionName}
-        onActionNameChange={onActionNameChange}
-        canExecute={canExecute}
-        actionStatus={actionStatus}
-        onExecuteAction={onExecuteAction}
-      />
-      <UpdateSection
-        updateCount={updateCount}
-        lastUpdateTime={lastUpdateTime}
-      />
-      <UiDemoSection />
+    <div className={sharedStyles.layout}>
+      <div className={sharedStyles.column}>
+        <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
+        <ContextSection context={context} />
+        <LoggerSection logCount={logCount} onLog={onLog} />
+        <ErrorHandlingSection
+          renderCrash={renderCrash}
+          onThrowRenderError={onThrowRenderError}
+          onThrowAsyncError={onThrowAsyncError}
+          onSafeAsyncCall={onSafeAsyncCall}
+          safeAsyncResult={safeAsyncResult}
+        />
+        <SettingsSection
+          settings={settings}
+          settingsLoading={settingsLoading}
+          onLoadSettings={onLoadSettings}
+        />
+        <UpdateSection
+          updateCount={updateCount}
+          lastUpdateTime={lastUpdateTime}
+        />
+        <UiDemoSection />
+      </div>
+      <div className={sharedStyles.column}>
+        <h2 className={sharedStyles.groupTitle}>{t('demo.sections.cardGroup')}</h2>
+        <EntitySection entityId={entityId} entityDisplayValue={entityDisplayValue} />
+        <ChildCollectionSection
+          collectionName={collectionName}
+          collectionNames={collectionNames}
+          onCollectionNameChange={onCollectionNameChange}
+          collectionLength={collectionLength}
+          operationResult={collResult}
+          onAddNew={onCollectionAddNew}
+          onRemoveLast={onCollectionRemoveLast}
+          onForEach={onCollectionForEach}
+          onFilter={onCollectionFilter}
+          onFind={onCollectionFind}
+          onMap={onCollectionMap}
+          onSort={onCollectionSort}
+        />
+        <LockInfoSection lockInfo={lockInfo} />
+        <StateSection entityState={entityState} />
+        <InfoSection entityInfo={entityInfo} />
+        <ChangePropertySection
+          propertyName={propertyName}
+          propertyValue={propertyValue}
+          isPropertyEnabled={isPropertyEnabled}
+          onChangeProperty={onChangeProperty}
+        />
+        <ExecuteActionSection
+          actionName={actionName}
+          onActionNameChange={onActionNameChange}
+          canExecute={canExecute}
+          actionStatus={actionStatus}
+          onExecuteAction={onExecuteAction}
+        />
+      </div>
     </div>
   </div>
-);
+  );
+};
 
 export default CardApiDemoView;

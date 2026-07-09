@@ -6,6 +6,38 @@
   overflow: hidden;
 }
 
+.groupTitle {
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  font-weight: var(--theme_font-weight-bold);
+  color: var(--theme_text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--theme_border-color-dark);
+}
+
+.layout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.column {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 759px) {
+  .layout {
+    flex-direction: column;
+  }
+}
+
 .headerRow {
   display: flex;
   justify-content: space-between;

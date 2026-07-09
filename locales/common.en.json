@@ -77,7 +77,10 @@
       "childCollection": {
         "title": "Child collections",
         "hint": "IChildEntityCollection methods: addNew, remove, forEach, filter, find, map, sort. Select a collection property below."
-      }
+      },
+      "commonGroup": "Common features",
+      "cardGroup": "Card API",
+      "coverGroup": "Cover API"
     },
     "advice": {
       "context": "`context` comes from the host and is read-only. Do not modify its fields — changes will not apply and will not be visible to the host.",
