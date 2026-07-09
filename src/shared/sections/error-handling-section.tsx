@@ -2,8 +2,8 @@ import React from 'react';
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import Section from '../shared/section';
+import Section from '../components/section';
+import styles from '../styles/demo-view.module.css';
 
 interface IProps {
   renderCrash: boolean;
@@ -18,7 +18,7 @@ const ErrorFallback: React.FC<FallbackProps> = ({ error }) => {
 
   return (
     <div className={styles.errorFallback}>
-      <div className={styles.errorTitle}>{t('cardApiDemo.errors.caught')}</div>
+      <div className={styles.errorTitle}>{t('demo.errors.caught')}</div>
       <pre className={styles.errorMessage}>{error.message}</pre>
     </div>
   );
@@ -42,9 +42,9 @@ const ErrorHandlingSection: React.FC<IProps> = ({
 
   return (
     <Section
-      title={t('cardApiDemo.sections.errorHandling.title')}
-      hint={t('cardApiDemo.sections.errorHandling.hint')}
-      advice={t('cardApiDemo.advice.errorHandling')}
+      title={t('demo.sections.errorHandling.title')}
+      hint={t('demo.sections.errorHandling.hint')}
+      advice={t('demo.advice.errorHandling')}
       code={`// ErrorBoundary: ловит ошибки рендера
 <ErrorBoundary FallbackComponent={ErrorFallback}>
   <CrashableBlock crash={renderCrash} />
@@ -61,25 +61,25 @@ try {
     >
       <div className={styles.loggerBlock}>
         <div className={styles.loggerBlockTitle}>
-          {t('cardApiDemo.errors.catchesRender')}
+          {t('demo.errors.catchesRender')}
         </div>
         <ErrorBoundary FallbackComponent={ErrorFallback} resetKeys={[renderCrash]}>
           <CrashableBlock crash={renderCrash} />
         </ErrorBoundary>
         <div className={styles.actions}>
           <button className={styles.button} onClick={onThrowRenderError}>
-            {t('cardApiDemo.buttons.throwRenderError')}
+            {t('demo.buttons.throwRenderError')}
           </button>
         </div>
       </div>
 
       <div className={styles.loggerBlock}>
         <div className={styles.loggerBlockTitle}>
-          {t('cardApiDemo.errors.asyncNotCaught')}
+          {t('demo.errors.asyncNotCaught')}
         </div>
         <div className={styles.actions}>
           <button className={styles.button} onClick={onThrowAsyncError}>
-            {t('cardApiDemo.buttons.throwAsyncError')}
+            {t('demo.buttons.throwAsyncError')}
           </button>
         </div>
       </div>
@@ -90,11 +90,11 @@ try {
         </div>
         <div className={styles.actions}>
           <button className={styles.button} onClick={onSafeAsyncCall}>
-            {t('cardApiDemo.buttons.safeAsyncCall')}
+            {t('demo.buttons.safeAsyncCall')}
           </button>
           {safeAsyncResult === 'error' && (
             <span className={styles.badge}>
-              {t('cardApiDemo.errors.caughtAndLogged')}
+              {t('demo.errors.caughtAndLogged')}
             </span>
           )}
         </div>

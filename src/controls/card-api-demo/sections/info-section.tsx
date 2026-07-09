@@ -2,8 +2,8 @@ import React from 'react';
 import { IEntityInfo } from '@directum/sungero-remote-component-types';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import Section from '../shared/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
+import Section from '../../../shared/components/section';
 
 interface IProps {
   entityInfo: IEntityInfo;
@@ -14,27 +14,27 @@ const InfoSection: React.FC<IProps> = ({ entityInfo }) => {
 
   return (
     <Section
-      title={t('cardApiDemo.sections.info.title')}
-      hint={t('cardApiDemo.sections.info.hint')}
-      advice={t('cardApiDemo.advice.info')}
+      title={t('demo.sections.info.title')}
+      hint={t('demo.sections.info.hint')}
+      advice={t('demo.advice.info')}
       code={`// entity.Info: IEntityInfo
 const { properties } = entity.Info;
 properties.map(p => ({ name, type, displayValue }));`}
     >
-      <table className={styles.table}>
+      <table className={sharedStyles.table}>
         <thead>
           <tr>
-            <th className={styles.value}>{t('cardApiDemo.labels.name')}</th>
-            <th className={styles.value}>{t('cardApiDemo.labels.type')}</th>
-            <th className={styles.value}>{t('cardApiDemo.labels.displayValue')}</th>
+            <th className={sharedStyles.value}>{t('demo.labels.name')}</th>
+            <th className={sharedStyles.value}>{t('demo.labels.type')}</th>
+            <th className={sharedStyles.value}>{t('demo.labels.displayValue')}</th>
           </tr>
         </thead>
         <tbody>
           {entityInfo.properties.map(p => (
             <tr key={p.name}>
-              <td className={styles.value}>{p.name}</td>
-              <td className={styles.value}>{p.type}</td>
-              <td className={styles.value}>{p.displayValue}</td>
+              <td className={sharedStyles.value}>{p.name}</td>
+              <td className={sharedStyles.value}>{p.type}</td>
+              <td className={sharedStyles.value}>{p.displayValue}</td>
             </tr>
           ))}
         </tbody>

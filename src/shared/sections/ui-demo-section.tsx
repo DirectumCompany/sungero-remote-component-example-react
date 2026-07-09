@@ -1,11 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import Modal from '../shared/modal';
-import Section from '../shared/section';
-import ToastContainer, { IToast } from '../shared/toast';
-import Tooltip from '../shared/tooltip';
+import Modal from '../components/modal';
+import Section from '../components/section';
+import ToastContainer, { IToast } from '../components/toast';
+import Tooltip from '../components/tooltip';
+import styles from '../styles/demo-view.module.css';
 
 let toastId = 0;
 
@@ -16,7 +16,7 @@ const UiDemoSection: React.FC = () => {
 
   const addToast = React.useCallback((type: IToast['type']) => {
     const id = String(++toastId);
-    setToasts(prev => [...prev, { id, type, message: t(`cardApiDemo.ui.toastText`, { type }) }]);
+    setToasts(prev => [...prev, { id, type, message: t(`demo.sections.ui.toastText`, { type }) }]);
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
     }, 4000);
@@ -25,40 +25,40 @@ const UiDemoSection: React.FC = () => {
   return (
     <>
       <Section
-        title={t('cardApiDemo.sections.ui.title')}
-        hint={t('cardApiDemo.sections.ui.hint')}
-        advice={t('cardApiDemo.advice.ui')}
+        title={t('demo.sections.ui.title')}
+        hint={t('demo.sections.ui.hint')}
+        advice={t('demo.advice.ui')}
         code={`// Модал: createPortal в document.body
 // Тултип: getBoundingClientRect + Portal + scroll-слежение
 // Тосты: Portal-стек с автоудалением через setTimeout`}
       >
         <div className={styles.actions}>
           <button className={styles.button} onClick={() => setModalOpen(true)}>
-            {t('cardApiDemo.buttons.openModal')}
+            {t('demo.buttons.openModal')}
           </button>
-          <Tooltip content={t('cardApiDemo.ui.tooltipText')}>
+          <Tooltip content={t('demo.sections.ui.tooltipText')}>
             <button className={styles.button}>
-              {t('cardApiDemo.buttons.showTooltip')}
+              {t('demo.buttons.showTooltip')}
             </button>
           </Tooltip>
           <button className={styles.button} onClick={() => addToast('info')}>
-            {t('cardApiDemo.buttons.toastInfo')}
+            {t('demo.buttons.toastInfo')}
           </button>
           <button className={styles.button} onClick={() => addToast('success')}>
-            {t('cardApiDemo.buttons.toastSuccess')}
+            {t('demo.buttons.toastSuccess')}
           </button>
           <button className={styles.button} onClick={() => addToast('error')}>
-            {t('cardApiDemo.buttons.toastError')}
+            {t('demo.buttons.toastError')}
           </button>
         </div>
       </Section>
-      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={t('cardApiDemo.modal.title')}>
-        <p>{t('cardApiDemo.modal.portal')}</p>
-        <p>{t('cardApiDemo.modal.cssModules')}</p>
-        <p>{t('cardApiDemo.modal.theme')}</p>
-        <p>{t('cardApiDemo.modal.escape')}</p>
-        <p>{t('cardApiDemo.modal.focus')}</p>
-        <p>{t('cardApiDemo.modal.stopPropagation')}</p>
+      <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={t('demo.modal.title')}>
+        <p>{t('demo.modal.portal')}</p>
+        <p>{t('demo.modal.cssModules')}</p>
+        <p>{t('demo.modal.theme')}</p>
+        <p>{t('demo.modal.escape')}</p>
+        <p>{t('demo.modal.focus')}</p>
+        <p>{t('demo.modal.stopPropagation')}</p>
       </Modal>
       <ToastContainer toasts={toasts} />
     </>

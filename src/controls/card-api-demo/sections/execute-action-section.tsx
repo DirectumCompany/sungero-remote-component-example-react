@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import KeyValueRow from '../shared/key-value-row';
-import Section from '../shared/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
+import KeyValueRow from '../../../shared/components/key-value-row';
+import Section from '../../../shared/components/section';
 
 interface IProps {
   actionName: string;
@@ -24,36 +24,36 @@ const ExecuteActionSection: React.FC<IProps> = ({
 
   return (
     <Section
-      title={t('cardApiDemo.sections.executeAction.title')}
-      hint={t('cardApiDemo.sections.executeAction.hint')}
-      advice={t('cardApiDemo.advice.executeAction')}
+      title={t('demo.sections.executeAction.title')}
+      hint={t('demo.sections.executeAction.hint')}
+      advice={t('demo.advice.executeAction')}
       code={`// api.canExecuteAction(actionName): boolean
 // api.executeAction(actionName): Promise<void>
 if (api.canExecuteAction('Save')) {
   await api.executeAction('Save');
 }`}
     >
-      <div className={styles.actions}>
+      <div className={sharedStyles.actions}>
         <label>
-          <span className={styles.fieldLabel}>{t('cardApiDemo.labels.actionName')}:</span>
+          <span className={sharedStyles.fieldLabel}>{t('demo.labels.actionName')}:</span>
           <input
-            className={styles.field}
+            className={sharedStyles.field}
             type="text"
             value={actionName}
             onChange={e => onActionNameChange(e.target.value)}
-            placeholder={t('cardApiDemo.placeholders.actionName')}
+            placeholder={t('demo.placeholders.actionName')}
           />
         </label>
         <button
-          className={styles.button}
+          className={sharedStyles.button}
           onClick={onExecuteAction}
           disabled={!actionName || actionStatus === 'pending' || canExecute === false}
         >
-          {t('cardApiDemo.buttons.executeAction')}
+          {t('demo.buttons.executeAction')}
         </button>
       </div>
       {actionName && (
-        <table className={styles.table}>
+        <table className={sharedStyles.table}>
           <tbody>
             <KeyValueRow
               label="canExecuteAction"
@@ -61,21 +61,21 @@ if (api.canExecuteAction('Save')) {
                 canExecute === null
                   ? ''
                   : canExecute
-                    ? t('cardApiDemo.values.yes')
-                    : t('cardApiDemo.values.no')
+                    ? t('demo.values.yes')
+                    : t('demo.values.no')
               }
             />
             <KeyValueRow
-              label={t('cardApiDemo.labels.status')}
+              label={t('demo.labels.status')}
               value={
                 actionStatus === 'pending' ? (
-                  <span className={styles.badge}>{t('cardApiDemo.status.pending')}</span>
+                  <span className={sharedStyles.badge}>{t('demo.status.pending')}</span>
                 ) : actionStatus === 'success' ? (
-                  <span className={styles.badge}>{t('cardApiDemo.status.success')}</span>
+                  <span className={sharedStyles.badge}>{t('demo.status.success')}</span>
                 ) : actionStatus === 'error' ? (
-                  <span className={styles.badge}>{t('cardApiDemo.status.error')}</span>
+                  <span className={sharedStyles.badge}>{t('demo.status.error')}</span>
                 ) : (
-                  <span className={styles.badge}>{t('cardApiDemo.status.idle')}</span>
+                  <span className={sharedStyles.badge}>{t('demo.status.idle')}</span>
                 )
               }
             />

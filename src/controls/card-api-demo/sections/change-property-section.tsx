@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import Section from '../shared/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
+import Section from '../../../shared/components/section';
 
 interface IProps {
   propertyName: string;
@@ -27,21 +27,21 @@ const ChangePropertySection: React.FC<IProps> = ({
 
   return (
     <Section
-      title={t('cardApiDemo.sections.changeProperty.title')}
-      hint={t('cardApiDemo.sections.changeProperty.hint', { propertyName: propertyName || '—' })}
-      advice={t('cardApiDemo.advice.changeProperty')}
+      title={t('demo.sections.changeProperty.title')}
+      hint={t('demo.sections.changeProperty.hint', { propertyName: propertyName || '—' })}
+      advice={t('demo.advice.changeProperty')}
       code={propertyName ? `await entity.changeProperty('${propertyName}', 'newValue');` : '// No editable property available'}
     >
       {hasNoEditableProperty ? (
-        <div className={styles.noEditableProperty}>
-          {t('cardApiDemo.errors.noEditableProperty')}
+        <div className={sharedStyles.noEditableProperty}>
+          {t('demo.errors.noEditableProperty')}
         </div>
       ) : (
-        <div className={styles.actions}>
+        <div className={sharedStyles.actions}>
           <label>
-            <span className={styles.fieldLabel}>{propertyName}:</span>
+            <span className={sharedStyles.fieldLabel}>{propertyName}:</span>
             <input
-              className={styles.field}
+              className={sharedStyles.field}
               type="text"
               value={editorValue}
               onChange={e => setEditorValue(e.target.value)}
@@ -49,11 +49,11 @@ const ChangePropertySection: React.FC<IProps> = ({
             />
           </label>
           <button
-            className={`${styles.button}${!isPropertyEnabled ? ` ${styles.buttonDisabled}` : ''}`}
+            className={`${sharedStyles.button}${!isPropertyEnabled ? ` ${sharedStyles.buttonDisabled}` : ''}`}
             onClick={() => onChangeProperty(editorValue)}
             disabled={!isPropertyEnabled}
           >
-            {t('cardApiDemo.buttons.changeProperty')}
+            {t('demo.buttons.changeProperty')}
           </button>
         </div>
       )}

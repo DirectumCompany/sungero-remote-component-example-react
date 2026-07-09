@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import '../../../i18n';
 
 import CardApiDemoView from './card-api-demo-view';
-import ToastContainer, { IToast } from './shared/toast';
+import ToastContainer, { IToast } from '../../shared/components/toast';
 
 const DEFAULT_CULTURE = 'en';
 

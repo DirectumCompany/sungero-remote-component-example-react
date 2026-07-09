@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import KeyValueRow from '../shared/key-value-row';
-import Section from '../shared/section';
+import KeyValueRow from '../components/key-value-row';
+import Section from '../components/section';
+import styles from '../styles/demo-view.module.css';
 
 interface IProps {
   logCount: { info: number; warn: number; error: number };
@@ -15,22 +15,22 @@ const LoggerSection: React.FC<IProps> = ({ logCount, onLog }) => {
 
   return (
     <Section
-      title={t('cardApiDemo.sections.logger.title')}
-      hint={t('cardApiDemo.sections.logger.hint')}
-      advice={t('cardApiDemo.advice.logger')}
+      title={t('demo.sections.logger.title')}
+      hint={t('demo.sections.logger.hint')}
+      advice={t('demo.advice.logger')}
       code={`context.logger.info('message');
 context.logger.warning('message');
 context.logger.error(new Error(msg), 'template', ...args);`}
     >
       <div className={styles.actions}>
         <button className={styles.button} onClick={() => onLog('info')}>
-          {t('cardApiDemo.buttons.logInfo')}
+          {t('demo.buttons.logInfo')}
         </button>
         <button className={styles.button} onClick={() => onLog('warn')}>
-          {t('cardApiDemo.buttons.logWarn')}
+          {t('demo.buttons.logWarn')}
         </button>
         <button className={styles.button} onClick={() => onLog('error')}>
-          {t('cardApiDemo.buttons.logError')}
+          {t('demo.buttons.logError')}
         </button>
       </div>
       <table className={styles.table}>

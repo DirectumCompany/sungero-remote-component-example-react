@@ -74,6 +74,19 @@ module.exports = {
         { locale: 'en', name: 'Card API demo' },
         { locale: 'ru', name: 'Демо Card API' }
       ]
+    },
+    {
+      name: 'CoverApiDemo',
+      loaders: [
+        {
+          name: 'cover-api-demo-cover-loader',
+          scope: 'Cover'
+        }
+      ],
+      displayNames: [
+        { locale: 'en', name: 'Cover API demo' },
+        { locale: 'ru', name: 'Демо Cover API' }
+      ]
     }
   ]
 };

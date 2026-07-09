@@ -8,17 +8,18 @@ import {
 
 import ChangePropertySection from './sections/change-property-section';
 import ChildCollectionSection from './sections/child-collection-section';
-import ContextSection from './sections/context-section';
 import EntitySection from './sections/entity-section';
-import ErrorHandlingSection from './sections/error-handling-section';
 import ExecuteActionSection from './sections/execute-action-section';
 import InfoSection from './sections/info-section';
 import LockInfoSection from './sections/lock-info-section';
-import LoggerSection from './sections/logger-section';
-import UiDemoSection from './sections/ui-demo-section';
-import SettingsSection from './sections/settings-section';
 import StateSection from './sections/state-section';
-import UpdateSection from './sections/update-section';
+
+import ContextSection from '../../shared/sections/context-section';
+import ErrorHandlingSection from '../../shared/sections/error-handling-section';
+import LoggerSection from '../../shared/sections/logger-section';
+import SettingsSection from '../../shared/sections/settings-section';
+import UiDemoSection from '../../shared/sections/ui-demo-section';
+import UpdateSection from '../../shared/sections/update-section';
 
 import styles from './card-api-demo-view.module.css';
 
@@ -159,8 +160,6 @@ const CardApiDemoView: React.FC<IViewProps> = ({
       <UpdateSection
         updateCount={updateCount}
         lastUpdateTime={lastUpdateTime}
-        onTouchProperty={onTouchProperty}
-        operationStatus={operationStatus}
       />
       <UiDemoSection />
     </div>

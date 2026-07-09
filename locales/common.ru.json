@@ -22,7 +22,7 @@
       "total": "Итого"
     }
   },
-  "cardApiDemo": {
+  "demo": {
     "sections": {
       "context": {
         "title": "Контекст",
@@ -167,6 +167,28 @@
       "escape": "При открытии блокируется прокрутка body и ловится клавиша Escape.",
       "focus": "При закрытии фокус возвращается на элемент, который был активен до открытия.",
       "stopPropagation": "stopPropagation на контенте предотвращает закрытие при клике внутри окна."
+    }
+  },
+  "coverApiDemo": {
+    "sections": {
+      "actionsMetadata": {
+        "title": "getActionsMetadata",
+        "hint": "Получение списка действий обложки через api.getActionsMetadata(). Возвращает массив {id, title, description}."
+      },
+      "coverExecuteAction": {
+        "title": "executeAction (Guid)",
+        "hint": "Выполнение действия обложки по Guid-идентификатору через api.executeAction(id). В отличие от карточки, нет метода canExecuteAction."
+      }
+    },
+    "advice": {
+      "actionsMetadata": "`api.getActionsMetadata()` возвращает актуальный список доступных действий. Используй его для динамического построения UI — не хардкодь идентификаторы.",
+      "coverExecuteAction": "В Cover API действие вызывается по `Guid`. Идентификатор нужно получить из `getActionsMetadata()`. Без `canExecuteAction` — ошибку вернёт сам хост."
+    },
+    "buttons": {
+      "execute": "Выполнить"
+    },
+    "labels": {
+      "actionGuid": "Guid действия"
     }
   }
 }

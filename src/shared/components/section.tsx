@@ -1,6 +1,6 @@
 import React from 'react';
 
-import styles from '../card-api-demo-view.module.css';
+import styles from '../styles/demo-view.module.css';
 import Tooltip from './tooltip';
 
 interface IProps {

@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import KeyValueRow from '../shared/key-value-row';
-import Section from '../shared/section';
+import KeyValueRow from '../components/key-value-row';
+import Section from '../components/section';
+import styles from '../styles/demo-view.module.css';
 
 interface IProps {
   settings: Record<string, string> | null;
@@ -16,17 +16,17 @@ const SettingsSection: React.FC<IProps> = ({ settings, settingsLoading, onLoadSe
 
   return (
     <Section
-      title={t('cardApiDemo.sections.settings.title')}
-      hint={t('cardApiDemo.sections.settings.hint')}
-      advice={t('cardApiDemo.advice.settings')}
+      title={t('demo.sections.settings.title')}
+      hint={t('demo.sections.settings.hint')}
+      advice={t('demo.advice.settings')}
       code={`// api.getSettings(): Promise<Record<string, string>>
 const settings = await api.getSettings();`}
     >
       <div className={styles.actions}>
         <button className={styles.button} onClick={onLoadSettings} disabled={settingsLoading}>
           {settingsLoading
-            ? t('cardApiDemo.buttons.loading')
-            : t('cardApiDemo.buttons.loadSettings')}
+            ? t('demo.buttons.loading')
+            : t('demo.buttons.loadSettings')}
         </button>
       </div>
       {settings && (
@@ -39,7 +39,7 @@ const settings = await api.getSettings();`}
         </table>
       )}
       {settings && Object.keys(settings).length === 0 && (
-        <div className={styles.empty}>{t('cardApiDemo.values.empty')}</div>
+        <div className={styles.empty}>{t('demo.values.empty')}</div>
       )}
     </Section>
   );

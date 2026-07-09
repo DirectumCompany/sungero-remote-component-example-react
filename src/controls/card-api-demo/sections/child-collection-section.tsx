@@ -2,9 +2,9 @@ import React from 'react';
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 
-import styles from '../card-api-demo-view.module.css';
-import KeyValueRow from '../shared/key-value-row';
-import Section from '../shared/section';
+import sharedStyles from '../../../shared/styles/demo-view.module.css';
+import KeyValueRow from '../../../shared/components/key-value-row';
+import Section from '../../../shared/components/section';
 
 interface IProps {
   collectionName: string | null;
@@ -22,9 +22,9 @@ interface IProps {
 }
 
 const CollectionErrorFallback: React.FC<FallbackProps> = ({ error }) => (
-  <div className={styles.errorFallback}>
-    <div className={styles.errorTitle}>Collection error</div>
-    <pre className={styles.errorMessage}>{error.message}</pre>
+  <div className={sharedStyles.errorFallback}>
+    <div className={sharedStyles.errorTitle}>Collection error</div>
+    <pre className={sharedStyles.errorMessage}>{error.message}</pre>
   </div>
 );
 
@@ -46,9 +46,9 @@ const ChildCollectionSection: React.FC<IProps> = ({
 
   return (
     <Section
-      title={t('cardApiDemo.sections.childCollection.title')}
-      hint={t('cardApiDemo.sections.childCollection.hint')}
-      advice={t('cardApiDemo.advice.childCollection')}
+      title={t('demo.sections.childCollection.title')}
+      hint={t('demo.sections.childCollection.hint')}
+      advice={t('demo.advice.childCollection')}
       code={
         collectionName
           ? `// Методы коллекции (без предположений о свойствах):
@@ -73,20 +73,20 @@ col.sort(() => Math.random() - 0.5);
     >
       {collectionName ? (
         <ErrorBoundary FallbackComponent={CollectionErrorFallback}>
-          <div className={styles.loggerBlock}>
-            <div className={styles.loggerBlockTitle}>
-              {t('cardApiDemo.errors.proxyNote')}
+          <div className={sharedStyles.loggerBlock}>
+            <div className={sharedStyles.loggerBlockTitle}>
+              {t('demo.errors.proxyNote')}
             </div>
           </div>
 
           {collectionNames.length > 1 && (
-            <div className={styles.actions}>
+            <div className={sharedStyles.actions}>
               <label>
-                <span className={styles.fieldLabel}>
-                  {t('cardApiDemo.labels.selectCollection')}:
+                <span className={sharedStyles.fieldLabel}>
+                  {t('demo.labels.selectCollection')}:
                 </span>
                 <select
-                  className={styles.field}
+                  className={sharedStyles.field}
                   value={collectionName}
                   onChange={e => onCollectionNameChange(e.target.value)}
                 >
@@ -100,28 +100,28 @@ col.sort(() => Math.random() - 0.5);
             </div>
           )}
 
-          <table className={styles.table}>
+          <table className={sharedStyles.table}>
             <tbody>
               <KeyValueRow
                 label={`${collectionName}.length`}
-                value={<span className={styles.counter}>{collectionLength}</span>}
+                value={<span className={sharedStyles.counter}>{collectionLength}</span>}
               />
             </tbody>
           </table>
 
-          <div className={styles.actions}>
-            <button className={styles.button} onClick={onAddNew}>
+          <div className={sharedStyles.actions}>
+            <button className={sharedStyles.button} onClick={onAddNew}>
               addNew()
             </button>
             <button
-              className={styles.button}
+              className={sharedStyles.button}
               onClick={onRemoveLast}
               disabled={collectionLength === 0}
             >
               remove(last)
             </button>
             <button
-              className={styles.button}
+              className={sharedStyles.button}
               onClick={onForEach}
               disabled={collectionLength === 0}
             >
@@ -129,30 +129,30 @@ col.sort(() => Math.random() - 0.5);
             </button>
           </div>
 
-          <div className={styles.actions}>
+          <div className={sharedStyles.actions}>
             <button
-              className={styles.button}
+              className={sharedStyles.button}
               onClick={onFilter}
               disabled={collectionLength === 0}
             >
               filter((_, i) ={'>'} i % 2)
             </button>
             <button
-              className={styles.button}
+              className={sharedStyles.button}
               onClick={onFind}
               disabled={collectionLength === 0}
             >
               find((_, i) ={'>'} i {'>'} 0)
             </button>
             <button
-              className={styles.button}
+              className={sharedStyles.button}
               onClick={onMap}
               disabled={collectionLength === 0}
             >
               map((_, i) ={'>'} i)
             </button>
             <button
-              className={styles.button}
+              className={sharedStyles.button}
               onClick={onSort}
               disabled={collectionLength === 0}
             >
@@ -161,10 +161,10 @@ col.sort(() => Math.random() - 0.5);
           </div>
 
           {operationResult && (
-            <table className={styles.table}>
+            <table className={sharedStyles.table}>
               <tbody>
                 <KeyValueRow
-                  label={t('cardApiDemo.labels.result')}
+                  label={t('demo.labels.result')}
                   value={operationResult}
                 />
               </tbody>
@@ -172,8 +172,8 @@ col.sort(() => Math.random() - 0.5);
           )}
         </ErrorBoundary>
       ) : (
-        <div className={styles.empty}>
-          {t('cardApiDemo.errors.noCollection')}
+        <div className={sharedStyles.empty}>
+          {t('demo.errors.noCollection')}
         </div>
       )}
     </Section>

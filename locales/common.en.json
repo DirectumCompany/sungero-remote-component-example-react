@@ -22,7 +22,7 @@
       "total": "Total"
     }
   },
-  "cardApiDemo": {
+  "demo": {
     "sections": {
       "context": {
         "title": "Context",
@@ -167,6 +167,28 @@
       "escape": "When opened: body scroll is locked, Escape key closes the window.",
       "focus": "When closed: focus returns to the element that was active before opening.",
       "stopPropagation": "stopPropagation on content prevents closing when clicking inside the window."
+    }
+  },
+  "coverApiDemo": {
+    "sections": {
+      "actionsMetadata": {
+        "title": "getActionsMetadata",
+        "hint": "Getting the list of cover actions via api.getActionsMetadata(). Returns an array of {id, title, description}."
+      },
+      "coverExecuteAction": {
+        "title": "executeAction (Guid)",
+        "hint": "Executing a cover action by Guid identifier via api.executeAction(id). Unlike card API, there is no canExecuteAction method."
+      }
+    },
+    "advice": {
+      "actionsMetadata": "`api.getActionsMetadata()` returns the current list of available actions. Use it for dynamic UI — don't hardcode identifiers.",
+      "coverExecuteAction": "In Cover API, actions are called by `Guid`. Get the ID from `getActionsMetadata()`. Without `canExecuteAction` — the host itself returns an error."
+    },
+    "buttons": {
+      "execute": "Execute"
+    },
+    "labels": {
+      "actionGuid": "Action Guid"
     }
   }
 }

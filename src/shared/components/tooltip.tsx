@@ -1,7 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 
-import styles from '../card-api-demo-view.module.css';
+import styles from '../styles/demo-view.module.css';
 
 interface IProps {
   content: string;
