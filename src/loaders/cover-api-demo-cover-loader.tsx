@@ -10,11 +10,7 @@ import CoverApiDemo from '../controls/cover-api-demo/cover-api-demo';
 export default (args: ILoaderArgs): Promise<ControlCleanupCallback> => {
   const root = createRoot(args.container);
   root.render(
-    <CoverApiDemo
-      initialContext={args.initialContext}
-      api={args.api as IRemoteComponentCoverApi}
-      controlInfo={args.controlInfo}
-    />
+    <CoverApiDemo initialContext={args.initialContext} api={args.api as IRemoteComponentCoverApi} />
   );
   return Promise.resolve(() => root.unmount());
 };

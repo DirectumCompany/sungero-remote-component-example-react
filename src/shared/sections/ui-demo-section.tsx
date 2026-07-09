@@ -3,30 +3,15 @@ import { useTranslation } from 'react-i18next';
 
 import Modal from '../components/modal';
 import Section from '../components/section';
-import ToastContainer, { IToast } from '../components/toast';
+import ToastContainer from '../components/toast';
 import Tooltip from '../components/tooltip';
+import { useToast } from '../hooks/use-toast';
 import styles from '../styles/demo-view.module.css';
-
-let toastId = 0;
 
 const UiDemoSection: React.FC = () => {
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = React.useState(false);
-  const [toasts, setToasts] = React.useState<IToast[]>([]);
-
-  const addToast = React.useCallback(
-    (type: IToast['type']) => {
-      const id = String(++toastId);
-      setToasts(prev => [
-        ...prev,
-        { id, type, message: t(`demo.sections.ui.toastText`, { type }) }
-      ]);
-      setTimeout(() => {
-        setToasts(prev => prev.filter(toast => toast.id !== id));
-      }, 4000);
-    },
-    [t]
-  );
+  const { toasts, addToast } = useToast();
 
   return (
     <>
@@ -45,13 +30,24 @@ const UiDemoSection: React.FC = () => {
           <Tooltip content={t('demo.sections.ui.tooltipText')}>
             <button className={styles.button}>{t('demo.buttons.showTooltip')}</button>
           </Tooltip>
-          <button className={styles.button} onClick={() => addToast('info')}>
+          <button
+            className={styles.button}
+            onClick={() => addToast('info', t('demo.sections.ui.toastText', { type: 'info' }))}
+          >
             {t('demo.buttons.toastInfo')}
           </button>
-          <button className={styles.button} onClick={() => addToast('success')}>
+          <button
+            className={styles.button}
+            onClick={() =>
+              addToast('success', t('demo.sections.ui.toastText', { type: 'success' }))
+            }
+          >
             {t('demo.buttons.toastSuccess')}
           </button>
-          <button className={styles.button} onClick={() => addToast('error')}>
+          <button
+            className={styles.button}
+            onClick={() => addToast('error', t('demo.sections.ui.toastText', { type: 'error' }))}
+          >
             {t('demo.buttons.toastError')}
           </button>
         </div>
