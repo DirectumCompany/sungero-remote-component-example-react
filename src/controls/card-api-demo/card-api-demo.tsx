@@ -47,11 +47,11 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
   const [updateCount, setUpdateCount] = React.useState(0);
   const [lastUpdateTime, setLastUpdateTime] = React.useState<string | null>(null);
 
-  let toastIdCounter = 0;
+  const toastIdCounterRef = React.useRef(0);
   const [toasts, setToasts] = React.useState<IToast[]>([]);
 
   const addToast = React.useCallback((type: IToast['type'], message: string) => {
-    const id = String(++toastIdCounter);
+    const id = String(++toastIdCounterRef.current);
     setToasts(prev => [...prev, { id, type, message }]);
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
@@ -70,10 +70,6 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     [api, updateCount, addToast]
   );
   api.onControlUpdate = handleControlUpdate;
-
-  const [operationStatus, setOperationStatus] = React.useState<
-    'idle' | 'pending' | 'success' | 'error'
-  >('idle');
 
   const propertyName = React.useMemo(() => {
     if (controlInfo.propertyName) return controlInfo.propertyName;
@@ -106,17 +102,6 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
     },
     [entity, propertyName]
   );
-
-  const handleTouchProperty = React.useCallback(async () => {
-    if (!propertyName) return;
-    setOperationStatus('pending');
-    try {
-      await entity.changeProperty(propertyName, (entity[propertyName] as string | undefined) ?? '');
-      setOperationStatus('success');
-    } catch {
-      setOperationStatus('error');
-    }
-  }, [entity, controlInfo, propertyName]);
 
   const [logCount, setLogCount] = React.useState({ info: 0, warn: 0, error: 0 });
   const handleLog = React.useCallback(
@@ -210,10 +195,9 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
 
   React.useEffect(() => {
     if (collectionNames.length > 0 && !selectedCollectionName) {
+      const propName = controlInfo.propertyName;
       setSelectedCollectionName(
-        collectionNames.includes(controlInfo.propertyName ?? '')
-          ? controlInfo.propertyName!
-          : collectionNames[0]
+        propName && collectionNames.includes(propName) ? propName : (collectionNames[0] ?? null)
       );
     }
   }, [collectionNames, selectedCollectionName, controlInfo.propertyName]);
@@ -235,7 +219,10 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
   const handleCollectionRemoveLast = React.useCallback(async () => {
     if (!collection || collection.length === 0) return;
     const items = collection.filter(() => true);
-    await collection.remove(items[items.length - 1]);
+    const lastItem = items[items.length - 1];
+    if (lastItem) {
+      await collection.remove(lastItem);
+    }
     setEntity(api.getEntity<IEntityWithProperties>());
   }, [collection, api]);
 
@@ -318,8 +305,6 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
       onExecuteAction={handleExecuteAction}
       updateCount={updateCount}
       lastUpdateTime={lastUpdateTime}
-      onTouchProperty={handleTouchProperty}
-      operationStatus={operationStatus}
       renderCrash={renderCrash}
       onThrowRenderError={handleThrowRenderError}
       onThrowAsyncError={handleThrowAsyncError}

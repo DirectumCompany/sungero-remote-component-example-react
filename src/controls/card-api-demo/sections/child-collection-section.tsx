@@ -158,13 +158,13 @@ col.sort(() => Math.random() - 0.5);
             </button>
           </div>
 
-          {operationResult && (
+          {operationResult ? (
             <table className={sharedStyles.table}>
               <tbody>
                 <KeyValueRow label={t('demo.labels.result')} value={operationResult} />
               </tbody>
             </table>
-          )}
+          ) : null}
         </ErrorBoundary>
       ) : (
         <div className={sharedStyles.empty}>{t('demo.errors.noCollection')}</div>

@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { ControlCleanupCallback, ILoaderArgs } from '@directum/sungero-remote-component-types';
 import { createRoot } from 'react-dom/client';
 

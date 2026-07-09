@@ -15,18 +15,18 @@ const Section: React.FC<IProps> = ({ title, hint, code, advice, children }) => (
   <div className={styles.section}>
     <div className={styles.headerRow}>
       <div className={styles.header}>{title}</div>
-      {advice && (
+      {advice ? (
         <Tooltip content={advice}>
           <span className={styles.adviceIcon}>?</span>
         </Tooltip>
-      )}
+      ) : null}
     </div>
     <div className={styles.hint}>{hint}</div>
-    {code && (
+    {code ? (
       <pre className={styles.code}>
         <code>{code}</code>
       </pre>
-    )}
+    ) : null}
     <div className={styles.body}>{children}</div>
   </div>
 );

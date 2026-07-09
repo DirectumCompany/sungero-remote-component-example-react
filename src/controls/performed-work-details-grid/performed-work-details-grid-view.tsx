@@ -1,5 +1,11 @@
 import React from 'react';
-import DataGrid, { Column, RenderCellProps, renderValue, textEditor } from 'react-data-grid';
+import DataGrid, {
+  Column,
+  RenderCellProps,
+  renderValue,
+  RowsChangeData,
+  textEditor
+} from 'react-data-grid';
 import { useTranslation } from 'react-i18next';
 
 import 'react-data-grid/lib/styles.css';
@@ -23,7 +29,8 @@ interface IRowData {
 
 const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
   const handleClick = async () => {
-    const oldChild = row._entity!;
+    const oldChild = row._entity;
+    if (!oldChild) return;
 
     // Добавляем новую дочернюю сущность в коллекцию.
     const newChild = await oldChild.RootEntity.PerformedWorkDetails.addNew();
@@ -32,7 +39,9 @@ const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
     await newChild.changeProperty('Title', oldChild.Title);
     await newChild.changeProperty('Comment', oldChild.Comment ?? '');
     await newChild.changeProperty('Duration', oldChild.Duration);
-    await newChild.changeProperty('JobKind', oldChild.JobKind as any);
+    if (oldChild.JobKind != null) {
+      await newChild.changeProperty('JobKind', oldChild.JobKind);
+    }
   };
 
   const { t } = useTranslation();
@@ -45,8 +54,11 @@ const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
 
 const RemoveRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
   const handleClick = () => {
+    const entity = row._entity;
+    if (!entity) return;
+
     // Удаляем дочернюю сущность из коллекции.
-    row._entity!.RootEntity.PerformedWorkDetails.remove(row._entity!);
+    entity.RootEntity.PerformedWorkDetails.remove(entity);
   };
 
   const { t } = useTranslation();
@@ -61,31 +73,33 @@ const rowKeyGetter = (row: IRowData): number => {
   return row._entity?.Id ?? -1;
 };
 
-const handleRowsChange = (rows: Array<IRowData>, info: any) => {
-  const changedRow = rows[info.indexes[0]] as any;
-  let newValue = changedRow[info.column.key];
+const handleRowsChange = (rows: IRowData[], info: RowsChangeData<IRowData>) => {
+  const index = info.indexes[0];
+  if (index === undefined) return;
+  const changedRow = rows[index] as IRowData;
+  let newValue = changedRow[info.column.key as keyof IRowData] as string | number;
   if (info.column.key === 'Duration') {
-    newValue = parseInt(newValue, 10);
+    newValue = parseInt(String(newValue), 10);
     if (isNaN(newValue)) throw new Error('Incorrect value.');
   }
 
-  // Изменение свойства дочерней сущности.
-  changedRow._entity?.changeProperty(info.column.key, newValue);
+  changedRow._entity?.changeProperty(info.column.key, newValue as NonNullable<unknown>);
 };
 
-const sum = (arr: Array<number>): number => {
+const sum = (arr: number[]): number => {
   return arr.reduce((partialSum, a) => partialSum + a, 0);
 };
 
 const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const works = entity.PerformedWorkDetails;
   const durationSum = sum(works.map(w => w.Duration));
   const summaryRowId = t('performedWorkDetailsGrid.summary.total');
-  const [summaryRows, setSummaryRows] = React.useState<Array<IRowData>>([
+  const [summaryRows, setSummaryRows] = React.useState<IRowData[]>([
     { Id: summaryRowId, Duration: durationSum }
   ]);
-  if (summaryRows[0].Duration !== durationSum) {
+  const firstSummaryRow = summaryRows[0];
+  if (firstSummaryRow && firstSummaryRow.Duration !== durationSum) {
     setSummaryRows([{ Id: summaryRowId, Duration: durationSum }]);
   }
 
@@ -94,7 +108,7 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
     await works.addNew();
   }, [works]);
 
-  const columns: Array<Column<IRowData>> = React.useMemo(
+  const columns: Column<IRowData>[] = React.useMemo(
     () => [
       {
         key: 'Id',
@@ -102,6 +116,7 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         sortable: true,
         width: 60,
         summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderSummaryCell: renderValue as any
       },
       {
@@ -123,6 +138,7 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         sortable: true,
         summaryCellClass: 'preformed-work-details-grid__summary-cell',
         renderEditCell: textEditor,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderSummaryCell: renderValue as any
       },
       {
@@ -147,10 +163,10 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         width: 91
       }
     ],
-    [i18n.language]
+    [t]
   );
 
-  const data: Array<IRowData> = React.useMemo(
+  const data: IRowData[] = React.useMemo(
     () =>
       works.map(work => ({
         _entity: work,

@@ -39,7 +39,7 @@ const Tooltip: React.FC<IProps> = ({ content, children }) => {
   }, []);
 
   React.useEffect(() => {
-    if (!visible) return;
+    if (!visible) return undefined;
     const raf = requestAnimationFrame(updatePosition);
     window.addEventListener('resize', updatePosition);
     window.addEventListener('scroll', updatePosition, true);
@@ -70,23 +70,24 @@ const Tooltip: React.FC<IProps> = ({ content, children }) => {
       >
         {children}
       </span>
-      {visible &&
-        createPortal(
-          <div
-            ref={tooltipRef}
-            className={styles.tooltip}
-            style={{
-              position: 'fixed',
-              top: `${position.top}px`,
-              left: `${position.left}px`,
-              transform: 'translateX(-50%)'
-            }}
-            role='tooltip'
-          >
-            {renderText(content)}
-          </div>,
-          document.body
-        )}
+      {visible
+        ? createPortal(
+            <div
+              ref={tooltipRef}
+              className={styles.tooltip}
+              style={{
+                position: 'fixed',
+                top: `${position.top}px`,
+                left: `${position.left}px`,
+                transform: 'translateX(-50%)'
+              }}
+              role='tooltip'
+            >
+              {renderText(content)}
+            </div>,
+            document.body
+          )
+        : null}
     </>
   );
 };

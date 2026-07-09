@@ -27,7 +27,7 @@ const settings = await api.getSettings();`}
           {settingsLoading ? t('demo.buttons.loading') : t('demo.buttons.loadSettings')}
         </button>
       </div>
-      {settings && (
+      {settings ? (
         <table className={styles.table}>
           <tbody>
             {Object.entries(settings).map(([key, val]) => (
@@ -35,10 +35,10 @@ const settings = await api.getSettings();`}
             ))}
           </tbody>
         </table>
-      )}
-      {settings && Object.keys(settings).length === 0 && (
+      ) : null}
+      {settings && Object.keys(settings).length === 0 ? (
         <div className={styles.empty}>{t('demo.values.empty')}</div>
-      )}
+      ) : null}
     </Section>
   );
 };

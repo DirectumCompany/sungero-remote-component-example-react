@@ -17,7 +17,7 @@ const Modal: React.FC<IProps> = ({ isOpen, onClose, title, children }) => {
     if (!isOpen) {
       previousFocusRef.current?.focus();
       previousFocusRef.current = null;
-      return;
+      return undefined;
     }
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;

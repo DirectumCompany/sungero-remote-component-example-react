@@ -30,7 +30,7 @@ Properties.map(p => ({ Name, IsEnabled, IsRequired, IsVisible }));`}
           />
         </tbody>
       </table>
-      {entityState.Properties && entityState.Properties.length > 0 && (
+      {entityState.Properties && entityState.Properties.length > 0 ? (
         <>
           <div className={sharedStyles.subheader}>{t('demo.labels.properties')}</div>
           <table className={sharedStyles.table}>
@@ -60,7 +60,7 @@ Properties.map(p => ({ Name, IsEnabled, IsRequired, IsVisible }));`}
             </tbody>
           </table>
         </>
-      )}
+      ) : null}
     </Section>
   );
 };

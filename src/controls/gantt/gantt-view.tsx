@@ -6,7 +6,7 @@ import 'gantt-task-react/dist/index.css';
 import './gantt-view.css';
 
 interface IProps {
-  tasks: Array<Task>;
+  tasks: Task[];
 }
 
 const GanttView: React.FunctionComponent<IProps> = ({ tasks }) => {

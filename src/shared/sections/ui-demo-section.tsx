@@ -22,7 +22,7 @@ const UiDemoSection: React.FC = () => {
         { id, type, message: t(`demo.sections.ui.toastText`, { type }) }
       ]);
       setTimeout(() => {
-        setToasts(prev => prev.filter(t => t.id !== id));
+        setToasts(prev => prev.filter(toast => toast.id !== id));
       }, 4000);
     },
     [t]

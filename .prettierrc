@@ -1,7 +1,7 @@
 {
   "arrowParens": "avoid",
   "bracketSpacing": true,
-  "endOfLine": "auto",
+  "endOfLine": "lf",
   "bracketSameLine": false,
   "jsxSingleQuote": true,
   "printWidth": 100,

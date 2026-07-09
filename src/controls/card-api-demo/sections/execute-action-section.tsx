@@ -52,7 +52,7 @@ if (api.canExecuteAction('Save')) {
           {t('demo.buttons.executeAction')}
         </button>
       </div>
-      {actionName && (
+      {actionName ? (
         <table className={sharedStyles.table}>
           <tbody>
             <KeyValueRow
@@ -77,7 +77,7 @@ if (api.canExecuteAction('Save')) {
             />
           </tbody>
         </table>
-      )}
+      ) : null}
     </Section>
   );
 };

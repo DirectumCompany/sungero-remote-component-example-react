@@ -31,7 +31,7 @@ const PerformedWorkDetailsGrid: React.FC<IProps> = ({ initialContext, api }) => 
   const { i18n } = useTranslation();
   React.useEffect(() => {
     i18n.changeLanguage(currentCulture);
-  }, [currentCulture]);
+  }, [currentCulture, i18n]);
 
   // Задаем обработчик события обновления контрола.
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(

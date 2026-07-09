@@ -16,7 +16,7 @@ const DEFAULT_CULTURE = 'en';
 
 /** Интерфейс для установки свойств сущности. */
 interface IEntityWithProperties extends IEntity {
-  [property: string]: any;
+  [property: string]: unknown;
 }
 
 interface IProps {
@@ -47,7 +47,7 @@ const StringControl: React.FC<IProps> = ({ initialContext, api, controlInfo }) =
   const { t, i18n } = useTranslation();
   React.useEffect(() => {
     i18n.changeLanguage(currentCulture);
-  }, [currentCulture]);
+  }, [currentCulture, i18n]);
 
   // Задаем обработчик события обновления контрола.
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(
@@ -66,7 +66,7 @@ const StringControl: React.FC<IProps> = ({ initialContext, api, controlInfo }) =
       // При изменении значения в контроле, изменяем соответствующее свойство сущности через API.
       await entity.changeProperty(propertyName, newValue);
     },
-    [entity]
+    [entity, propertyName]
   );
 
   const isLocked =

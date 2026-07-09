@@ -15,9 +15,12 @@
     "start:dev:remote": "concurrently \"webpack --mode development --progress=profile\" \"npm run serve\"",
     "prettier:fix": "npx prettier . --write",
     "prettier:check": "npx prettier . --check",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run build:dev:remote",
+    "check:full": "npm run prettier:check && npm run typecheck && npm run lint && npm run build:release",
+    "format": "npm run prettier:fix && npm run lint:fix"
   },
   "devDependencies": {
     "@babel/core": "7.21.4",

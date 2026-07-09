@@ -34,11 +34,11 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
   const [updateCount, setUpdateCount] = React.useState(0);
   const [lastUpdateTime, setLastUpdateTime] = React.useState<string | null>(null);
 
-  let toastIdCounter = 0;
+  const toastIdCounterRef = React.useRef(0);
   const [toasts, setToasts] = React.useState<IToast[]>([]);
 
   const addToast = React.useCallback((type: IToast['type'], message: string) => {
-    const id = String(++toastIdCounter);
+    const id = String(++toastIdCounterRef.current);
     setToasts(prev => [...prev, { id, type, message }]);
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));

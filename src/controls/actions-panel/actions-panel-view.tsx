@@ -9,13 +9,13 @@ export interface IButtonProps {
 }
 
 interface IProps {
-  buttons: Array<IButtonProps>;
+  buttons: IButtonProps[];
 }
 
 const ButtonsPanel: React.FC<IProps> = ({ buttons }) => {
   const panelButtons = buttons.map(b => {
     return (
-      <button className='buttons-panel__button' title={b.title} onClick={b.onClick}>
+      <button key={b.name} className='buttons-panel__button' title={b.title} onClick={b.onClick}>
         {b.name}
       </button>
     );

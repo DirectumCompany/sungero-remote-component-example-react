@@ -28,16 +28,13 @@ const Gantt: React.FC<IProps> = ({ initialContext, api }) => {
   const { i18n } = useTranslation();
   React.useEffect(() => {
     i18n.changeLanguage(currentCulture);
-  }, [currentCulture]);
+  }, [currentCulture, i18n]);
 
   // Задаем обработчик события обновления контрола.
-  const handleControlUpdate: ControlUpdateHandler = React.useCallback(
-    updatedContext => {
-      // Устанавливаем в state актуальный контекст.
-      setContext(updatedContext);
-    },
-    [api]
-  );
+  const handleControlUpdate: ControlUpdateHandler = React.useCallback(updatedContext => {
+    // Устанавливаем в state актуальный контекст.
+    setContext(updatedContext);
+  }, []);
   api.onControlUpdate = handleControlUpdate;
 
   // Инициализируем данные контрола данными из хоста.

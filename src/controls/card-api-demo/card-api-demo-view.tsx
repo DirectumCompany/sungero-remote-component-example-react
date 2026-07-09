@@ -46,8 +46,6 @@ interface IViewProps {
   onExecuteAction: () => void;
   updateCount: number;
   lastUpdateTime: string | null;
-  onTouchProperty: () => Promise<void>;
-  operationStatus: 'idle' | 'pending' | 'success' | 'error';
   renderCrash: boolean;
   onThrowRenderError: () => void;
   onThrowAsyncError: () => void;
@@ -90,8 +88,6 @@ const CardApiDemoView: React.FC<IViewProps> = ({
   onExecuteAction,
   updateCount,
   lastUpdateTime,
-  onTouchProperty,
-  operationStatus,
   renderCrash,
   onThrowRenderError,
   onThrowAsyncError,
