@@ -19,7 +19,7 @@ const LockInfoSection: React.FC<IProps> = ({ lockInfo }) => {
       hint={t('demo.sections.lockInfo.hint')}
       advice={t('demo.advice.lockInfo')}
       code={`// entity.LockInfo: ILockInfo | null
-const { IsLocked, IsLockedByMe, IsLockedHere, OwnerName } = entity.LockInfo;`}
+const { IsLocked, IsLockedByMe, IsLockedHere, OwnerName, LockTime } = entity.LockInfo;`}
     >
       {lockInfo ? (
         <table className={sharedStyles.table}>

@@ -20,7 +20,11 @@ const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
       advice={t('demo.advice.onControlUpdate')}
       code={`// api.onControlUpdate: ControlUpdateHandler
 api.onControlUpdate = (updatedContext) => {
+  setEntity(api.getEntity<T>());
   setContext(updatedContext);
+  setUpdateCount(c => c + 1);
+  setLastUpdateTime(new Date().toLocaleTimeString());
+  addToast('info', \`onControlUpdate #\${count}\`);
 };`}
     >
       <table className={styles.table}>

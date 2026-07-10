@@ -21,7 +21,7 @@ const ActionsMetadataSection: React.FC<IProps> = ({ actions, onExecute, actionSt
       advice={t('coverApiDemo.advice.actionsMetadata')}
       code={`// api.getActionsMetadata(): Array<IRemoteCoverActionMetadata>
 const actions = api.getActionsMetadata();
-// actions: { id: Guid, title, description }
+// actions: { id: Guid, title }
 
 // Выполнение по Guid:
 await api.executeAction(action.id);`}

@@ -19,7 +19,7 @@ const ContextSection: React.FC<IProps> = ({ context }) => {
       hint={t('demo.sections.context.hint')}
       advice={t('demo.advice.context')}
       code={`// IRemoteComponentContext
-const { userId, currentCulture, theme, moduleLicenses } = initialContext;`}
+const { userId, currentCulture, theme, clientId, tenant, moduleLicenses } = initialContext;`}
     >
       <table className={styles.table}>
         <tbody>
