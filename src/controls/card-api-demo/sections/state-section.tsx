@@ -10,6 +10,12 @@ interface IProps {
   entityState: IEntityState;
 }
 
+/**
+ * Демонстрирует entity.State — состояние сущности и её свойств.
+ * Показывает IsEnabled всей сущности и для каждого свойства отдельно:
+ * IsEnabled, IsRequired, IsVisible. Используется для условного рендеринга
+ * и блокировки полей ввода.
+ */
 const StateSection: React.FC<IProps> = ({ entityState }) => {
   const { t } = useTranslation();
 

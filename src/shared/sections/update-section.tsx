@@ -10,6 +10,11 @@ interface IProps {
   lastUpdateTime: string | null;
 }
 
+/**
+ * Демонстрирует api.onControlUpdate — обратный вызов от хоста при
+ * изменении данных карточки или обложки другим контролом.
+ * В обработчике необходимо перезапросить сущность и обновить контекст.
+ */
 const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
   const { t } = useTranslation();
 

@@ -48,6 +48,14 @@ const RootErrorFallback: React.FC<FallbackProps> = ({ error }) => (
   </div>
 );
 
+/**
+ * Демонстрационный контрол Cover API.
+ * Показывает возможности обложки модуля: получение метаданных действий,
+ * выполнение действий по Guid двумя способами (из таблицы и ручной ввод).
+ *
+ * Использует хук useCoverApi, секции рендерятся напрямую в две колонки:
+ * левая — общие, правая — специфичные для Cover API.
+ */
 const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
   const cover = useCoverApi(initialContext, api);
   const { t } = useTranslation();

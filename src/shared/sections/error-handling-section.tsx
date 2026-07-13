@@ -31,6 +31,13 @@ const CrashableBlock: React.FC<{ crash: boolean }> = ({ crash }) => {
   return null;
 };
 
+/**
+ * Демонстрирует обработку ошибок в контроле.
+ *
+ * Важно: ErrorBoundary ловит только ошибки рендера (синхронные).
+ * Асинхронные ошибки (setTimeout, Promise) проходят мимо —
+ * их нужно ловить через try/catch и логировать через context.logger.error.
+ */
 const ErrorHandlingSection: React.FC<IProps> = ({
   renderCrash,
   onThrowRenderError,

@@ -10,6 +10,11 @@ interface IProps {
   onLog: (level: 'info' | 'warn' | 'error') => void;
 }
 
+/**
+ * Демонстрирует context.logger — встроенный логгер хоста.
+ * Поддерживает три уровня: info, warning, error. Для error обязательно
+ * передавать первым аргументом объект Error.
+ */
 const LoggerSection: React.FC<IProps> = ({ logCount, onLog }) => {
   const { t } = useTranslation();
 

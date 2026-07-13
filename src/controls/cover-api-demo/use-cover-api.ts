@@ -11,6 +11,7 @@ import { useToast } from '../../shared/hooks/use-toast';
 
 const DEFAULT_CULTURE = 'en';
 
+/** Результат хука useCoverApi — все данные и обработчики для демонстрации Cover API. */
 export interface ICoverApiResult {
   context: IRemoteComponentContext;
   updateCount: number;
@@ -33,6 +34,14 @@ export interface ICoverApiResult {
   safeAsyncResult: 'idle' | 'success' | 'error';
 }
 
+/**
+ * Хук, инкапсулирующий всю логику демонстрации Cover API.
+ *
+ * В отличие от Card API, обложка не работает с сущностью — вместо getEntity
+ * используется getActionsMetadata (синхронный) и executeAction по Guid.
+ * Состояния выполнения двух секций (таблица метаданных и ручной ввод Guid)
+ * разделены, чтобы не влиять друг на друга.
+ */
 export function useCoverApi(
   initialContext: IRemoteComponentContext,
   api: IRemoteComponentCoverApi
@@ -50,6 +59,7 @@ export function useCoverApi(
 
   const { toasts, addToast } = useToast();
 
+  // Счётчик через useRef — не триггерит пересоздание handleControlUpdate.
   const uiUpdateCountRef = React.useRef(0);
 
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(
@@ -62,6 +72,7 @@ export function useCoverApi(
     },
     [addToast]
   );
+  // Подписка с очисткой: без cleanup обработчик останется висеть после размонтирования.
   React.useEffect(() => {
     api.onControlUpdate = handleControlUpdate;
     return () => {
@@ -101,11 +112,16 @@ export function useCoverApi(
     }
   }, [api]);
 
+  // getActionsMetadata — синхронный метод, возвращает метаданные всех действий обложки.
+  // Каждое действие имеет id (Guid) — он используется для вызова executeAction.
   const actions = React.useMemo<IRemoteCoverActionMetadata[]>(
     () => api.getActionsMetadata(),
     [api]
   );
 
+  // Два независимых состояния выполнения — для таблицы метаданных
+  // и для ручного ввода Guid. Разделены, чтобы статус одной секции
+  // не влиял на отображение другой.
   const [metadataActionStatus, setMetadataActionStatus] = React.useState<
     'idle' | 'pending' | 'success' | 'error'
   >('idle');

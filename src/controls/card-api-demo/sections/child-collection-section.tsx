@@ -28,6 +28,11 @@ const CollectionErrorFallback: React.FC<FallbackProps> = ({ error }) => (
   </div>
 );
 
+/**
+ * Демонстрирует IChildEntityCollection — дочерние коллекции сущности.
+ * Показывает все доступные методы: addNew, remove, forEach, filter, find, map, sort.
+ * После мутирующих операций (addNew/remove) сущность перезапрашивается через getEntity.
+ */
 const ChildCollectionSection: React.FC<IProps> = ({
   collectionName,
   collectionNames,

@@ -53,6 +53,16 @@ const RootErrorFallback: React.FC<FallbackProps> = ({ error }) => (
   </div>
 );
 
+/**
+ * Демонстрационный контрол Card API.
+ * Показывает все возможности работы с сущностью карточки: чтение свойств,
+ * изменение, блокировки, дочерние коллекции, выполнение действий,
+ * логирование, настройки, обработку ошибок.
+ *
+ * Использует хук useCardApi, секции рендерятся напрямую в две колонки:
+ * левая — общие (контекст, логгер, ошибки, настройки, onControlUpdate),
+ * правая — специфичные для Card API (сущность, свойства, действия).
+ */
 const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => {
   const card = useCardApi(initialContext, api, controlInfo);
   const { t } = useTranslation();

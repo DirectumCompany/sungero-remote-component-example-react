@@ -8,6 +8,13 @@ import Tooltip from '../components/tooltip';
 import { useToast } from '../hooks/use-toast';
 import styles from '../styles/demo-view.module.css';
 
+/**
+ * Демонстрирует UI-компоненты, используемые в контролах.
+ *
+ * Все три компонента (Modal, Tooltip, Toast) рендерятся через createPortal
+ * в document.body — они находятся вне DOM-дерева контрола и не подвержены
+ * CSS-изоляции. Для стилизации используются переменные --theme_* напрямую.
+ */
 const UiDemoSection: React.FC = () => {
   const { t } = useTranslation();
   const [modalOpen, setModalOpen] = React.useState(false);

@@ -10,6 +10,11 @@ interface IProps {
   context: IRemoteComponentContext;
 }
 
+/**
+ * Демонстрирует IRemoteComponentContext — контекст, передаваемый хостом.
+ * Содержит информацию о пользователе, культуре, теме оформления,
+ * идентификаторе клиента, тенанте и лицензиях модулей.
+ */
 const ContextSection: React.FC<IProps> = ({ context }) => {
   const { t } = useTranslation();
 

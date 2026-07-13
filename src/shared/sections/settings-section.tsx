@@ -11,6 +11,10 @@ interface IProps {
   onLoadSettings: () => void;
 }
 
+/**
+ * Демонстрирует api.getSettings — асинхронный метод получения настроек
+ * компонента из хоста. Возвращает плоский словарь ключ-значение.
+ */
 const SettingsSection: React.FC<IProps> = ({ settings, settingsLoading, onLoadSettings }) => {
   const { t } = useTranslation();
 

@@ -11,6 +11,11 @@ interface IProps {
   actionStatus: 'idle' | 'pending' | 'success' | 'error';
 }
 
+/**
+ * Демонстрирует api.getActionsMetadata — синхронный метод, возвращающий
+ * список всех действий обложки. Каждое действие содержит id (Guid),
+ * который используется для выполнения через api.executeAction.
+ */
 const ActionsMetadataSection: React.FC<IProps> = ({ actions, onExecute, actionStatus }) => {
   const { t } = useTranslation();
 

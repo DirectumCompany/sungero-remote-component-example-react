@@ -10,6 +10,12 @@ interface IProps {
   lockInfo: ILockInfo | null;
 }
 
+/**
+ * Демонстрирует entity.LockInfo — информацию о блокировке сущности.
+ * Позволяет понять, можно ли редактировать сущность: проверять IsLocked,
+ * IsLockedByMe (заблокирована текущим пользователем) и IsLockedHere
+ * (заблокирована в текущей сессии).
+ */
 const LockInfoSection: React.FC<IProps> = ({ lockInfo }) => {
   const { t } = useTranslation();
 

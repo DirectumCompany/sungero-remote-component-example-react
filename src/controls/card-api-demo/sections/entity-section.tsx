@@ -10,6 +10,11 @@ interface IProps {
   entityDisplayValue: string;
 }
 
+/**
+ * Демонстрирует api.getEntity() — получение прокси-объекта сущности карточки.
+ * Возвращаемый объект содержит Id, DisplayValue и все свойства сущности.
+ * Важно: после onControlUpdate прокси протухает, нужно перезапрашивать.
+ */
 const EntitySection: React.FC<IProps> = ({ entityId, entityDisplayValue }) => {
   const { t } = useTranslation();
 

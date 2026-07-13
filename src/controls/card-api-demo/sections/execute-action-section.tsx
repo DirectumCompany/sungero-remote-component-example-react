@@ -13,6 +13,11 @@ interface IProps {
   onExecuteAction: () => void;
 }
 
+/**
+ * Демонстрирует api.canExecuteAction и api.executeAction.
+ * Перед выполнением действия всегда проверяйте canExecuteAction —
+ * хост может запретить выполнение из-за прав доступа или состояния сущности.
+ */
 const ExecuteActionSection: React.FC<IProps> = ({
   actionName,
   onActionNameChange,

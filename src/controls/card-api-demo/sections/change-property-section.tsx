@@ -11,6 +11,11 @@ interface IProps {
   onChangeProperty: (value: string) => void;
 }
 
+/**
+ * Демонстрирует entity.changeProperty — единственный способ изменить
+ * свойство сущности через API. Прямое присваивание не работает:
+ * сущность является прокси-объектом, все изменения должны идти через этот метод.
+ */
 const ChangePropertySection: React.FC<IProps> = ({
   propertyName,
   propertyValue,

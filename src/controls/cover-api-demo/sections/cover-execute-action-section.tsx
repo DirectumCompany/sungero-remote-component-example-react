@@ -10,6 +10,11 @@ interface IProps {
   onExecute: (id: string) => void;
 }
 
+/**
+ * Демонстрирует api.executeAction по произвольному Guid.
+ * В отличие от Card API, выполнение действия на обложке не требует
+ * проверки canExecuteAction — метод executeAction сам обработает ошибку.
+ */
 const CoverExecuteActionSection: React.FC<IProps> = ({ actionStatus, onExecute }) => {
   const { t } = useTranslation();
   const [actionId, setActionId] = React.useState('');

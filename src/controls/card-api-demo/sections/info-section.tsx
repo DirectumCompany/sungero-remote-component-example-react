@@ -9,6 +9,11 @@ interface IProps {
   entityInfo: IEntityInfo;
 }
 
+/**
+ * Демонстрирует entity.Info — метаданные сущности.
+ * Содержит массив properties с информацией о каждом свойстве:
+ * name (имя для доступа), type (строковый идентификатор типа), displayValue.
+ */
 const InfoSection: React.FC<IProps> = ({ entityInfo }) => {
   const { t } = useTranslation();
 

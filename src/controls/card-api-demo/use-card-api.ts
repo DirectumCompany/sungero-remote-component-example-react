@@ -14,6 +14,11 @@ import { useToast } from '../../shared/hooks/use-toast';
 
 const DEFAULT_CULTURE = 'en';
 
+/**
+ * Расширение IEntity индексной сигнатурой для динамического доступа к свойствам.
+ * Хост возвращает прокси-объект, свойства которого известны только в рантайме —
+ * строгая типизация через дженерик возможна, но для демо нужен универсальный доступ.
+ */
 export interface IEntityWithProperties extends IEntity {
   [property: string]: unknown;
 }
@@ -22,6 +27,7 @@ export interface IChildEntityWithProperties extends IChildEntity<IEntityWithProp
   [property: string]: unknown;
 }
 
+/** Результат хука useCardApi — все данные и обработчики для демонстрации Card API. */
 export interface ICardApiResult {
   context: IRemoteComponentContext;
   updateCount: number;
@@ -61,6 +67,16 @@ export interface ICardApiResult {
   onCollectionSort: () => void;
 }
 
+/**
+ * Хук, инкапсулирующий всю логику демонстрации Card API.
+ *
+ * Покрывает: получение сущности, изменение свойств, дочерние коллекции,
+ * выполнение действий, логирование, настройки, обработку ошибок,
+ * подписку на onControlUpdate.
+ *
+ * Важно: прокси сущности инвалидируется хостом при каждом onControlUpdate —
+ * всегда перезапрашивайте entity через api.getEntity(), не сохраняйте ссылку.
+ */
 export function useCardApi(
   initialContext: IRemoteComponentContext,
   api: IRemoteComponentCardApi,
@@ -82,6 +98,8 @@ export function useCardApi(
 
   const { toasts, addToast } = useToast();
 
+  // Счётчик через useRef — не триггерит пересоздание handleControlUpdate,
+  // в отличие от updateCount в стейте (избегаем лишних перерендеров).
   const uiUpdateCountRef = React.useRef(0);
 
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(
@@ -95,6 +113,8 @@ export function useCardApi(
     },
     [api, addToast]
   );
+  // Подписка с очисткой: без cleanup обработчик останется на api после размонтирования,
+  // что приведёт к утечке памяти и попыткам обновить состояние несуществующего компонента.
   React.useEffect(() => {
     api.onControlUpdate = handleControlUpdate;
     return () => {
@@ -103,6 +123,8 @@ export function useCardApi(
   }, [handleControlUpdate, api]);
 
   const propertyName = React.useMemo(() => {
+    // Если хост передал propertyName через controlInfo — используем его.
+    // Иначе автоопределяем: берём первое enabled-свойство из State.Properties.
     if (controlInfo.propertyName) return controlInfo.propertyName;
     for (const prop of entity.Info.properties) {
       const state = entity.State.Properties?.find(s => s.Name === prop.name);
@@ -128,6 +150,8 @@ export function useCardApi(
   const onChangeProperty = React.useCallback(
     async (newValue: string) => {
       if (!propertyName) return;
+      // Прямое присваивание entity[propertyName] = value не работает:
+      // сущность — прокси, изменения должны идти только через changeProperty.
       await entity.changeProperty(propertyName, newValue);
     },
     [entity, propertyName]
@@ -169,6 +193,7 @@ export function useCardApi(
   const [actionStatus, setActionStatus] = React.useState<'idle' | 'pending' | 'success' | 'error'>(
     'idle'
   );
+  // canExecuteAction возвращает булево, но здесь null означает «действие ещё не выбрано».
   const canExecute = actionName ? api.canExecuteAction(actionName) : null;
 
   const onActionNameChange = React.useCallback((name: string) => {
@@ -219,6 +244,8 @@ export function useCardApi(
     setSafeAsyncResult('success');
   }, [context.logger]);
 
+  // Коллекции определяются по метаданным: свойство считается коллекцией,
+  // если его тип содержит 'collection' (регистронезависимо).
   const collectionNames = React.useMemo(() => {
     return entity.Info.properties
       .filter(p => p.type.toLowerCase().includes('collection'))
@@ -227,6 +254,9 @@ export function useCardApi(
 
   const [collectionName, setCollectionName] = React.useState<string | null>(null);
 
+  // Автовыбор первой коллекции при инициализации.
+  // Если controlInfo.propertyName совпадает с коллекцией — используем её,
+  // иначе берём первую из списка. Не перезаписываем уже выбранную коллекцию.
   React.useEffect(() => {
     if (collectionNames.length > 0 && !collectionName) {
       const propName = controlInfo.propertyName;
@@ -244,6 +274,8 @@ export function useCardApi(
 
   const [collResult, setCollResult] = React.useState('');
 
+  // После мутирующих операций (addNew, remove) необходимо перезапросить сущность —
+  // коллекция внутри прокси обновляется только через getEntity.
   const onCollectionAddNew = React.useCallback(async () => {
     if (!collection) return;
     await collection.addNew();
