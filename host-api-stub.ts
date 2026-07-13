@@ -1,7 +1,12 @@
-import { IEntity, IRemoteComponentCardApi } from '@directum/sungero-remote-component-types';
+import {
+  IEntity,
+  IRemoteComponentCardApi,
+  IRemoteComponentCoverApi,
+  IRemoteCoverActionMetadata
+} from '@directum/sungero-remote-component-types';
 
-/** Заглушка API для отладки в режиме standalone. */
-class HostStubApi implements IRemoteComponentCardApi {
+/** Заглушка API для отладки в режиме standalone. Реализует Card API и Cover API. */
+class HostStubApi implements IRemoteComponentCardApi, IRemoteComponentCoverApi {
   public executeAction(actionName: string): Promise<void> {
     console.log(`Action ${actionName} executed.`);
     return Promise.resolve();
@@ -37,7 +42,35 @@ class HostStubApi implements IRemoteComponentCardApi {
   }
 
   public onControlUpdate?: () => void;
+
+  public getActionsMetadata(): IRemoteCoverActionMetadata[] {
+    return [
+      {
+        id: '00000000-0000-0000-0000-000000000001',
+        title: 'Действие 1',
+        description: 'Тестовое действие №1'
+      },
+      {
+        id: '00000000-0000-0000-0000-000000000002',
+        title: 'Действие 2',
+        description: 'Тестовое действие №2'
+      },
+      {
+        id: '00000000-0000-0000-0000-000000000003',
+        title: 'Действие 3',
+        description: 'Тестовое действие №3 с проверкой статуса'
+      }
+    ];
+  }
+
+  public async getSettings(): Promise<Record<string, string>> {
+    return {
+      setting1: 'value1',
+      setting2: 'value2',
+      setting3: 'value3'
+    };
+  }
 }
 
-const api: IRemoteComponentCardApi = new HostStubApi();
+const api: IRemoteComponentCardApi & IRemoteComponentCoverApi = new HostStubApi();
 export default api;
