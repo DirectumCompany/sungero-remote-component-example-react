@@ -31,19 +31,23 @@ const UiDemoSection: React.FC = () => {
 // Тосты: Portal-стек с автоудалением через setTimeout`}
       >
         <div className={styles.actions}>
-          <button className={styles.button} onClick={() => setModalOpen(true)}>
+          <button type='button' className={styles.button} onClick={() => setModalOpen(true)}>
             {t('demo.buttons.openModal')}
           </button>
           <Tooltip content={t('demo.sections.ui.tooltipText')}>
-            <button className={styles.button}>{t('demo.buttons.showTooltip')}</button>
+            <button type='button' className={styles.button}>
+              {t('demo.buttons.showTooltip')}
+            </button>
           </Tooltip>
           <button
+            type='button'
             className={styles.button}
             onClick={() => addToast('info', t('demo.sections.ui.toastText', { type: 'info' }))}
           >
             {t('demo.buttons.toastInfo')}
           </button>
           <button
+            type='button'
             className={styles.button}
             onClick={() =>
               addToast('success', t('demo.sections.ui.toastText', { type: 'success' }))
@@ -52,6 +56,7 @@ const UiDemoSection: React.FC = () => {
             {t('demo.buttons.toastSuccess')}
           </button>
           <button
+            type='button'
             className={styles.button}
             onClick={() => addToast('error', t('demo.sections.ui.toastText', { type: 'error' }))}
           >

@@ -49,6 +49,7 @@ await api.executeAction(action.id);`}
                 <td className={sharedStyles.value}>{action.title}</td>
                 <td className={sharedStyles.value}>
                   <button
+                    type='button'
                     className={sharedStyles.button}
                     onClick={() => onExecute(action.id)}
                     disabled={actionStatus === 'pending'}

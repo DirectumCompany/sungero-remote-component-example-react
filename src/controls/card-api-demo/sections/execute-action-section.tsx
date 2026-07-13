@@ -50,6 +50,7 @@ if (api.canExecuteAction('Save')) {
           />
         </label>
         <button
+          type='button'
           className={sharedStyles.button}
           onClick={onExecuteAction}
           disabled={!actionName || actionStatus === 'pending' || canExecute === false}

@@ -116,6 +116,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
               <StateSection entityState={card.entity.State} />
               <InfoSection entityInfo={card.entity.Info} />
               <ChangePropertySection
+                key={card.propertyValue}
                 propertyName={card.propertyName}
                 propertyValue={card.propertyValue}
                 isPropertyEnabled={card.isPropertyEnabled}

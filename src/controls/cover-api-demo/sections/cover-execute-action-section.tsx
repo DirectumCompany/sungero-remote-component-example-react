@@ -40,6 +40,7 @@ await api.executeAction(guid);`}
           />
         </label>
         <button
+          type='button'
           className={sharedStyles.button}
           onClick={() => onExecute(actionId)}
           disabled={!actionId || actionStatus === 'pending'}

@@ -57,10 +57,15 @@ localStorage.setItem(key, value);`}
         </tbody>
       </table>
       <div className={styles.actions}>
-        <button className={styles.button} onClick={handleSet}>
+        <button type='button' className={styles.button} onClick={handleSet}>
           {t('demo.buttons.set')}
         </button>
-        <button className={styles.button} onClick={handleRemove} disabled={!storedValue}>
+        <button
+          type='button'
+          className={styles.button}
+          onClick={handleRemove}
+          disabled={!storedValue}
+        >
           {t('demo.buttons.remove')}
         </button>
       </div>

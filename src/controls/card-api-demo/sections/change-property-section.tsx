@@ -23,9 +23,6 @@ const ChangePropertySection: React.FC<IProps> = ({
   onChangeProperty
 }) => {
   const [editorValue, setEditorValue] = React.useState(propertyValue);
-  React.useEffect(() => {
-    setEditorValue(propertyValue);
-  }, [propertyValue]);
   const { t } = useTranslation();
 
   const hasNoEditableProperty = !propertyName;
@@ -56,6 +53,7 @@ const ChangePropertySection: React.FC<IProps> = ({
             />
           </label>
           <button
+            type='button'
             className={`${sharedStyles.button}${!isPropertyEnabled ? ` ${sharedStyles.buttonDisabled}` : ''}`}
             onClick={() => onChangeProperty(editorValue)}
             disabled={!isPropertyEnabled}

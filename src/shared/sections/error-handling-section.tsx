@@ -72,7 +72,7 @@ try {
           <CrashableBlock crash={renderCrash} />
         </ErrorBoundary>
         <div className={styles.actions}>
-          <button className={styles.button} onClick={onThrowRenderError}>
+          <button type='button' className={styles.button} onClick={onThrowRenderError}>
             {t('demo.buttons.throwRenderError')}
           </button>
         </div>
@@ -81,7 +81,7 @@ try {
       <div className={styles.loggerBlock}>
         <div className={styles.loggerBlockTitle}>{t('demo.errors.asyncNotCaught')}</div>
         <div className={styles.actions}>
-          <button className={styles.button} onClick={onThrowAsyncError}>
+          <button type='button' className={styles.button} onClick={onThrowAsyncError}>
             {t('demo.buttons.throwAsyncError')}
           </button>
         </div>
@@ -90,7 +90,7 @@ try {
       <div className={styles.loggerBlock}>
         <div className={styles.loggerBlockTitle}>try/catch + context.logger.error</div>
         <div className={styles.actions}>
-          <button className={styles.button} onClick={onSafeAsyncCall}>
+          <button type='button' className={styles.button} onClick={onSafeAsyncCall}>
             {t('demo.buttons.safeAsyncCall')}
           </button>
           {safeAsyncResult === 'error' && (

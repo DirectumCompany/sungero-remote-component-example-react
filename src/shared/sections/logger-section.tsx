@@ -28,13 +28,13 @@ context.logger.warning('message');
 context.logger.error(new Error(msg), 'template', ...args);`}
     >
       <div className={styles.actions}>
-        <button className={styles.button} onClick={() => onLog('info')}>
+        <button type='button' className={styles.button} onClick={() => onLog('info')}>
           {t('demo.buttons.logInfo')}
         </button>
-        <button className={styles.button} onClick={() => onLog('warn')}>
+        <button type='button' className={styles.button} onClick={() => onLog('warn')}>
           {t('demo.buttons.logWarn')}
         </button>
-        <button className={styles.button} onClick={() => onLog('error')}>
+        <button type='button' className={styles.button} onClick={() => onLog('error')}>
           {t('demo.buttons.logError')}
         </button>
       </div>

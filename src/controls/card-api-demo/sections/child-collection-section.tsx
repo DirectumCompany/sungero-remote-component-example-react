@@ -113,10 +113,11 @@ col.sort(() => Math.random() - 0.5);
           </table>
 
           <div className={sharedStyles.actions}>
-            <button className={sharedStyles.button} onClick={onAddNew}>
+            <button type='button' className={sharedStyles.button} onClick={onAddNew}>
               addNew()
             </button>
             <button
+              type='button'
               className={sharedStyles.button}
               onClick={onRemoveLast}
               disabled={collectionLength === 0}
@@ -124,6 +125,7 @@ col.sort(() => Math.random() - 0.5);
               remove(last)
             </button>
             <button
+              type='button'
               className={sharedStyles.button}
               onClick={onForEach}
               disabled={collectionLength === 0}
@@ -134,6 +136,7 @@ col.sort(() => Math.random() - 0.5);
 
           <div className={sharedStyles.actions}>
             <button
+              type='button'
               className={sharedStyles.button}
               onClick={onFilter}
               disabled={collectionLength === 0}
@@ -141,6 +144,7 @@ col.sort(() => Math.random() - 0.5);
               filter((_, i) ={'>'} i % 2)
             </button>
             <button
+              type='button'
               className={sharedStyles.button}
               onClick={onFind}
               disabled={collectionLength === 0}
@@ -148,6 +152,7 @@ col.sort(() => Math.random() - 0.5);
               find((_, i) ={'>'} i {'>'} 0)
             </button>
             <button
+              type='button'
               className={sharedStyles.button}
               onClick={onMap}
               disabled={collectionLength === 0}
@@ -155,6 +160,7 @@ col.sort(() => Math.random() - 0.5);
               map((_, i) ={'>'} i)
             </button>
             <button
+              type='button'
               className={sharedStyles.button}
               onClick={onSort}
               disabled={collectionLength === 0}

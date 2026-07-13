@@ -27,7 +27,12 @@ const SettingsSection: React.FC<IProps> = ({ settings, settingsLoading, onLoadSe
 const settings = await api.getSettings();`}
     >
       <div className={styles.actions}>
-        <button className={styles.button} onClick={onLoadSettings} disabled={settingsLoading}>
+        <button
+          type='button'
+          className={styles.button}
+          onClick={onLoadSettings}
+          disabled={settingsLoading}
+        >
           {settingsLoading ? t('demo.buttons.loading') : t('demo.buttons.loadSettings')}
         </button>
       </div>

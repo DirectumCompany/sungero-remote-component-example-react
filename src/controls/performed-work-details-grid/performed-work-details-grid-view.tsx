@@ -46,7 +46,7 @@ const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
 
   const { t } = useTranslation();
   return (
-    <button className='performed-work-details-grid__row-button' onClick={handleClick}>
+    <button type='button' className='performed-work-details-grid__row-button' onClick={handleClick}>
       {t('performedWorkDetailsGrid.buttons.copy')}
     </button>
   );
@@ -63,7 +63,7 @@ const RemoveRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
 
   const { t } = useTranslation();
   return (
-    <button className='performed-work-details-grid__row-button' onClick={handleClick}>
+    <button type='button' className='performed-work-details-grid__row-button' onClick={handleClick}>
       {t('performedWorkDetailsGrid.buttons.remove')}
     </button>
   );
@@ -183,6 +183,7 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
     <div className='performed-work-details-grid'>
       <div className='performed-work-details-grid__top-buttons'>
         <button
+          type='button'
           className='performed-work-details-grid__add-new-button'
           onClick={handleAddEntryClick}
         >
