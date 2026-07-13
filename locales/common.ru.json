@@ -80,13 +80,17 @@
       },
       "commonGroup": "Общие возможности",
       "cardGroup": "Card API",
-      "coverGroup": "Cover API"
+      "coverGroup": "Cover API",
+      "localStorage": {
+        "title": "localStorage",
+        "hint": "Безопасная работа с localStorage через префикс tenant + имя контрола. Без префикса ключи перемешаются между приложениями."
+      }
     },
     "advice": {
       "context": "`context` приходит от хоста и доступен только для чтения. Не пытайся модифицировать его поля — изменения не применятся и не будут видны хосту.",
       "logger": "Используй `context.logger` вместо `console.log`. Сообщения попадают в единый лог веб-клиента, доступный администратору. `console.log` остаётся только в DevTools.",
       "settings": "Никогда не читай `window`, `window.parent` или `document.cookie` для получения настроек. Единственный легальный способ — `api.getSettings()`.",
-      "getEntity": "`entity` — это прокси-объект. Не присваивай свойства напрямую (`entity.Subject = '...'`). Всегда используй `entity.changeProperty()`.",
+      "getEntity": "`entity` — прокси-объект. Не присваивай свойства напрямую (`entity.Subject = '...'`). Всегда используй `entity.changeProperty()`. Ленивая инициализация: `useState(() => api.getEntity())` — функция выполнится один раз при первом рендере.",
       "lockInfo": "Всегда проверяй `LockInfo` перед тем, как позволить пользователю редактировать. Если `IsLocked && !IsLockedByMe && !IsLockedHere` — сущность заблокирована другим клиентом.",
       "state": "Проверяй `IsEnabled` сущности и `IsEnabled`/`IsVisible` каждого свойства. Свойство может быть видимо, но недоступно для редактирования.",
       "info": "Используй `Info.properties` для динамического связывания UI с метаданными сущности. Имя свойства из `controlInfo.propertyName` всегда можно найти в этом массиве.",
@@ -95,7 +99,8 @@
       "onControlUpdate": "Внутри колбека всегда делай `api.getEntity()` заново. Старая ссылка на `entity` может указывать на устаревшие данные.",
       "ui": "Portal + CSS Modules + `--theme_*` = безопасный и изолированный UI. Не пиши стили глобально, не вставляй DOM напрямую в контейнер хоста.",
       "errorHandling": "Все ошибки должны логироваться через `context.logger.error()`. ErrorBoundary ловит только ошибки рендера — асинхронные (`Promise`, `setTimeout`) пролетают мимо и требуют `try/catch`.",
-      "childCollection": "Все операции с дочерними сущностями — через методы коллекции. Не мутируй массив напрямую. `addNew` и `remove` асинхронные — после них обнови entity через `api.getEntity()`."
+      "childCollection": "Все операции с дочерними сущностями — через методы коллекции. Не мутируй массив напрямую. `addNew` и `remove` асинхронные — после них обнови entity через `api.getEntity()`.",
+      "localStorage": "Всегда используй префикс `tenant` + имя контрола в ключах localStorage. Без префикса ключи разных контролов и приложений одного tenant перемешаются. Не читай `window.localStorage` напрямую — используй префикс-функцию."
     },
     "labels": {
       "userId": "userId",
@@ -135,7 +140,9 @@
       "touchProperty": "Проверка",
       "throwRenderError": "Бросить render-ошибку",
       "throwAsyncError": "Бросить async-ошибку",
-      "safeAsyncCall": "Безопасный async-вызов"
+      "safeAsyncCall": "Безопасный async-вызов",
+      "set": "Записать",
+      "remove": "Удалить"
     },
     "placeholders": {
       "actionName": "например, Save"

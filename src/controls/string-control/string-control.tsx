@@ -59,7 +59,12 @@ const StringControl: React.FC<IProps> = ({ initialContext, api, controlInfo }) =
     },
     [api, setEntity]
   );
-  api.onControlUpdate = handleControlUpdate;
+  React.useEffect(() => {
+    api.onControlUpdate = handleControlUpdate;
+    return () => {
+      api.onControlUpdate = undefined;
+    };
+  }, [handleControlUpdate, api]);
 
   const handleChange = React.useCallback(
     async (newValue: string) => {

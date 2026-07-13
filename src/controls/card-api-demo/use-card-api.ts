@@ -82,19 +82,24 @@ export function useCardApi(
 
   const { toasts, addToast } = useToast();
 
+  const uiUpdateCountRef = React.useRef(0);
+
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(
     updatedContext => {
-      const newCount = updateCount + 1;
+      uiUpdateCountRef.current++;
       setEntity(api.getEntity<IEntityWithProperties>());
       setContext(updatedContext);
-      setUpdateCount(newCount);
+      setUpdateCount(uiUpdateCountRef.current);
       setLastUpdateTime(new Date().toLocaleTimeString());
-      addToast('info', `onControlUpdate #${newCount}`);
+      addToast('info', `onControlUpdate #${uiUpdateCountRef.current}`);
     },
-    [api, updateCount, addToast]
+    [api, addToast]
   );
   React.useEffect(() => {
     api.onControlUpdate = handleControlUpdate;
+    return () => {
+      api.onControlUpdate = undefined;
+    };
   }, [handleControlUpdate, api]);
 
   const propertyName = React.useMemo(() => {

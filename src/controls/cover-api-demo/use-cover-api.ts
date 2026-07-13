@@ -50,18 +50,23 @@ export function useCoverApi(
 
   const { toasts, addToast } = useToast();
 
+  const uiUpdateCountRef = React.useRef(0);
+
   const handleControlUpdate: ControlUpdateHandler = React.useCallback(
     updatedContext => {
-      const newCount = updateCount + 1;
+      uiUpdateCountRef.current++;
       setContext(updatedContext);
-      setUpdateCount(newCount);
+      setUpdateCount(uiUpdateCountRef.current);
       setLastUpdateTime(new Date().toLocaleTimeString());
-      addToast('info', `onControlUpdate #${newCount}`);
+      addToast('info', `onControlUpdate #${uiUpdateCountRef.current}`);
     },
-    [updateCount, addToast]
+    [addToast]
   );
   React.useEffect(() => {
     api.onControlUpdate = handleControlUpdate;
+    return () => {
+      api.onControlUpdate = undefined;
+    };
   }, [handleControlUpdate, api]);
 
   const [logCount, setLogCount] = React.useState({

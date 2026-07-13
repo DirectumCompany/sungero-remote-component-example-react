@@ -25,7 +25,7 @@ if (!i18nInstance) {
     .use(initReactI18next)
     .init({
       resources,
-      debug: true,
+      debug: process.env.NODE_ENV !== 'production',
       fallbackLng: 'en',
       supportedLngs: ['en', 'ru', 'en-US', 'ru-RU'],
       initImmediate: false

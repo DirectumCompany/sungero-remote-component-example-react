@@ -11,6 +11,7 @@ import '../../../i18n';
 import ToastContainer from '../../shared/components/toast';
 import ContextSection from '../../shared/sections/context-section';
 import ErrorHandlingSection from '../../shared/sections/error-handling-section';
+import LocalStorageSection from '../../shared/sections/local-storage-section';
 import LoggerSection from '../../shared/sections/logger-section';
 import SettingsSection from '../../shared/sections/settings-section';
 import UiDemoSection from '../../shared/sections/ui-demo-section';
@@ -20,6 +21,8 @@ import CoverExecuteActionSection from './sections/cover-execute-action-section';
 import { useCoverApi } from './use-cover-api';
 import sharedStyles from '../../shared/styles/demo-view.module.css';
 import styles from './cover-api-demo-view.module.css';
+
+const MemoContextSection = React.memo(ContextSection);
 
 interface IProps {
   initialContext: IRemoteComponentContext;
@@ -56,7 +59,7 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
           <div className={sharedStyles.layout}>
             <div className={sharedStyles.column}>
               <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
-              <ContextSection context={cover.context} />
+              <MemoContextSection context={cover.context} />
               <LoggerSection logCount={cover.logCount} onLog={cover.onLog} />
               <ErrorHandlingSection
                 renderCrash={cover.renderCrash}
@@ -74,6 +77,7 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
                 updateCount={cover.updateCount}
                 lastUpdateTime={cover.lastUpdateTime}
               />
+              <LocalStorageSection tenant={cover.context.tenant} />
               <UiDemoSection />
             </div>
             <div className={sharedStyles.column}>

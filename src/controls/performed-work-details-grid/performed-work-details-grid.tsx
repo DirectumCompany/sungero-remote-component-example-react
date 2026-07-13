@@ -44,7 +44,12 @@ const PerformedWorkDetailsGrid: React.FC<IProps> = ({ initialContext, api }) => 
     },
     [api, setEntity]
   );
-  api.onControlUpdate = handleControlUpdate;
+  React.useEffect(() => {
+    api.onControlUpdate = handleControlUpdate;
+    return () => {
+      api.onControlUpdate = undefined;
+    };
+  }, [handleControlUpdate, api]);
 
   return <PerformedWorkDetailsGridView entity={entity} />;
 };

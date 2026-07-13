@@ -12,6 +12,7 @@ import '../../../i18n';
 import ToastContainer from '../../shared/components/toast';
 import ContextSection from '../../shared/sections/context-section';
 import ErrorHandlingSection from '../../shared/sections/error-handling-section';
+import LocalStorageSection from '../../shared/sections/local-storage-section';
 import LoggerSection from '../../shared/sections/logger-section';
 import SettingsSection from '../../shared/sections/settings-section';
 import UiDemoSection from '../../shared/sections/ui-demo-section';
@@ -26,6 +27,8 @@ import StateSection from './sections/state-section';
 import { useCardApi } from './use-card-api';
 import sharedStyles from '../../shared/styles/demo-view.module.css';
 import styles from './card-api-demo-view.module.css';
+
+const MemoContextSection = React.memo(ContextSection);
 
 interface IProps {
   initialContext: IRemoteComponentContext;
@@ -61,7 +64,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
           <div className={sharedStyles.layout}>
             <div className={sharedStyles.column}>
               <h2 className={sharedStyles.groupTitle}>{t('demo.sections.commonGroup')}</h2>
-              <ContextSection context={card.context} />
+              <MemoContextSection context={card.context} />
               <LoggerSection logCount={card.logCount} onLog={card.onLog} />
               <ErrorHandlingSection
                 renderCrash={card.renderCrash}
@@ -76,6 +79,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
                 onLoadSettings={card.onLoadSettings}
               />
               <UpdateSection updateCount={card.updateCount} lastUpdateTime={card.lastUpdateTime} />
+              <LocalStorageSection tenant={card.context.tenant} />
               <UiDemoSection />
             </div>
             <div className={sharedStyles.column}>

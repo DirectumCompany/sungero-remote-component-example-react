@@ -1,4 +1,4 @@
-.preformed-work-details-grid {
+.performed-work-details-grid {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -8,10 +8,11 @@
   overflow-y: auto;
 }
 
-.preformed-work-details-grid__top-buttons {
+.performed-work-details-grid__top-buttons {
+  display: flex;
 }
 
-.preformed-work-details-grid__add-new-button {
+.performed-work-details-grid__add-new-button {
   flex-grow: 1;
   background: var(--theme_primary);
   display: flex;
@@ -29,7 +30,7 @@
   cursor: pointer;
 }
 
-.preformed-work-details-grid__row-button {
+.performed-work-details-grid__row-button {
   flex-grow: 1;
   align-self: center;
   background: var(--theme_primary);
@@ -47,18 +48,18 @@
   cursor: pointer;
 }
 
-.preformed-work-details-grid__add-new-button:hover,
-.preformed-work-details-grid__row-button:hover {
+.performed-work-details-grid__add-new-button:hover,
+.performed-work-details-grid__row-button:hover {
   background-color: var(--theme_hovered-button-background);
   border-color: var(--theme_button-border-color);
 }
 
-.preformed-work-details-grid__grid {
+.performed-work-details-grid__grid {
   background-color: transparent;
   border: none;
 }
 
-.preformed-work-details-grid__grid .rdg-cell[role='columnheader'] {
+.performed-work-details-grid__grid .rdg-cell[role='columnheader'] {
   background-color: var(--theme_hover);
   font-family: var(--theme_font-family);
   font-size: var(--theme_font-size-m);
@@ -67,11 +68,11 @@
   border: none;
 }
 
-.preformed-work-details-grid__grid .rdg-cell[role='columnheader']:hover {
+.performed-work-details-grid__grid .rdg-cell[role='columnheader']:hover {
   background-color: var(--theme_hover-dark);
 }
 
-.preformed-work-details-grid__grid .rdg-cell[role='gridcell'] {
+.performed-work-details-grid__grid .rdg-cell[role='gridcell'] {
   display: flex;
   border: none;
   font-family: var(--theme_font-family);
@@ -80,18 +81,18 @@
   color: var(--theme_grid-row-text-color);
 }
 
-.preformed-work-details-grid__grid .rdg-cell[role='gridcell'][aria-selected='true'] {
+.performed-work-details-grid__grid .rdg-cell[role='gridcell'][aria-selected='true'] {
   outline: 2px solid var(--theme_border-color-secondary);
 }
 
-.preformed-work-details-grid__grid .rdg-row[role='row'] {
+.performed-work-details-grid__grid .rdg-row[role='row'] {
   background-color: transparent;
 }
 
-.preformed-work-details-grid__grid .rdg-row[role='row']:hover {
+.performed-work-details-grid__grid .rdg-row[role='row']:hover {
   background-color: var(--theme_hovered-grid-row-background);
 }
 
-.preformed-work-details-grid__summary-cell {
+.performed-work-details-grid__summary-cell {
   background-color: var(--theme_background);
 }

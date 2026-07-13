@@ -46,7 +46,7 @@ const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
 
   const { t } = useTranslation();
   return (
-    <button className='preformed-work-details-grid__row-button' onClick={handleClick}>
+    <button className='performed-work-details-grid__row-button' onClick={handleClick}>
       {t('performedWorkDetailsGrid.buttons.copy')}
     </button>
   );
@@ -63,7 +63,7 @@ const RemoveRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
 
   const { t } = useTranslation();
   return (
-    <button className='preformed-work-details-grid__row-button' onClick={handleClick}>
+    <button className='performed-work-details-grid__row-button' onClick={handleClick}>
       {t('performedWorkDetailsGrid.buttons.remove')}
     </button>
   );
@@ -115,7 +115,7 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         name: t('performedWorkDetailsGrid.columns.id'),
         sortable: true,
         width: 60,
-        summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        summaryCellClass: 'performed-work-details-grid__summary-cell',
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderSummaryCell: renderValue as any
       },
@@ -123,20 +123,20 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         key: 'Title',
         name: t('performedWorkDetailsGrid.columns.title'),
         sortable: true,
-        summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        summaryCellClass: 'performed-work-details-grid__summary-cell',
         renderEditCell: textEditor
       },
       {
         key: 'JobKind',
         name: t('performedWorkDetailsGrid.columns.jobKind'),
         sortable: true,
-        summaryCellClass: 'preformed-work-details-grid__summary-cell'
+        summaryCellClass: 'performed-work-details-grid__summary-cell'
       },
       {
         key: 'Duration',
         name: t('performedWorkDetailsGrid.columns.duration'),
         sortable: true,
-        summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        summaryCellClass: 'performed-work-details-grid__summary-cell',
         renderEditCell: textEditor,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderSummaryCell: renderValue as any
@@ -145,20 +145,20 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         key: 'Comment',
         name: t('performedWorkDetailsGrid.columns.comment'),
         sortable: true,
-        summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        summaryCellClass: 'performed-work-details-grid__summary-cell',
         renderEditCell: textEditor
       },
       {
         key: 'CopyButton',
         name: '',
-        summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        summaryCellClass: 'performed-work-details-grid__summary-cell',
         renderCell: CopyRowButton,
         width: 104
       },
       {
         key: 'RemoveButton',
         name: '',
-        summaryCellClass: 'preformed-work-details-grid__summary-cell',
+        summaryCellClass: 'performed-work-details-grid__summary-cell',
         renderCell: RemoveRowButton,
         width: 91
       }
@@ -180,17 +180,17 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
   );
 
   return (
-    <div className='preformed-work-details-grid'>
-      <div className='preformed-work-details-grid__top-buttons'>
+    <div className='performed-work-details-grid'>
+      <div className='performed-work-details-grid__top-buttons'>
         <button
-          className='preformed-work-details-grid__add-new-button'
+          className='performed-work-details-grid__add-new-button'
           onClick={handleAddEntryClick}
         >
           {t('performedWorkDetailsGrid.buttons.add')}
         </button>
       </div>
       <DataGrid
-        className='preformed-work-details-grid__grid'
+        className='performed-work-details-grid__grid'
         columns={columns}
         rows={data}
         rowKeyGetter={rowKeyGetter}

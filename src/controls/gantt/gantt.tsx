@@ -35,7 +35,12 @@ const Gantt: React.FC<IProps> = ({ initialContext, api }) => {
     // Устанавливаем в state актуальный контекст.
     setContext(updatedContext);
   }, []);
-  api.onControlUpdate = handleControlUpdate;
+  React.useEffect(() => {
+    api.onControlUpdate = handleControlUpdate;
+    return () => {
+      api.onControlUpdate = undefined;
+    };
+  }, [handleControlUpdate, api]);
 
   // Инициализируем данные контрола данными из хоста.
   const tasks = dataSource.map<Task>(l => ({
