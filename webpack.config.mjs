@@ -1,4 +1,5 @@
 import { createRequire } from 'module';
+import 'dotenv/config';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
@@ -24,7 +25,14 @@ export default (env, argv) => {
     },
     devtool: devMode ? 'eval-source-map' : 'nosources-source-map',
     output: {
-      //path: path.resolve('D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/Sungero.MySuperSolution.Components/DemoComponent'),
+      path:
+        !standaloneMode && devMode && process.env.SUNGERO_DEPLOY_BASE && process.env.SUNGERO_SOLUTION_NAME && process.env.SUNGERO_COMPONENT_NAME
+          ? path.resolve(
+              process.env.SUNGERO_DEPLOY_BASE,
+              `${process.env.SUNGERO_SOLUTION_NAME}.Components`,
+              process.env.SUNGERO_COMPONENT_NAME
+            )
+          : undefined,
       publicPath: '',
       clean: true,
       filename: devMode
