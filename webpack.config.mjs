@@ -24,7 +24,7 @@ export default (env, argv) => {
     },
     devtool: devMode ? 'eval-source-map' : 'nosources-source-map',
     output: {
-      path: path.resolve('D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/Sungero.MySuperSolution.Components/DemoComponent'),
+      //path: path.resolve('D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/Sungero.MySuperSolution.Components/DemoComponent'),
       publicPath: '',
       clean: true,
       filename: devMode
