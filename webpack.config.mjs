@@ -39,7 +39,7 @@ export default (env, argv) => {
         ? `[name]_${manifest.componentVersion}.js`
         : `[name]_${manifest.componentVersion}_[chunkhash:8].js`,
       chunkFilename: devMode
-        ? `chunks/[name]_${manifest.componentVersion}.js`
+        ? `chunks/[name]_${manifest.componentVersion}_[contenthash:8].js`
         : `chunks/[name]_${manifest.componentVersion}_[chunkhash:8].js`,
     },
     resolve: {
