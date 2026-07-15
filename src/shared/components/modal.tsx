@@ -22,6 +22,7 @@ const Modal: React.FC<IProps> = ({ isOpen, onClose, title, children }) => {
 
     previousFocusRef.current = document.activeElement as HTMLElement | null;
 
+    // WORKAROUND-03: ручной keyboard trap и блокировка скролла — API хоста не даёт модального окна
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };

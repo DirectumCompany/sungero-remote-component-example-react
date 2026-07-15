@@ -30,6 +30,7 @@ const Tooltip: React.FC<IProps> = ({ content, children }) => {
 
   const updatePosition = React.useCallback(() => {
     if (!triggerRef.current || !tooltipRef.current) return;
+    // WORKAROUND-02: ручной расчёт позиции через getBoundingClientRect — API хоста не даёт позиционирования
     const rect = triggerRef.current.getBoundingClientRect();
     const tooltipHeight = tooltipRef.current.offsetHeight;
     setPosition({

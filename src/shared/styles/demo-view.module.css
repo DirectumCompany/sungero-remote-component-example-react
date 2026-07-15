@@ -313,6 +313,7 @@
   left: 0;
   right: 0;
   bottom: 0;
+  /* WORKAROUND-01: 10000 — API хоста не предоставляет переменных для z-index порталов */
   z-index: 10000;
   background: rgba(0, 0, 0, 0.4);
   display: flex;
@@ -383,6 +384,7 @@
   max-width: 280px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   pointer-events: none;
+  /* WORKAROUND-01: 10001 — над модалкой, см. WORKAROUND.md#01 */
   z-index: 10001;
   white-space: normal;
   text-align: left;
@@ -402,6 +404,7 @@
   position: fixed;
   bottom: 20px;
   right: 20px;
+  /* WORKAROUND-01: 10002 — поверх всего, см. WORKAROUND.md#01 */
   z-index: 10002;
   display: flex;
   flex-direction: column;
