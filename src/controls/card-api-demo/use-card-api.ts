@@ -126,8 +126,9 @@ export function useCardApi(
     // Если хост передал propertyName через controlInfo — используем его.
     // Иначе автоопределяем: берём первое enabled-свойство из State.Properties.
     if (controlInfo.propertyName) return controlInfo.propertyName;
+    const stateMap = new Map(entity.State.Properties?.map(s => [s.Name, s]) ?? []);
     for (const prop of entity.Info.properties) {
-      const state = entity.State.Properties?.find(s => s.Name === prop.name);
+      const state = stateMap.get(prop.name);
       if (state?.IsEnabled) return prop.name;
     }
     return '';
@@ -247,9 +248,10 @@ export function useCardApi(
   // Коллекции определяются по метаданным: свойство считается коллекцией,
   // если его тип содержит 'collection' (регистронезависимо).
   const collectionNames = React.useMemo(() => {
-    return entity.Info.properties
-      .filter(p => p.type.toLowerCase().includes('collection'))
-      .map(p => p.name);
+    return entity.Info.properties.reduce<string[]>((names, p) => {
+      if (p.type.toLowerCase().includes('collection')) names.push(p.name);
+      return names;
+    }, []);
   }, [entity.Info.properties]);
 
   const [collectionName, setCollectionName] = React.useState<string | null>(null);

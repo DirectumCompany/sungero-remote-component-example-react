@@ -10,15 +10,15 @@ interface IProps {
 
 const renderText = (text: string): React.ReactNode => {
   const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, i) => {
+  return parts.map(part => {
     if (part.startsWith('`') && part.endsWith('`')) {
       return (
-        <code key={i} className={styles.tooltipCode}>
+        <code key={part} className={styles.tooltipCode}>
           {part.slice(1, -1)}
         </code>
       );
     }
-    return <React.Fragment key={i}>{part}</React.Fragment>;
+    return <React.Fragment key={part}>{part}</React.Fragment>;
   });
 };
 

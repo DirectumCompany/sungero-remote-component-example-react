@@ -21,7 +21,7 @@ interface IProps {
 /** Пример стороннего контрола, реализующего грид для отметки выполненных работ. */
 const PerformedWorkDetailsGrid: React.FC<IProps> = ({ initialContext, api }) => {
   // Получаем сущность из карточки веб клиента через метод getEntity.
-  const [entity, setEntity] = React.useState<IPerformedWork>(api.getEntity<IPerformedWork>());
+  const [entity, setEntity] = React.useState<IPerformedWork>(() => api.getEntity<IPerformedWork>());
   // Используем контекст, полученный в момент загрузки стороннего контрола, в качестве начального.
   // После обновления контрола, берем новый контекст.
   const [context, setContext] = React.useState(initialContext);

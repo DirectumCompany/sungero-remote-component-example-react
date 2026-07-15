@@ -54,8 +54,8 @@ const { userId, currentCulture, theme, clientId, tenant, moduleLicenses } = init
         <>
           <div className={styles.subheader}>{t('demo.labels.moduleLicenses')}</div>
           <div className={styles.licenseGrid}>
-            {context.moduleLicenses.map((l, i) => (
-              <div key={i} className={styles.licenseItem}>
+            {context.moduleLicenses.map(l => (
+              <div key={l.name} className={styles.licenseItem}>
                 <span className={styles.licenseName}>{l.name}</span>
                 <span className={styles.licenseVersion}>{l.version}</span>
               </div>

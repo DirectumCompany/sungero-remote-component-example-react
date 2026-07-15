@@ -32,10 +32,13 @@ const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
     const oldChild = row._entity;
     if (!oldChild) return;
 
-    // Добавляем новую дочернюю сущность в коллекцию.
+    const rootEntity = oldChild.RootEntity;
+    const isLocked =
+      rootEntity.LockInfo && rootEntity.LockInfo.IsLocked && !rootEntity.LockInfo.IsLockedByMe;
+    if (isLocked) return;
+
     const newChild = await oldChild.RootEntity.PerformedWorkDetails.addNew();
 
-    // Изменяем свойства дочерней сущности в коллекции.
     await newChild.changeProperty('Title', oldChild.Title);
     await newChild.changeProperty('Comment', oldChild.Comment ?? '');
     await newChild.changeProperty('Duration', oldChild.Duration);
@@ -83,7 +86,14 @@ const handleRowsChange = (rows: IRowData[], info: RowsChangeData<IRowData>) => {
     if (isNaN(newValue)) throw new Error('Incorrect value.');
   }
 
-  changedRow._entity?.changeProperty(info.column.key, newValue as NonNullable<unknown>);
+  if (!changedRow._entity) return;
+
+  const rootEntity = changedRow._entity.RootEntity;
+  const isLocked =
+    rootEntity.LockInfo && rootEntity.LockInfo.IsLocked && !rootEntity.LockInfo.IsLockedByMe;
+  if (isLocked) return;
+
+  changedRow._entity.changeProperty(info.column.key, newValue as NonNullable<unknown>);
 };
 
 const sum = (arr: number[]): number => {
