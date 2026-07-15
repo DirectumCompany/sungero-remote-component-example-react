@@ -31,6 +31,12 @@ yarn-error.log*
 *.swo
 *~
 
+# AI assistants / local tool configs
+.agents/
+.opencode/
+.continue/
+.qwen/
+
 # OS
 Thumbs.db
 .DS_Store
