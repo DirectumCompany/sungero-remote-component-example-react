@@ -6,13 +6,33 @@
 | Скрипт | Назначение |
 |---|---|
 | `npm run build:release` | Релизная сборка в `dist/` для загрузки через Dev Studio |
-| `npm run build:dev:remote` | Dev-сборка remote-режима. Если задана `SUNGERO_DEV_OUTPUT` — пишет на сервер, иначе в `dist/` |
+| `npm run build:dev:remote` | Dev-сборка remote-режима. Если заданы переменные `SUNGERO_DEPLOY_BASE`, `SUNGERO_SOLUTION_NAME` и `SUNGERO_COMPONENT_NAME` в `.env` — пишет на сервер, иначе в `dist/` |
 | `npm run build:dev:standalone` | Dev-сборка standalone-режима (локальная отладка с заглушками) |
-| `npm run start:dev:remote` | Hot-reload: следит за исходниками, пересобирает в серверную папку (`SUNGERO_DEV_OUTPUT` обязательно задать) |
+| `npm run start:dev:remote` | Hot-reload: следит за исходниками, пересобирает в серверную папку (переменные в `.env` обязательны) |
 | `npm run start:dev:standalone` | Hot-reload локальной отладки: сборка + `serve` на `http://localhost:3001` |
 | `npm run serve` | Хостинг собранного контрола из `dist/` на `http://localhost:3001` |
 | `npm run check` | Полная проверка: typecheck + lint + build:dev:remote |
-| `npm run format` | Автоформатирование: prettier + eslint --fix |
+| `npm run check:full` | Расширенная проверка: prettier:check + typecheck + lint + build:release |
+| `npm run format` | Автоформатирование: prettier --write + eslint --fix |
+
+# Настройка окружения
+
+Dev-сборка на сервер использует три переменных окружения, задаваемые через `.env`-файл:
+
+1. Скопировать `.env.example` в `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Заменить значения в `.env` на актуальные:
+   ```env
+   SUNGERO_DEPLOY_BASE=D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules
+   SUNGERO_SOLUTION_NAME=Sungero.MySolution
+   SUNGERO_COMPONENT_NAME=DemoComponent
+   ```
+
+Итоговый путь сборки: `{SUNGERO_DEPLOY_BASE}/{SUNGERO_SOLUTION_NAME}.Components/{SUNGERO_COMPONENT_NAME}`.
+
+`.env` добавлен в `.gitignore` — настройки останутся локальными и не попадут в коммиты.
 
 # Standalone-отладка
 
@@ -48,15 +68,8 @@ npm run start:dev:standalone
 
 ## Однократная настройка
 
-1. Собрать и загрузить компонент через Dev Studio (`npm run build:release` → загрузить `dist/`)
-2. Найти папку компонента на сервере. Обычно это:
-   ```
-   {DirectumLauncher}/etc/_builds_bin/SungeroWebServer/AppliedModules/{SolutionName}.Components/{ComponentName}/
-   ```
-3. Задать переменную окружения (PowerShell):
-   ```powershell
-   $env:SUNGERO_DEV_OUTPUT = "D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules/{SolutionName}.Components/{ComponentName}"
-   ```
+1. Настроить `.env` (см. раздел «Настройка окружения» выше)
+2. Собрать и загрузить компонент через Dev Studio (`npm run build:release` → загрузить `dist/`)
 
 ## Hot-reload разработка
 
@@ -72,14 +85,14 @@ Webpack следит за исходниками, при изменениях п
 npm run build:dev:remote
 ```
 
-Если переменная `SUNGERO_DEV_OUTPUT` не задана — сборка идёт в `dist/`.
+Если переменные в `.env` не заданы — сборка идёт в `dist/`.
 
 ## Важно
 
-- Переменная действует только в dev-режиме и только для remote-сборки
-- `build:release` всегда пишет в `dist/`, независимо от переменной
+- Переменные действуют только в dev-режиме и только для remote-сборки
+- `build:release` всегда пишет в `dist/`, независимо от `.env`
 - Standalone-режим всегда пишет в `dist/`
-- Путь к серверу остаётся локальным — не попадает в коммиты
+- `.env` в `.gitignore` — настройки остаются локальными и не попадают в коммиты
 
 ## Воркараунды
 
