@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import KeyValueRow from '../components/key-value-row';
 import Section from '../components/section';
+import Spinner from '../components/spinner';
 import styles from '../styles/demo-view.module.css';
 
 interface IProps {
@@ -33,7 +34,14 @@ const settings = await api.getSettings();`}
           onClick={onLoadSettings}
           disabled={settingsLoading}
         >
-          {settingsLoading ? t('demo.buttons.loading') : t('demo.buttons.loadSettings')}
+          {settingsLoading ? (
+            <>
+              <Spinner />
+              {t('demo.buttons.loading')}
+            </>
+          ) : (
+            t('demo.buttons.loadSettings')
+          )}
         </button>
       </div>
       {settings ? (

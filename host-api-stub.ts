@@ -1,4 +1,5 @@
 import {
+  ControlUpdateHandler,
   IEntity,
   IRemoteComponentCardApi,
   IRemoteComponentCoverApi,
@@ -127,7 +128,7 @@ class HostStubApi implements IRemoteComponentCardApi, IRemoteComponentCoverApi {
     } as unknown as T;
   }
 
-  public onControlUpdate?: () => void;
+  public onControlUpdate?: ControlUpdateHandler;
 
   public getActionsMetadata(): IRemoteCoverActionMetadata[] {
     return [
