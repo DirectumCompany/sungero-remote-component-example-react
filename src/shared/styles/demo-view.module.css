@@ -249,6 +249,18 @@
   font-size: var(--demo-font-size-m);
 }
 
+.infoBadge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--demo-border-radius);
+  font-family: var(--demo-font);
+  font-size: var(--demo-font-size-xs);
+  color: var(--demo-text-secondary);
+  background: var(--demo-hover-bg);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
 .counter {
   font-family: var(--demo-font);
   font-size: var(--demo-font-size-xl);

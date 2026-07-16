@@ -38,6 +38,7 @@ const LocalStorageSection: React.FC<IProps> = ({ tenant }) => {
       title={t('demo.sections.localStorage.title')}
       hint={t('demo.sections.localStorage.hint')}
       advice={t('demo.advice.localStorage')}
+      badge={t('demo.badges.guidance')}
       code={`// ❌ Так нельзя:
 localStorage.setItem('myKey', value);
 

@@ -8,13 +8,17 @@ interface IProps {
   hint: string;
   code?: string;
   advice?: string;
+  badge?: string;
   children: React.ReactNode;
 }
 
-const Section: React.FC<IProps> = ({ title, hint, code, advice, children }) => (
+const Section: React.FC<IProps> = ({ title, hint, code, advice, badge, children }) => (
   <div className={styles.section}>
     <div className={styles.headerRow}>
-      <div className={styles.header}>{title}</div>
+      <div className={styles.header}>
+        {title}
+        {badge ? <span className={styles.infoBadge}>{badge}</span> : null}
+      </div>
       {advice ? (
         <Tooltip content={advice}>
           <span className={styles.adviceIcon}>?</span>

@@ -86,6 +86,9 @@
         "hint": "Safe localStorage access with tenant + control name prefix. Without prefix, keys will mix between different apps."
       }
     },
+    "badges": {
+      "guidance": "Guidance"
+    },
     "advice": {
       "context": "`context` comes from the host and is read-only. Do not modify its fields — changes will not apply and will not be visible to the host.",
       "logger": "Use `context.logger` instead of `console.log`. Messages go to the web client's unified log, accessible to the admin. `console.log` stays in DevTools only.",
