@@ -25,7 +25,7 @@ Dev-сборка на сервер использует три переменн�
    ```
 2. Заменить значения в `.env` на актуальные:
    ```env
-   SUNGERO_DEPLOY_BASE=D:/Projects/DirectumLauncher/etc/_builds_bin/SungeroWebServer/AppliedModules
+   SUNGERO_DEPLOY_BASE=D:<путь до директории со сторонними компонентами на сервере>
    SUNGERO_SOLUTION_NAME=Sungero.MySolution
    SUNGERO_COMPONENT_NAME=DemoComponent
    ```
