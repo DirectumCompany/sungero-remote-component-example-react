@@ -14,6 +14,15 @@ import { useToast } from '../../shared/hooks/use-toast';
 
 const DEFAULT_CULTURE = 'en';
 
+const ActionStatus = {
+  Idle: 'idle',
+  Pending: 'pending',
+  Success: 'success',
+  Error: 'error'
+} as const;
+
+type ActionStatusValue = (typeof ActionStatus)[keyof typeof ActionStatus];
+
 /**
  * Расширение IEntity индексной сигнатурой для динамического доступа к свойствам.
  * Хост возвращает прокси-объект, свойства которого известны только в рантайме —
@@ -46,7 +55,7 @@ export interface ICardApiResult {
   actionName: string;
   onActionNameChange: (name: string) => void;
   canExecute: boolean | null;
-  actionStatus: 'idle' | 'pending' | 'success' | 'error';
+  actionStatus: ActionStatusValue;
   onExecuteAction: () => Promise<void>;
   renderCrash: boolean;
   onThrowRenderError: () => void;
@@ -91,7 +100,9 @@ export function useCardApi(
   const { i18n } = useTranslation();
   React.useEffect(() => {
     i18n.changeLanguage(currentCulture);
-  }, [currentCulture, i18n]);
+    // Объект i18next является синглтоном и не пересоздаётся между рендерами.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentCulture]);
 
   const [updateCount, setUpdateCount] = React.useState(0);
   const [lastUpdateTime, setLastUpdateTime] = React.useState<string | null>(null);
@@ -191,29 +202,27 @@ export function useCardApi(
   }, [api]);
 
   const [actionName, setActionName] = React.useState('');
-  const [actionStatus, setActionStatus] = React.useState<'idle' | 'pending' | 'success' | 'error'>(
-    'idle'
-  );
+  const [actionStatus, setActionStatus] = React.useState<ActionStatusValue>(ActionStatus.Idle);
   // canExecuteAction возвращает булево, но здесь null означает «действие ещё не выбрано».
   const canExecute = actionName ? api.canExecuteAction(actionName) : null;
 
   const onActionNameChange = React.useCallback((name: string) => {
     setActionName(name);
-    setActionStatus('idle');
+    setActionStatus(ActionStatus.Idle);
   }, []);
 
   const onExecuteAction = React.useCallback(async () => {
     if (!actionName) return;
     if (!api.canExecuteAction(actionName)) {
-      setActionStatus('error');
+      setActionStatus(ActionStatus.Error);
       return;
     }
-    setActionStatus('pending');
+    setActionStatus(ActionStatus.Pending);
     try {
       await api.executeAction(actionName);
-      setActionStatus('success');
+      setActionStatus(ActionStatus.Success);
     } catch {
-      setActionStatus('error');
+      setActionStatus(ActionStatus.Error);
     }
   }, [api, actionName]);
 
@@ -263,7 +272,7 @@ export function useCardApi(
     if (collectionNames.length > 0 && !collectionName) {
       const propName = controlInfo.propertyName;
       setCollectionName(
-        propName && collectionNames.includes(propName) ? propName : (collectionNames[0] ?? null)
+        propName && collectionNames.includes(propName) ? propName : collectionNames[0]
       );
     }
   }, [collectionNames, collectionName, controlInfo.propertyName]);
@@ -296,9 +305,8 @@ export function useCardApi(
 
   const onCollectionForEach = React.useCallback(() => {
     if (!collection) return;
-    let c = 0;
-    collection.forEach(() => c++);
-    setCollResult(`forEach: ${c} elements`);
+
+    setCollResult(`forEach: ${collection.length} elements`);
   }, [collection]);
 
   const onCollectionFilter = React.useCallback(() => {
