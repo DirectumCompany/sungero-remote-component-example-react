@@ -150,7 +150,7 @@ export function useCardApi(
     entity.LockInfo &&
     entity.LockInfo.IsLocked &&
     (!entity.LockInfo.IsLockedByMe || !entity.LockInfo.IsLockedHere);
-  const isPropertyEnabled = (propertyState?.IsEnabled ?? false) && !isLocked;
+  const isPropertyEnabled = entity.State.IsEnabled && (propertyState?.IsEnabled ?? false) && !isLocked;
 
   const [propertyValue, setPropertyValue] = React.useState(
     () => (entity[propertyName] as string | undefined) ?? ''

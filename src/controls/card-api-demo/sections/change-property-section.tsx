@@ -1,4 +1,5 @@
 import React from 'react';
+import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 
 import Section from '../../../shared/components/section';
@@ -46,7 +47,6 @@ const ChangePropertySection: React.FC<IProps> = ({
             <span className={sharedStyles.fieldLabel}>{propertyName}:</span>
             <input
               className={sharedStyles.field}
-              type='text'
               value={editorValue}
               onChange={e => setEditorValue(e.target.value)}
               disabled={!isPropertyEnabled}
@@ -54,7 +54,9 @@ const ChangePropertySection: React.FC<IProps> = ({
           </label>
           <button
             type='button'
-            className={`${sharedStyles.button}${!isPropertyEnabled ? ` ${sharedStyles.buttonDisabled}` : ''}`}
+            className={clsx(sharedStyles.button, {
+              [sharedStyles.buttonDisabled]: !isPropertyEnabled
+            })}
             onClick={() => onChangeProperty(editorValue)}
             disabled={!isPropertyEnabled}
           >

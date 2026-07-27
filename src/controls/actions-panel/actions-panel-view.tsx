@@ -15,13 +15,7 @@ interface IProps {
 const ButtonsPanel: React.FC<IProps> = ({ buttons }) => {
   const panelButtons = buttons.map(b => {
     return (
-      <button
-        type='button'
-        key={b.name}
-        className='buttons-panel__button'
-        title={b.title}
-        onClick={b.onClick}
-      >
+      <button key={b.name} className='buttons-panel__button' title={b.title} onClick={b.onClick}>
         {b.name}
       </button>
     );
