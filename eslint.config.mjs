@@ -6,6 +6,7 @@ import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import eslintUnicornPlugin from 'eslint-plugin-unicorn';
 import eslintUnusedImportsPlugin from 'eslint-plugin-unused-imports';
+import noUnsanitizedPlugin from 'eslint-plugin-no-unsanitized';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
@@ -36,6 +37,7 @@ export default tseslint.config(
       'check-file': checkFilePlugin,
       'unused-imports': eslintUnusedImportsPlugin,
       'css-modules': cssModulesPlugin,
+      'no-unsanitized': noUnsanitizedPlugin,
       'unicorn': eslintUnicornPlugin
     },
     languageOptions: {
@@ -140,6 +142,18 @@ export default tseslint.config(
       'object-shorthand': 'error',
       'no-duplicate-imports': 'error',
       'prefer-arrow-callback': 'warn',
+
+      /*
+       * === XSS protection ===
+       */
+      'no-new-func': 'error',
+      'no-script-url': 'error',
+      '@typescript-eslint/no-implied-eval': 'error',
+      'react/no-danger': 'error',
+      'react/no-danger-with-children': 'error',
+      'react/iframe-missing-sandbox': 'error',
+      'no-unsanitized/method': 'error',
+      'no-unsanitized/property': 'error',
 
       /*
        * === React ===
