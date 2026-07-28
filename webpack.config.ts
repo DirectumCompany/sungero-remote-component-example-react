@@ -1,23 +1,22 @@
-import { createRequire } from 'module';
 import 'dotenv/config';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
+// @ts-ignore TODO: Актуализировать плагин для работы с typescript.
 import SungeroRemoteComponentMetadataPlugin from '@directum/sungero-remote-component-metadata-plugin';
+import { dependencies } from './package.json';
+import manifest from './component.manifest';
+import { Configuration, container } from 'webpack';
+import path from 'path';
 
-const require = createRequire(import.meta.url);
-const { dependencies } = require('./package.json');
-const manifest = require('./component.manifest');
-const { ModuleFederationPlugin } = require('webpack').container;
-const path = require('path');
-
-export default (env, argv) => {
+const configure = (env: any, argv: any): Configuration => {
   const devMode = argv.mode === 'development';
   const standaloneMode = env.mode === 'standalone';
 
   const generateMetadataPlugin = new SungeroRemoteComponentMetadataPlugin(manifest);
   const publicName = generateMetadataPlugin.getPublicName();
+
   return {
     entry: {
       index: './index.js',
@@ -26,7 +25,11 @@ export default (env, argv) => {
     devtool: devMode ? 'eval-source-map' : 'nosources-source-map',
     output: {
       path:
-        !standaloneMode && devMode && process.env.SUNGERO_DEPLOY_BASE && process.env.SUNGERO_SOLUTION_NAME && process.env.SUNGERO_COMPONENT_NAME
+        !standaloneMode &&
+        devMode &&
+        process.env.SUNGERO_DEPLOY_BASE &&
+        process.env.SUNGERO_SOLUTION_NAME &&
+        process.env.SUNGERO_COMPONENT_NAME
           ? path.resolve(
               process.env.SUNGERO_DEPLOY_BASE,
               `${process.env.SUNGERO_SOLUTION_NAME}.Components`,
@@ -83,9 +86,7 @@ export default (env, argv) => {
           test: /\.(png|svg|jpg|jpeg|gif)$/,
           type: 'asset/resource',
           generator: {
-            filename: function (file) {
-              return `images/[name]_${manifest.componentVersion}.[ext]`;
-            },
+            filename: () => `images/[name]_${manifest.componentVersion}.[ext]`,
           },
         },
       ],
@@ -100,7 +101,7 @@ export default (env, argv) => {
               comments: false,
             },
           },
-          exclude: [/\.min\.js$/gi], // skip pre-minified libs
+          exclude: [/\.min\.js$/gi],
         }),
         new CssMinimizerPlugin({
           minimizerOptions: {
@@ -120,10 +121,9 @@ export default (env, argv) => {
       : [
           new MiniCssExtractPlugin({
             filename: devMode ? 'css/[name].css' : 'css/[name].[contenthash:8].css',
-            // Крайне не рекомендуется убирать эту настройку.
-            insert: (linkTag) => document.head.prepend(linkTag),
+            insert: (linkTag: HTMLLinkElement) => document.head.prepend(linkTag),
           }),
-          new ModuleFederationPlugin({
+          new container.ModuleFederationPlugin({
             name: publicName,
             filename: 'remoteEntry.js',
             exposes: {
@@ -131,7 +131,6 @@ export default (env, argv) => {
               publicPath: './public-path.js',
             },
             shared: {
-              //...deps,
               react: {
                 requiredVersion: dependencies.react,
               },
@@ -153,3 +152,5 @@ export default (env, argv) => {
         ],
   };
 };
+
+export default configure;

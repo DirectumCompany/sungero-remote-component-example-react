@@ -21,7 +21,6 @@ export default tseslint.config(
       '*.js',
       '*.ts',
       '*.mjs',
-      'webpack.config.mjs',
       'public-path.js'
     ]
   },
