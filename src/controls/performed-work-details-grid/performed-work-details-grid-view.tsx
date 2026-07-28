@@ -93,7 +93,7 @@ const handleRowsChange = (rows: IRowData[], info: RowsChangeData<IRowData>) => {
     rootEntity.LockInfo && rootEntity.LockInfo.IsLocked && !rootEntity.LockInfo.IsLockedByMe;
   if (isLocked) return;
 
-  changedRow._entity.changeProperty(info.column.key, newValue as NonNullable<unknown>);
+  changedRow._entity.changeProperty(info.column.key, newValue);
 };
 
 const sum = (arr: number[]): number => {
