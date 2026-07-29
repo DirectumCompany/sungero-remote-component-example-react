@@ -12,7 +12,7 @@ out/
 .tsconfig.tsbuildinfo
 
 # --- Статика и Конфиги сборки ---
-webpack.config.mjs
+webpack.config.ts
 
 # --- Окружение и секреты ---
 .env
