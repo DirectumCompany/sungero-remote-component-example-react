@@ -11,8 +11,7 @@ import { useTranslation } from 'react-i18next';
 import 'react-data-grid/lib/styles.css';
 
 import { IPerformedWork, IPerformedWorkDetails } from './types';
-
-import './performed-work-details-grid-view.css';
+import styles from './performed-work-details-grid-view.module.css';
 
 interface IProps {
   entity: IPerformedWork;
@@ -49,7 +48,7 @@ const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
 
   const { t } = useTranslation();
   return (
-    <button type='button' className='performed-work-details-grid__row-button' onClick={handleClick}>
+    <button type='button' className={styles.rowButton} onClick={handleClick}>
       {t('performedWorkDetailsGrid.buttons.copy')}
     </button>
   );
@@ -60,13 +59,12 @@ const RemoveRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
     const entity = row._entity;
     if (!entity) return;
 
-    // Удаляем дочернюю сущность из коллекции.
     entity.RootEntity.PerformedWorkDetails.remove(entity);
   };
 
   const { t } = useTranslation();
   return (
-    <button type='button' className='performed-work-details-grid__row-button' onClick={handleClick}>
+    <button type='button' className={styles.rowButton} onClick={handleClick}>
       {t('performedWorkDetailsGrid.buttons.remove')}
     </button>
   );
@@ -114,7 +112,6 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
   }
 
   const handleAddEntryClick = React.useCallback(async () => {
-    // Добавляем новую дочернюю сущность в коллекцию.
     await works.addNew();
   }, [works]);
 
@@ -125,7 +122,7 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         name: t('performedWorkDetailsGrid.columns.id'),
         sortable: true,
         width: 60,
-        summaryCellClass: 'performed-work-details-grid__summary-cell',
+        summaryCellClass: styles.summaryCell,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderSummaryCell: renderValue as any
       },
@@ -133,20 +130,20 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         key: 'Title',
         name: t('performedWorkDetailsGrid.columns.title'),
         sortable: true,
-        summaryCellClass: 'performed-work-details-grid__summary-cell',
+        summaryCellClass: styles.summaryCell,
         renderEditCell: textEditor
       },
       {
         key: 'JobKind',
         name: t('performedWorkDetailsGrid.columns.jobKind'),
         sortable: true,
-        summaryCellClass: 'performed-work-details-grid__summary-cell'
+        summaryCellClass: styles.summaryCell
       },
       {
         key: 'Duration',
         name: t('performedWorkDetailsGrid.columns.duration'),
         sortable: true,
-        summaryCellClass: 'performed-work-details-grid__summary-cell',
+        summaryCellClass: styles.summaryCell,
         renderEditCell: textEditor,
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         renderSummaryCell: renderValue as any
@@ -155,20 +152,20 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
         key: 'Comment',
         name: t('performedWorkDetailsGrid.columns.comment'),
         sortable: true,
-        summaryCellClass: 'performed-work-details-grid__summary-cell',
+        summaryCellClass: styles.summaryCell,
         renderEditCell: textEditor
       },
       {
         key: 'CopyButton',
         name: '',
-        summaryCellClass: 'performed-work-details-grid__summary-cell',
+        summaryCellClass: styles.summaryCell,
         renderCell: CopyRowButton,
         width: 104
       },
       {
         key: 'RemoveButton',
         name: '',
-        summaryCellClass: 'performed-work-details-grid__summary-cell',
+        summaryCellClass: styles.summaryCell,
         renderCell: RemoveRowButton,
         width: 91
       }
@@ -190,18 +187,14 @@ const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
   );
 
   return (
-    <div className='performed-work-details-grid'>
-      <div className='performed-work-details-grid__top-buttons'>
-        <button
-          type='button'
-          className='performed-work-details-grid__add-new-button'
-          onClick={handleAddEntryClick}
-        >
+    <div className={styles.performedWorkDetailsGrid}>
+      <div className={styles.topButtons}>
+        <button type='button' className={styles.addNewButton} onClick={handleAddEntryClick}>
           {t('performedWorkDetailsGrid.buttons.add')}
         </button>
       </div>
       <DataGrid
-        className='performed-work-details-grid__grid'
+        className={styles.grid}
         columns={columns}
         rows={data}
         rowKeyGetter={rowKeyGetter}
