@@ -261,6 +261,21 @@
   vertical-align: middle;
 }
 
+.warning {
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: rgba(237, 108, 2, 0.1);
+  border: 1px solid rgba(237, 108, 2, 0.3);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--demo-text);
+  line-height: 1.5;
+}
+
+.warningTitle {
+  color: #ed6c02;
+}
+
 .counter {
   font-family: var(--demo-font);
   font-size: var(--demo-font-size-xl);

@@ -161,7 +161,14 @@
       "notYet": "not called yet",
       "yes": "yes",
       "no": "no",
-      "empty": "empty"
+      "empty": "empty",
+      "notSupported": "N/A"
+    },
+    "warnings": {
+      "nonStandardAction": {
+        "title": "Non-standard action — no CanExecute support",
+        "description": "Save and similar built-in actions do not support canExecuteAction. The check is skipped. For all other actions, checking canExecuteAction is mandatory — otherwise the host may reject execution due to access rights or entity state."
+      }
     },
     "errors": {
       "caught": "Error caught by ErrorBoundary!",

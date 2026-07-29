@@ -14,6 +14,17 @@ import { useToast } from '../../shared/hooks/use-toast';
 
 const DEFAULT_CULTURE = 'en';
 
+/**
+ * Действия, у которых хост не поддерживает проверку CanExecute.
+ *
+ * ⚠️ ВАЖНО: Save — нестандартное действие. Метод `canExecuteAction('Save')`
+ * может вернуть непредсказуемое значение или вызвать ошибку хоста.
+ * В реальном коде всегда проверяйте `canExecuteAction` для ВСЕХ остальных
+ * действий — без проверки хост отклонит выполнение из-за прав доступа
+ * или состояния сущности.
+ */
+const ACTIONS_WITHOUT_CAN_EXECUTE = new Set(['Save']);
+
 const ActionStatus = {
   Idle: 'idle',
   Pending: 'pending',
@@ -55,6 +66,7 @@ export interface ICardApiResult {
   actionName: string;
   onActionNameChange: (name: string) => void;
   canExecute: boolean | null;
+  isNonStandardAction: boolean;
   actionStatus: ActionStatusValue;
   onExecuteAction: () => Promise<void>;
   renderCrash: boolean;
@@ -204,8 +216,10 @@ export function useCardApi(
 
   const [actionName, setActionName] = React.useState('');
   const [actionStatus, setActionStatus] = React.useState<ActionStatusValue>(ActionStatus.Idle);
-  // canExecuteAction возвращает булево, но здесь null означает «действие ещё не выбрано».
-  const canExecute = actionName ? api.canExecuteAction(actionName) : null;
+
+  const isNonStandardAction = actionName ? ACTIONS_WITHOUT_CAN_EXECUTE.has(actionName) : false;
+  // Для нестандартных действий canExecuteAction не вызывается — вместо boolean отображается null.
+  const canExecute = actionName && !isNonStandardAction ? api.canExecuteAction(actionName) : null;
 
   const onActionNameChange = React.useCallback((name: string) => {
     setActionName(name);
@@ -214,7 +228,8 @@ export function useCardApi(
 
   const onExecuteAction = React.useCallback(async () => {
     if (!actionName) return;
-    if (!api.canExecuteAction(actionName)) {
+    // canExecuteAction обязателен для всех действий, кроме нестандартных
+    if (!isNonStandardAction && !api.canExecuteAction(actionName)) {
       setActionStatus(ActionStatus.Error);
       return;
     }
@@ -225,7 +240,7 @@ export function useCardApi(
     } catch {
       setActionStatus(ActionStatus.Error);
     }
-  }, [api, actionName]);
+  }, [api, actionName, isNonStandardAction]);
 
   const [renderCrash, setRenderCrash] = React.useState(false);
 
@@ -357,6 +372,7 @@ export function useCardApi(
     actionName,
     onActionNameChange,
     canExecute,
+    isNonStandardAction,
     actionStatus,
     onExecuteAction,
     renderCrash,

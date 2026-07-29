@@ -126,6 +126,7 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
                 actionName={card.actionName}
                 onActionNameChange={card.onActionNameChange}
                 canExecute={card.canExecute}
+                isNonStandardAction={card.isNonStandardAction}
                 actionStatus={card.actionStatus}
                 onExecuteAction={card.onExecuteAction}
               />

@@ -9,19 +9,25 @@ interface IProps {
   actionName: string;
   onActionNameChange: (name: string) => void;
   canExecute: boolean | null;
+  isNonStandardAction: boolean;
   actionStatus: 'idle' | 'pending' | 'success' | 'error';
   onExecuteAction: () => void;
 }
 
 /**
  * Демонстрирует api.canExecuteAction и api.executeAction.
- * Перед выполнением действия всегда проверяйте canExecuteAction —
+ *
+ * ⚠️ Перед выполнением действия всегда проверяйте canExecuteAction —
  * хост может запретить выполнение из-за прав доступа или состояния сущности.
+ *
+ * Исключение: нестандартные действия (например, Save) — у них нет CanExecute,
+ * проверка пропускается. Список таких действий жёстко задан в useCardApi.
  */
 const ExecuteActionSection: React.FC<IProps> = ({
   actionName,
   onActionNameChange,
   canExecute,
+  isNonStandardAction,
   actionStatus,
   onExecuteAction
 }) => {
@@ -34,10 +40,21 @@ const ExecuteActionSection: React.FC<IProps> = ({
       advice={t('demo.advice.executeAction')}
       code={`// api.canExecuteAction(actionName): boolean
 // api.executeAction(actionName): Promise<void>
-if (api.canExecuteAction('Save')) {
-  await api.executeAction('Save');
+// ⚠️ canExecuteAction обязателен для всех действий,
+// кроме нестандартных (например, Save).
+if (api.canExecuteAction('Approve')) {
+  await api.executeAction('Approve');
 }`}
     >
+      {isNonStandardAction ? (
+        <div className={sharedStyles.warning}>
+          <strong className={sharedStyles.warningTitle}>
+            ⚠ {t('demo.warnings.nonStandardAction.title')}
+          </strong>
+          <br />
+          {t('demo.warnings.nonStandardAction.description')}
+        </div>
+      ) : null}
       <div className={sharedStyles.actions}>
         <label>
           <span className={sharedStyles.fieldLabel}>{t('demo.labels.actionName')}:</span>
@@ -53,7 +70,7 @@ if (api.canExecuteAction('Save')) {
           type='button'
           className={sharedStyles.button}
           onClick={onExecuteAction}
-          disabled={!actionName || actionStatus === 'pending' || canExecute === false}
+          disabled={!actionName || actionStatus === 'pending'}
         >
           {t('demo.buttons.executeAction')}
         </button>
@@ -64,7 +81,13 @@ if (api.canExecuteAction('Save')) {
             <KeyValueRow
               label='canExecuteAction'
               value={
-                canExecute === null ? '' : canExecute ? t('demo.values.yes') : t('demo.values.no')
+                isNonStandardAction
+                  ? t('demo.values.notSupported')
+                  : canExecute === null
+                    ? ''
+                    : canExecute
+                      ? t('demo.values.yes')
+                      : t('demo.values.no')
               }
             />
             <KeyValueRow
