@@ -106,14 +106,12 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
                 operationResult={card.collResult}
                 onAddNew={card.onCollectionAddNew}
                 onRemoveLast={card.onCollectionRemoveLast}
-                onRemoveItem={card.onVersionRemove}
                 onForEach={card.onCollectionForEach}
                 onFilter={card.onCollectionFilter}
                 onFind={card.onCollectionFind}
                 onMap={card.onCollectionMap}
                 onSort={card.onCollectionSort}
-                isVersionCollection={card.isVersionCollection}
-                versionRows={card.versionRows}
+                knownCollectionData={card.knownCollectionData}
               />
               <LockInfoSection lockInfo={card.entity.LockInfo} />
               <StateSection entityState={card.entity.State} />

@@ -3,15 +3,8 @@ import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { useTranslation } from 'react-i18next';
 
 import Section from '../../../shared/components/section';
+import { IKnownCollectionData } from '../use-card-api';
 import sharedStyles from '../../../shared/styles/demo-view.module.css';
-
-interface IVersionRow {
-  id: number;
-  number: number;
-  author: string;
-  created: string;
-  associatedApp: string;
-}
 
 interface IProps {
   collectionName: string | null;
@@ -21,14 +14,12 @@ interface IProps {
   onCollectionNameChange: (name: string) => void;
   onAddNew: () => void;
   onRemoveLast: () => void;
-  onRemoveItem: (index: number) => void;
   onForEach: () => void;
   onFilter: () => void;
   onFind: () => void;
   onMap: () => void;
   onSort: () => void;
-  isVersionCollection: boolean;
-  versionRows: IVersionRow[] | null;
+  knownCollectionData: IKnownCollectionData | null;
 }
 
 const CollectionErrorFallback: React.FC<FallbackProps> = ({ error }) => (
@@ -46,16 +37,33 @@ const ChildCollectionSection: React.FC<IProps> = ({
   onCollectionNameChange,
   onAddNew,
   onRemoveLast,
-  onRemoveItem,
   onForEach,
   onFilter,
   onFind,
   onMap,
   onSort,
-  isVersionCollection,
-  versionRows
+  knownCollectionData
 }) => {
   const { t } = useTranslation();
+
+  const collectionSelect = (
+    <div className={sharedStyles.actions}>
+      <label>
+        <span className={sharedStyles.fieldLabel}>{t('demo.labels.selectCollection')}:</span>
+        <select
+          className={sharedStyles.field}
+          value={collectionName ?? ''}
+          onChange={e => onCollectionNameChange(e.target.value)}
+        >
+          {collectionNames.map(name => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
 
   return (
     <Section
@@ -64,17 +72,17 @@ const ChildCollectionSection: React.FC<IProps> = ({
       advice={t('demo.advice.childCollection')}
       code={
         collectionName
-          ? isVersionCollection
-            ? `// Типизированный доступ к свойствам Версий:
-interface IVersion extends IChildEntity<IEntity> {
-  Number: number;
-  Author: INavigationPropertyValue;
-  Created: string;
-  AssociatedApplication: string;
-}
-const col = entity.${collectionName} as IChildEntityCollection<IEntity, IVersion>;
-col.forEach(v => console.log(v.Number, v.Author.DisplayValue));`
-            : `// Методы коллекции (без предположений о свойствах):
+          ? knownCollectionData
+            ? knownCollectionData.codeSample
+            : `// ❌ Нет универсального способа прочитать поля дочерней сущности.
+// Дочерние сущности — прокси-объекты хоста. Доступ к свойствам
+// возможен только через прямое обращение entity.SomeField.
+// entity['SomeField'], Object.keys() и for...in не работают.
+// Единственный правильный подход — статический TypeScript-интерфейс,
+// расширяющий IChildEntity. Контрол должен знать структуру
+// коллекции на этапе сборки.
+//
+// Методы коллекции (без предположений о свойствах):
 const col = entity.${collectionName};
 col.length;             // ${collectionLength}
 await col.addNew();     // создать и добавить
@@ -96,101 +104,63 @@ col.sort(() => Math.random() - 0.5);
     >
       {collectionName ? (
         <ErrorBoundary FallbackComponent={CollectionErrorFallback}>
-          {isVersionCollection && versionRows ? (
-            <>
-              {collectionNames.length > 1 && (
-                <div className={sharedStyles.actions}>
-                  <label>
-                    <span className={sharedStyles.fieldLabel}>
-                      {t('demo.labels.selectCollection')}:
-                    </span>
-                    <select
-                      className={sharedStyles.field}
-                      value={collectionName}
-                      onChange={e => onCollectionNameChange(e.target.value)}
-                    >
-                      {collectionNames.map(name => (
-                        <option key={name} value={name}>
-                          {name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-              )}
+          {collectionNames.length > 0 && collectionSelect}
 
+          {knownCollectionData ? (
+            <>
               <table className={sharedStyles.table}>
                 <thead>
                   <tr>
-                    <th>{t('demo.versionTable.id')}</th>
-                    <th>{t('demo.versionTable.number')}</th>
-                    <th>{t('demo.versionTable.author')}</th>
-                    <th>{t('demo.versionTable.created')}</th>
-                    <th>{t('demo.versionTable.associatedApp')}</th>
+                    {knownCollectionData.columns.map(col => (
+                      <th key={col.key}>{t(col.labelKey)}</th>
+                    ))}
                   </tr>
                 </thead>
                 <tbody>
-                  {versionRows.map((row, i) => (
-                    <tr key={row.id}>
-                      <td>{row.id}</td>
-                      <td>{row.number}</td>
-                      <td>{row.author}</td>
-                      <td>{row.created}</td>
-                      <td>{row.associatedApp}</td>
-                      <td>
-                        <button
-                          type='button'
-                          className={sharedStyles.button}
-                          onClick={() => onRemoveItem(i)}
-                        >
-                          remove
-                        </button>
-                      </td>
+                  {knownCollectionData.rows.map((row, i) => (
+                    <tr key={row.id ?? i}>
+                      {knownCollectionData.columns.map(col => (
+                        <td key={col.key}>{row[col.key]}</td>
+                      ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
 
               <div className={sharedStyles.actions}>
-                <button type='button' className={sharedStyles.button} onClick={onAddNew}>
+                <button
+                  type='button'
+                  className={sharedStyles.button}
+                  onClick={onAddNew}
+                  disabled={knownCollectionData.readOnly}
+                >
                   addNew()
                 </button>
                 <button
                   type='button'
                   className={sharedStyles.button}
                   onClick={onRemoveLast}
-                  disabled={collectionLength === 0}
+                  disabled={knownCollectionData.readOnly || collectionLength === 0}
                 >
                   remove(last)
                 </button>
               </div>
+              {operationResult ? (
+                <table className={sharedStyles.table}>
+                  <tbody>
+                    <tr>
+                      <td className={sharedStyles.key}>{t('demo.labels.result')}</td>
+                      <td className={sharedStyles.value}>{operationResult}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              ) : null}
             </>
           ) : (
             <>
               <div className={sharedStyles.loggerBlock}>
                 <div className={sharedStyles.loggerBlockTitle}>{t('demo.errors.proxyNote')}</div>
               </div>
-
-              {collectionNames.length > 1 && (
-                <div className={sharedStyles.actions}>
-                  <label>
-                    <span className={sharedStyles.fieldLabel}>
-                      {t('demo.labels.selectCollection')}:
-                    </span>
-                    <select
-                      className={sharedStyles.field}
-                      value={collectionName}
-                      onChange={e => onCollectionNameChange(e.target.value)}
-                    >
-                      {collectionNames.map(name => (
-                        <option key={name} value={name}>
-                          {name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-              )}
 
               <table className={sharedStyles.table}>
                 <tbody>

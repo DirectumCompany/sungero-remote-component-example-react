@@ -168,7 +168,8 @@
       "nonStandardAction": {
         "title": "Non-standard action — no CanExecute support",
         "description": "Save and similar built-in actions do not support canExecuteAction. The check is skipped. For all other actions, checking canExecuteAction is mandatory — otherwise the host may reject execution due to access rights or entity state."
-      }
+      },
+      "versionReadOnly": "The {{collectionName}} collection is managed by the host — adding and removing items is not available from a Remote Component. API methods are shown for reference, but mutations are disabled."
     },
     "errors": {
       "caught": "Error caught by ErrorBoundary!",

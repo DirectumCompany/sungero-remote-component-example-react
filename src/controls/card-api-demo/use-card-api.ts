@@ -26,8 +26,80 @@ const DEFAULT_CULTURE = 'en';
  */
 const ACTIONS_WITHOUT_CAN_EXECUTE = new Set(['Save']);
 
-/** Коллекции, для которых демо показывает типизированную таблицу вместо generic-методов. */
-const KNOWN_COLLECTIONS = ['Versions'];
+interface IKnownCollectionRow {
+  [columnKey: string]: string | number;
+}
+
+/** Конфиг известной коллекции — универсальное описание колонок, извлечения строк и code-sample. */
+interface IKnownCollectionConfig {
+  columns: { key: string; labelKey: string }[];
+  extractRows: (
+    collection: IChildEntityCollection<IEntityWithProperties, IChildEntityWithProperties>
+  ) => IKnownCollectionRow[];
+  codeSample: (collectionName: string) => string;
+  readOnly: boolean;
+}
+
+/** Данные известной коллекции, передаваемые в секцию. */
+export interface IKnownCollectionData {
+  name: string;
+  columns: { key: string; labelKey: string }[];
+  rows: IKnownCollectionRow[];
+  codeSample: string;
+  readOnly: boolean;
+}
+
+const KNOWN_COLLECTION_CONFIGS: Record<string, IKnownCollectionConfig> = {
+  Versions: {
+    columns: [
+      { key: 'id', labelKey: 'demo.versionTable.id' },
+      { key: 'number', labelKey: 'demo.versionTable.number' },
+      { key: 'author', labelKey: 'demo.versionTable.author' },
+      { key: 'created', labelKey: 'demo.versionTable.created' },
+      { key: 'associatedApp', labelKey: 'demo.versionTable.associatedApp' }
+    ],
+    extractRows: collection =>
+      collection.map((item: unknown) => {
+        const v = item as IVersionEntity;
+        return {
+          id: v.Id,
+          number: v.Number,
+          author: v.Author?.DisplayValue ?? '',
+          created: String(v.Created ?? ''),
+          associatedApp: v.AssociatedApplication?.DisplayValue ?? ''
+        };
+      }),
+    codeSample:
+      collectionName => `// ❌ Нет универсального способа прочитать поля дочерней сущности.
+// Дочерние сущности — прокси-объекты хоста. Доступ к свойствам
+// возможен только через прямое обращение entity.SomeField.
+// entity['SomeField'], Object.keys() и for...in не работают.
+// Единственный правильный подход — статический TypeScript-интерфейс,
+// расширяющий IChildEntity. Контрол должен знать структуру
+// коллекции на этапе сборки.
+//
+// Пример статического интерфейса для Версий:
+interface IVersion extends IChildEntity<IEntity> {
+  Number: number;
+  Author: INavigationPropertyValue;
+  Created: Date;
+}
+const col = entity.${collectionName} as IChildEntityCollection<IEntity, IVersion>;
+
+// С коллекцией работают все стандартные методы:
+col.length;  // количество элементов
+col.forEach(v => console.log(v.Number, v.Author.DisplayValue));
+col.filter(v => v.Number > 1);
+col.find(v => v.Author?.DisplayValue === 'Иванов');
+col.map(v => v.Id);
+col.sort((a, b) => b.Number - a.Number);
+
+// ⚠️ Свойство-коллекция ${collectionName} управляется хостом —
+// добавление и удаление элементов недоступно для стороннего контрола.
+// Методы API показаны для ознакомления, мутации отключены.`,
+    readOnly: true
+  }
+};
 
 const ActionStatus = {
   Idle: 'idle',
@@ -82,13 +154,10 @@ export interface ICardApiResult {
   collectionNames: string[];
   onCollectionNameChange: (name: string) => void;
   collectionLength: number;
-  isVersionCollection: boolean;
-  versionRows:
-    { id: number; number: number; author: string; created: string; associatedApp: string }[] | null;
+  knownCollectionData: IKnownCollectionData | null;
   collResult: string;
   onCollectionAddNew: () => Promise<void>;
   onCollectionRemoveLast: () => Promise<void>;
-  onVersionRemove: (index: number) => Promise<void>;
   onCollectionForEach: () => void;
   onCollectionFilter: () => void;
   onCollectionFind: () => void;
@@ -295,7 +364,7 @@ export function useCardApi(
   React.useEffect(() => {
     if (collectionNames.length > 0 && !collectionName) {
       const propName = controlInfo.propertyName;
-      const known = collectionNames.find(n => KNOWN_COLLECTIONS.includes(n));
+      const known = collectionNames.find(n => n in KNOWN_COLLECTION_CONFIGS);
       setCollectionName(
         propName && collectionNames.includes(propName) ? propName : (known ?? collectionNames[0])
       );
@@ -308,21 +377,18 @@ export function useCardApi(
     : undefined;
   const collectionLength = collection?.length ?? 0;
 
-  const isVersionCollection = !!collectionName && KNOWN_COLLECTIONS.includes(collectionName);
-
-  const versionRows = React.useMemo(() => {
-    if (!isVersionCollection || !collection) return null;
-    return collection.map((item: unknown) => {
-      const v = item as IVersionEntity;
-      return {
-        id: v.Id,
-        number: v.Number,
-        author: v.Author?.DisplayValue ?? '',
-        created: v.Created,
-        associatedApp: v.AssociatedApplication?.DisplayValue ?? ''
-      };
-    });
-  }, [isVersionCollection, collection]);
+  const knownCollectionData = React.useMemo((): IKnownCollectionData | null => {
+    if (!collectionName || !collection) return null;
+    const config = KNOWN_COLLECTION_CONFIGS[collectionName];
+    if (!config) return null;
+    return {
+      name: collectionName,
+      columns: config.columns,
+      rows: config.extractRows(collection),
+      codeSample: config.codeSample(collectionName),
+      readOnly: config.readOnly
+    };
+  }, [collectionName, collection]);
 
   const [collResult, setCollResult] = React.useState('');
 
@@ -330,32 +396,35 @@ export function useCardApi(
   // коллекция внутри прокси обновляется только через getEntity.
   const onCollectionAddNew = React.useCallback(async () => {
     if (!collection) return;
-    await collection.addNew();
-    setEntity(api.getEntity<IEntityWithProperties>());
-  }, [collection, api]);
+    try {
+      await collection.addNew();
+      setEntity(api.getEntity<IEntityWithProperties>());
+      setCollResult('addNew: success');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      context.logger.error(error instanceof Error ? error : new Error(message), message);
+      addToast('error', `collection.addNew failed: ${message}`);
+      setCollResult(`addNew error: ${message}`);
+    }
+  }, [collection, api, context.logger, addToast]);
 
   const onCollectionRemoveLast = React.useCallback(async () => {
     if (!collection || collection.length === 0) return;
-    const items = collection.filter(() => true);
-    const lastItem = items.at(-1);
-    if (lastItem) {
-      await collection.remove(lastItem);
-    }
-    setEntity(api.getEntity<IEntityWithProperties>());
-  }, [collection, api]);
-
-  const onVersionRemove = React.useCallback(
-    async (index: number) => {
-      if (!collection || index < 0 || index >= collection.length) return;
+    try {
       const items = collection.filter(() => true);
-      const item = items.at(index);
-      if (item) {
-        await collection.remove(item);
+      const lastItem = items.at(-1);
+      if (lastItem) {
+        await collection.remove(lastItem);
       }
       setEntity(api.getEntity<IEntityWithProperties>());
-    },
-    [collection, api]
-  );
+      setCollResult('remove: success');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      context.logger.error(error instanceof Error ? error : new Error(message), message);
+      addToast('error', `collection.remove failed: ${message}`);
+      setCollResult(`remove error: ${message}`);
+    }
+  }, [collection, api, context.logger, addToast]);
 
   const onCollectionForEach = React.useCallback(() => {
     if (!collection) return;
@@ -422,12 +491,10 @@ export function useCardApi(
     collectionNames,
     onCollectionNameChange: setCollectionName,
     collectionLength,
-    isVersionCollection,
-    versionRows,
+    knownCollectionData,
     collResult,
     onCollectionAddNew,
     onCollectionRemoveLast,
-    onVersionRemove,
     onCollectionForEach,
     onCollectionFilter,
     onCollectionFind,
