@@ -187,6 +187,13 @@
       "escape": "When opened: body scroll is locked, Escape key closes the window.",
       "focus": "When closed: focus returns to the element that was active before opening.",
       "stopPropagation": "stopPropagation on content prevents closing when clicking inside the window."
+    },
+    "versionTable": {
+      "id": "ID",
+      "number": "Number",
+      "author": "Author",
+      "created": "Created",
+      "associatedApp": "Associated app"
     }
   },
   "coverApiDemo": {

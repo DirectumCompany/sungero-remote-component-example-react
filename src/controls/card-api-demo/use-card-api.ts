@@ -11,6 +11,7 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '../../shared/hooks/use-toast';
+import { IVersionEntity } from './types/child-entity-types';
 
 const DEFAULT_CULTURE = 'en';
 
@@ -24,6 +25,9 @@ const DEFAULT_CULTURE = 'en';
  * или состояния сущности.
  */
 const ACTIONS_WITHOUT_CAN_EXECUTE = new Set(['Save']);
+
+/** Коллекции, для которых демо показывает типизированную таблицу вместо generic-методов. */
+const KNOWN_COLLECTIONS = ['Versions'];
 
 const ActionStatus = {
   Idle: 'idle',
@@ -78,9 +82,13 @@ export interface ICardApiResult {
   collectionNames: string[];
   onCollectionNameChange: (name: string) => void;
   collectionLength: number;
+  isVersionCollection: boolean;
+  versionRows:
+    { id: number; number: number; author: string; created: string; associatedApp: string }[] | null;
   collResult: string;
   onCollectionAddNew: () => Promise<void>;
   onCollectionRemoveLast: () => Promise<void>;
+  onVersionRemove: (index: number) => Promise<void>;
   onCollectionForEach: () => void;
   onCollectionFilter: () => void;
   onCollectionFind: () => void;
@@ -287,8 +295,9 @@ export function useCardApi(
   React.useEffect(() => {
     if (collectionNames.length > 0 && !collectionName) {
       const propName = controlInfo.propertyName;
+      const known = collectionNames.find(n => KNOWN_COLLECTIONS.includes(n));
       setCollectionName(
-        propName && collectionNames.includes(propName) ? propName : collectionNames[0]
+        propName && collectionNames.includes(propName) ? propName : (known ?? collectionNames[0])
       );
     }
   }, [collectionNames, collectionName, controlInfo.propertyName]);
@@ -298,6 +307,22 @@ export function useCardApi(
         IChildEntityCollection<IEntityWithProperties, IChildEntityWithProperties> | undefined)
     : undefined;
   const collectionLength = collection?.length ?? 0;
+
+  const isVersionCollection = !!collectionName && KNOWN_COLLECTIONS.includes(collectionName);
+
+  const versionRows = React.useMemo(() => {
+    if (!isVersionCollection || !collection) return null;
+    return collection.map((item: unknown) => {
+      const v = item as IVersionEntity;
+      return {
+        id: v.Id,
+        number: v.Number,
+        author: v.Author?.DisplayValue ?? '',
+        created: v.Created,
+        associatedApp: v.AssociatedApplication?.DisplayValue ?? ''
+      };
+    });
+  }, [isVersionCollection, collection]);
 
   const [collResult, setCollResult] = React.useState('');
 
@@ -318,6 +343,19 @@ export function useCardApi(
     }
     setEntity(api.getEntity<IEntityWithProperties>());
   }, [collection, api]);
+
+  const onVersionRemove = React.useCallback(
+    async (index: number) => {
+      if (!collection || index < 0 || index >= collection.length) return;
+      const items = collection.filter(() => true);
+      const item = items.at(index);
+      if (item) {
+        await collection.remove(item);
+      }
+      setEntity(api.getEntity<IEntityWithProperties>());
+    },
+    [collection, api]
+  );
 
   const onCollectionForEach = React.useCallback(() => {
     if (!collection) return;
@@ -384,9 +422,12 @@ export function useCardApi(
     collectionNames,
     onCollectionNameChange: setCollectionName,
     collectionLength,
+    isVersionCollection,
+    versionRows,
     collResult,
     onCollectionAddNew,
     onCollectionRemoveLast,
+    onVersionRemove,
     onCollectionForEach,
     onCollectionFilter,
     onCollectionFind,
