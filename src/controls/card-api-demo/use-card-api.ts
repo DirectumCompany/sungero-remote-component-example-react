@@ -11,6 +11,7 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '../../shared/hooks/use-toast';
+import { setLoggerName } from '../../shared/utils/set-logger-name';
 import { IVersionEntity } from './types/child-entity-types';
 
 const DEFAULT_CULTURE = 'en';
@@ -187,9 +188,11 @@ export function useCardApi(
 
   const currentCulture = context.currentCulture ?? DEFAULT_CULTURE;
   const { i18n } = useTranslation();
+
+  setLoggerName(context.logger, 'CardApiDemo');
+
   React.useEffect(() => {
     i18n.changeLanguage(currentCulture);
-    // Объект i18next является синглтоном и не пересоздаётся между рендерами.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCulture]);
 

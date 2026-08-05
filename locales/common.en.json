@@ -30,7 +30,7 @@
       },
       "logger": {
         "title": "Logging",
-        "hint": "Logging via context.logger. Messages are written to the host's unified log, accessible to the admin."
+        "hint": "Logging via context.logger. The logger name is set via WORKAROUND-04 — forced write to the name property, not exposed by the ILogger interface."
       },
       "settings": {
         "title": "getSettings",
@@ -91,7 +91,7 @@
     },
     "advice": {
       "context": "`context` comes from the host and is read-only. Do not modify its fields — changes will not apply and will not be visible to the host.",
-      "logger": "Use `context.logger` instead of `console.log`. Messages go to the web client's unified log, accessible to the admin. `console.log` stays in DevTools only.",
+      "logger": "Use `context.logger` instead of `console.log`. Set the logger name via `setLoggerName(context.logger, 'MyComponent')` — this is WORKAROUND-04: ILogger doesn't expose name, we write to it directly.",
       "settings": "Never read `window`, `window.parent` or `document.cookie` to get settings. The only legitimate way is `api.getSettings()`.",
       "getEntity": "`entity` is a proxy object. Do not assign properties directly (`entity.Subject = '...'`). Always use `entity.changeProperty()`. Lazy init: `useState(() => api.getEntity())` — the function runs once on first render.",
       "lockInfo": "Always check `LockInfo` before allowing the user to edit. If `IsLocked && !IsLockedByMe && !IsLockedHere` — the entity is locked by another client.",

@@ -8,6 +8,7 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '../../shared/hooks/use-toast';
+import { setLoggerName } from '../../shared/utils/set-logger-name';
 
 const DEFAULT_CULTURE = 'en';
 
@@ -53,6 +54,8 @@ export function useCoverApi(
   React.useEffect(() => {
     i18n.changeLanguage(currentCulture);
   }, [currentCulture, i18n]);
+
+  setLoggerName(context.logger, 'CoverApiDemo');
 
   const [updateCount, setUpdateCount] = React.useState(0);
   const [lastUpdateTime, setLastUpdateTime] = React.useState<string | null>(null);

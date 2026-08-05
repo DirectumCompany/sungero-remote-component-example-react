@@ -14,6 +14,9 @@ interface IProps {
  * Демонстрирует context.logger — встроенный логгер хоста.
  * Поддерживает три уровня: info, warning, error. Для error обязательно
  * передавать первым аргументом объект Error.
+ *
+ * Имя логгера задаётся через WORKAROUND-04: принудительная запись в свойство name.
+ * ILogger не экспонирует name, но в runtime свойство перезаписываемо.
  */
 const LoggerSection: React.FC<IProps> = ({ logCount, onLog }) => {
   const { t } = useTranslation();
@@ -23,7 +26,11 @@ const LoggerSection: React.FC<IProps> = ({ logCount, onLog }) => {
       title={t('demo.sections.logger.title')}
       hint={t('demo.sections.logger.hint')}
       advice={t('demo.advice.logger')}
-      code={`context.logger.info('message');
+      code={`// WORKAROUND-04: установка имени логгера
+import { setLoggerName } from './shared/utils/set-logger-name';
+setLoggerName(context.logger, 'CardApiDemo');
+
+context.logger.info('message');
 context.logger.warning('message');
 context.logger.error(new Error(msg), 'template', ...args);`}
     >

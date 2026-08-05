@@ -1,12 +1,12 @@
 import js from '@eslint/js';
 import checkFilePlugin from 'eslint-plugin-check-file';
 import cssModulesPlugin from 'eslint-plugin-css-modules';
+import noUnsanitizedPlugin from 'eslint-plugin-no-unsanitized';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import reactPlugin from 'eslint-plugin-react';
 import reactHooksPlugin from 'eslint-plugin-react-hooks';
 import eslintUnicornPlugin from 'eslint-plugin-unicorn';
 import eslintUnusedImportsPlugin from 'eslint-plugin-unused-imports';
-import noUnsanitizedPlugin from 'eslint-plugin-no-unsanitized';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
