@@ -139,12 +139,10 @@ const configure = (env: any, argv: any): Configuration => {
               },
               i18next: {
                 eager: false,
-                singleton: true,
                 requiredVersion: dependencies.i18next,
               },
               'react-error-boundary': {
-                eager: false,
-                singleton: true,
+                eager: false
               },
             },
           }),
