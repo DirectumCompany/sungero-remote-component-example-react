@@ -16,7 +16,6 @@ import LocalStorageSection from '../../shared/sections/local-storage-section';
 import LoggerSection from '../../shared/sections/logger-section';
 import SettingsSection from '../../shared/sections/settings-section';
 import UiDemoSection from '../../shared/sections/ui-demo-section';
-import UpdateSection from '../../shared/sections/update-section';
 import ChangePropertySection from './sections/change-property-section';
 import ChildCollectionSection from './sections/child-collection-section';
 import EntitySection from './sections/entity-section';
@@ -24,6 +23,7 @@ import ExecuteActionSection from './sections/execute-action-section';
 import InfoSection from './sections/info-section';
 import LockInfoSection from './sections/lock-info-section';
 import StateSection from './sections/state-section';
+import UpdateSection from './sections/update-section';
 import { useCardApi } from './use-card-api';
 import sharedStyles from '../../shared/styles/demo-view.module.css';
 import styles from './card-api-demo-view.module.css';
@@ -60,8 +60,8 @@ const RootErrorFallback: React.FC<FallbackProps> = ({ error }) => (
  * логирование, настройки, обработку ошибок.
  *
  * Использует хук useCardApi, секции рендерятся напрямую в две колонки:
- * левая — общие (контекст, логгер, ошибки, настройки, onControlUpdate),
- * правая — специфичные для Card API (сущность, свойства, действия).
+ * левая — общие (контекст, логгер, ошибки, настройки),
+ * правая — специфичные для Card API (onControlUpdate, сущность, свойства, действия).
  */
 const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => {
   const card = useCardApi(initialContext, api, controlInfo);
@@ -88,12 +88,12 @@ const CardApiDemo: React.FC<IProps> = ({ initialContext, api, controlInfo }) => 
                 settingsLoading={card.settingsLoading}
                 onLoadSettings={card.onLoadSettings}
               />
-              <UpdateSection updateCount={card.updateCount} lastUpdateTime={card.lastUpdateTime} />
               <LocalStorageSection tenant={card.context.tenant} />
               <UiDemoSection />
             </div>
             <div className={sharedStyles.column}>
               <h2 className={sharedStyles.groupTitle}>{t('demo.sections.cardGroup')}</h2>
+              <UpdateSection updateCount={card.updateCount} lastUpdateTime={card.lastUpdateTime} />
               <EntitySection
                 entityId={card.entity.Id}
                 entityDisplayValue={card.entity.DisplayValue}

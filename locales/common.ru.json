@@ -206,11 +206,15 @@
       "coverExecuteAction": {
         "title": "executeAction (Guid)",
         "hint": "Выполнение действия обложки по Guid-идентификатору через api.executeAction(id). В отличие от карточки, нет метода canExecuteAction."
+      },
+      "onControlUpdate": {
+        "hint": "Колбек, вызываемый хостом при изменении обложки другим контролом. Сущности у обложки нет — контрол должен обновить только контекст."
       }
     },
     "advice": {
       "actionsMetadata": "`api.getActionsMetadata()` возвращает актуальный список доступных действий. Используй его для динамического построения UI — не хардкодь идентификаторы.",
-      "coverExecuteAction": "В Cover API действие вызывается по `Guid`. Идентификатор нужно получить из `getActionsMetadata()`. Без `canExecuteAction` — ошибку вернёт сам хост."
+      "coverExecuteAction": "В Cover API действие вызывается по `Guid`. Идентификатор нужно получить из `getActionsMetadata()`. Без `canExecuteAction` — ошибку вернёт сам хост.",
+      "onControlUpdate": "Внутри колбека обновляй `setContext()`. Сущности у обложки нет — `getEntity()` недоступен. `getActionsMetadata()` синхронный, перезапрос не нужен."
     },
     "buttons": {
       "execute": "Выполнить"

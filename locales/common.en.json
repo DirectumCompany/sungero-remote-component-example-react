@@ -206,11 +206,15 @@
       "coverExecuteAction": {
         "title": "executeAction (Guid)",
         "hint": "Executing a cover action by Guid identifier via api.executeAction(id). Unlike card API, there is no canExecuteAction method."
+      },
+      "onControlUpdate": {
+        "hint": "Callback invoked by the host when the cover changes from another control. The cover has no entity — the handler updates only the context."
       }
     },
     "advice": {
       "actionsMetadata": "`api.getActionsMetadata()` returns the current list of available actions. Use it for dynamic UI — don't hardcode identifiers.",
-      "coverExecuteAction": "In Cover API, actions are called by `Guid`. Get the ID from `getActionsMetadata()`. Without `canExecuteAction` — the host itself returns an error."
+      "coverExecuteAction": "In Cover API, actions are called by `Guid`. Get the ID from `getActionsMetadata()`. Without `canExecuteAction` — the host itself returns an error.",
+      "onControlUpdate": "Inside the callback, update `setContext()`. The cover has no entity — `getEntity()` is not available. `getActionsMetadata()` is synchronous, no re-fetch needed."
     },
     "buttons": {
       "execute": "Execute"

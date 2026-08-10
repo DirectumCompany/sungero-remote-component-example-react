@@ -1,9 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import KeyValueRow from '../components/key-value-row';
-import Section from '../components/section';
-import styles from '../styles/demo-view.module.css';
+import KeyValueRow from '../../../shared/components/key-value-row';
+import Section from '../../../shared/components/section';
+import styles from '../../../shared/styles/demo-view.module.css';
 
 interface IProps {
   updateCount: number;
@@ -12,8 +12,9 @@ interface IProps {
 
 /**
  * Демонстрирует api.onControlUpdate — обратный вызов от хоста при
- * изменении данных карточки или обложки другим контролом.
- * В обработчике необходимо перезапросить сущность и обновить контекст.
+ * изменении данных карточки другим контролом.
+ * В обработчике необходимо перезапросить сущность через api.getEntity()
+ * и обновить контекст.
  */
 const UpdateSection: React.FC<IProps> = ({ updateCount, lastUpdateTime }) => {
   const { t } = useTranslation();

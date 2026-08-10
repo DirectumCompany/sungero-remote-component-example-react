@@ -15,9 +15,9 @@ import LocalStorageSection from '../../shared/sections/local-storage-section';
 import LoggerSection from '../../shared/sections/logger-section';
 import SettingsSection from '../../shared/sections/settings-section';
 import UiDemoSection from '../../shared/sections/ui-demo-section';
-import UpdateSection from '../../shared/sections/update-section';
 import ActionsMetadataSection from './sections/actions-metadata-section';
 import CoverExecuteActionSection from './sections/cover-execute-action-section';
+import UpdateSection from './sections/update-section';
 import { useCoverApi } from './use-cover-api';
 import sharedStyles from '../../shared/styles/demo-view.module.css';
 import styles from './cover-api-demo-view.module.css';
@@ -54,7 +54,7 @@ const RootErrorFallback: React.FC<FallbackProps> = ({ error }) => (
  * выполнение действий по Guid двумя способами (из таблицы и ручной ввод).
  *
  * Использует хук useCoverApi, секции рендерятся напрямую в две колонки:
- * левая — общие, правая — специфичные для Cover API.
+ * левая — общие, правая — специфичные для Cover API (onControlUpdate, getActionsMetadata, executeAction).
  */
 const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
   const cover = useCoverApi(initialContext, api);
@@ -81,15 +81,15 @@ const CoverApiDemo: React.FC<IProps> = ({ initialContext, api }) => {
                 settingsLoading={cover.settingsLoading}
                 onLoadSettings={cover.onLoadSettings}
               />
-              <UpdateSection
-                updateCount={cover.updateCount}
-                lastUpdateTime={cover.lastUpdateTime}
-              />
               <LocalStorageSection tenant={cover.context.tenant} />
               <UiDemoSection />
             </div>
             <div className={sharedStyles.column}>
               <h2 className={sharedStyles.groupTitle}>{t('demo.sections.coverGroup')}</h2>
+              <UpdateSection
+                updateCount={cover.updateCount}
+                lastUpdateTime={cover.lastUpdateTime}
+              />
               <ActionsMetadataSection
                 actions={cover.actions}
                 onExecute={cover.onMetadataAction}
