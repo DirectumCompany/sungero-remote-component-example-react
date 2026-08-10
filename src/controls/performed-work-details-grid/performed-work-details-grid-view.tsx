@@ -1,10 +1,17 @@
 import React from 'react';
+import DataGrid, {
+  Column,
+  RenderCellProps,
+  renderValue,
+  RowsChangeData,
+  textEditor
+} from 'react-data-grid';
 import { useTranslation } from 'react-i18next';
-import DataGrid, { textEditor, renderValue, RenderCellProps, Column } from 'react-data-grid';
+
 import 'react-data-grid/lib/styles.css';
 
 import { IPerformedWork, IPerformedWorkDetails } from './types';
-import './performed-work-details-grid-view.css';
+import styles from './performed-work-details-grid-view.module.css';
 
 interface IProps {
   entity: IPerformedWork;
@@ -21,94 +28,173 @@ interface IRowData {
 
 const CopyRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
   const handleClick = async () => {
-    const oldChild = row._entity!;
+    const oldChild = row._entity;
+    if (!oldChild) return;
 
-    // Добавляем новую дочернюю сущность в коллекцию.
+    const rootEntity = oldChild.RootEntity;
+    const isLocked =
+      rootEntity.LockInfo && rootEntity.LockInfo.IsLocked && !rootEntity.LockInfo.IsLockedByMe;
+    if (isLocked) return;
+
     const newChild = await oldChild.RootEntity.PerformedWorkDetails.addNew();
 
-    // Изменяем свойства дочерней сущности в коллекции.
     await newChild.changeProperty('Title', oldChild.Title);
     await newChild.changeProperty('Comment', oldChild.Comment ?? '');
     await newChild.changeProperty('Duration', oldChild.Duration);
-    await newChild.changeProperty('JobKind', oldChild.JobKind as any);
+    if (oldChild.JobKind != null) {
+      await newChild.changeProperty('JobKind', oldChild.JobKind);
+    }
   };
 
   const { t } = useTranslation();
-  return <button className='preformed-work-details-grid__row-button' onClick={handleClick}>{t('performedWorkDetailsGrid.buttons.copy')}</button>;
+  return (
+    <button type='button' className={styles.rowButton} onClick={handleClick}>
+      {t('performedWorkDetailsGrid.buttons.copy')}
+    </button>
+  );
 };
 
 const RemoveRowButton: React.FC<RenderCellProps<IRowData>> = ({ row }) => {
   const handleClick = () => {
-    // Удаляем дочернюю сущность из коллекции.
-    row._entity!.RootEntity.PerformedWorkDetails.remove(row._entity!);
+    const entity = row._entity;
+    if (!entity) return;
+
+    entity.RootEntity.PerformedWorkDetails.remove(entity);
   };
 
   const { t } = useTranslation();
-  return <button className='preformed-work-details-grid__row-button' onClick={handleClick}>{t('performedWorkDetailsGrid.buttons.remove')}</button>;
+  return (
+    <button type='button' className={styles.rowButton} onClick={handleClick}>
+      {t('performedWorkDetailsGrid.buttons.remove')}
+    </button>
+  );
 };
 
 const rowKeyGetter = (row: IRowData): number => {
   return row._entity?.Id ?? -1;
 };
 
-const handleRowsChange = (rows: Array<IRowData>, info: any) => {
-  const changedRow = rows[info.indexes[0]] as any;
-  let newValue = changedRow[info.column.key];
+const handleRowsChange = (rows: IRowData[], info: RowsChangeData<IRowData>) => {
+  const index = info.indexes[0];
+  if (index === undefined) return;
+  const changedRow = rows[index];
+  let newValue = changedRow[info.column.key as keyof IRowData] as string | number;
   if (info.column.key === 'Duration') {
-    newValue = parseInt(newValue, 10);
-    if (isNaN(newValue))
-      throw new Error('Incorrect value.');
+    newValue = parseInt(String(newValue), 10);
+    if (isNaN(newValue)) throw new Error('Incorrect value.');
   }
 
-  // Изменение свойства дочерней сущности.
-  changedRow._entity?.changeProperty(info.column.key, newValue);
+  if (!changedRow._entity) return;
+
+  const rootEntity = changedRow._entity.RootEntity;
+  const isLocked =
+    rootEntity.LockInfo && rootEntity.LockInfo.IsLocked && !rootEntity.LockInfo.IsLockedByMe;
+  if (isLocked) return;
+
+  changedRow._entity.changeProperty(info.column.key, newValue);
 };
 
-const sum = (arr: Array<number>): number => {
+const sum = (arr: number[]): number => {
   return arr.reduce((partialSum, a) => partialSum + a, 0);
-}
+};
 
 const PerformedWorkDetailsGridView: React.FC<IProps> = ({ entity }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const works = entity.PerformedWorkDetails;
   const durationSum = sum(works.map(w => w.Duration));
   const summaryRowId = t('performedWorkDetailsGrid.summary.total');
-  const [ summaryRows, setSummaryRows ] = React.useState<Array<IRowData>>([{ Id: summaryRowId, Duration: durationSum }]);
-  if (summaryRows[0].Duration !== durationSum) {
+  const [summaryRows, setSummaryRows] = React.useState<IRowData[]>([
+    { Id: summaryRowId, Duration: durationSum }
+  ]);
+  const firstSummaryRow = summaryRows[0];
+  if (firstSummaryRow && firstSummaryRow.Duration !== durationSum) {
     setSummaryRows([{ Id: summaryRowId, Duration: durationSum }]);
   }
 
   const handleAddEntryClick = React.useCallback(async () => {
-    // Добавляем новую дочернюю сущность в коллекцию.
     await works.addNew();
-  }, [ works ]);
+  }, [works]);
 
-  const columns: Array<Column<IRowData>> = React.useMemo(() => [
-    { key: 'Id', name: t('performedWorkDetailsGrid.columns.id'), sortable: true, width: 60, summaryCellClass: 'preformed-work-details-grid__summary-cell', renderSummaryCell: renderValue as any },
-    { key: 'Title', name: t('performedWorkDetailsGrid.columns.title'), sortable: true, summaryCellClass: 'preformed-work-details-grid__summary-cell', renderEditCell: textEditor },
-    { key: 'JobKind', name: t('performedWorkDetailsGrid.columns.jobKind'), sortable: true, summaryCellClass: 'preformed-work-details-grid__summary-cell' },
-    { key: 'Duration', name: t('performedWorkDetailsGrid.columns.duration'), sortable: true, summaryCellClass: 'preformed-work-details-grid__summary-cell', renderEditCell: textEditor, renderSummaryCell: renderValue as any },
-    { key: 'Comment', name: t('performedWorkDetailsGrid.columns.comment'), sortable: true, summaryCellClass: 'preformed-work-details-grid__summary-cell', renderEditCell: textEditor },
-    { key: 'CopyButton', name: '', summaryCellClass: 'preformed-work-details-grid__summary-cell', renderCell: CopyRowButton, width: 104 },
-    { key: 'RemoveButton', name: '', summaryCellClass: 'preformed-work-details-grid__summary-cell', renderCell: RemoveRowButton, width: 91 }
-  ], [ i18n.language ]);
+  const columns: Column<IRowData>[] = React.useMemo(
+    () => [
+      {
+        key: 'Id',
+        name: t('performedWorkDetailsGrid.columns.id'),
+        sortable: true,
+        width: 60,
+        summaryCellClass: styles.summaryCell,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        renderSummaryCell: renderValue as any
+      },
+      {
+        key: 'Title',
+        name: t('performedWorkDetailsGrid.columns.title'),
+        sortable: true,
+        summaryCellClass: styles.summaryCell,
+        renderEditCell: textEditor
+      },
+      {
+        key: 'JobKind',
+        name: t('performedWorkDetailsGrid.columns.jobKind'),
+        sortable: true,
+        summaryCellClass: styles.summaryCell
+      },
+      {
+        key: 'Duration',
+        name: t('performedWorkDetailsGrid.columns.duration'),
+        sortable: true,
+        summaryCellClass: styles.summaryCell,
+        renderEditCell: textEditor,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        renderSummaryCell: renderValue as any
+      },
+      {
+        key: 'Comment',
+        name: t('performedWorkDetailsGrid.columns.comment'),
+        sortable: true,
+        summaryCellClass: styles.summaryCell,
+        renderEditCell: textEditor
+      },
+      {
+        key: 'CopyButton',
+        name: '',
+        summaryCellClass: styles.summaryCell,
+        renderCell: CopyRowButton,
+        width: 104
+      },
+      {
+        key: 'RemoveButton',
+        name: '',
+        summaryCellClass: styles.summaryCell,
+        renderCell: RemoveRowButton,
+        width: 91
+      }
+    ],
+    [t]
+  );
 
-  const data: Array<IRowData> = React.useMemo(() => works.map(work => ({
-    _entity: work,
-    Id: work.Id,
-    Title: work.Title,
-    JobKind: work.JobKind?.DisplayValue,
-    Duration: work.Duration,
-    Comment: work.Comment
-  })), [ works ]);
+  const data: IRowData[] = React.useMemo(
+    () =>
+      works.map(work => ({
+        _entity: work,
+        Id: work.Id,
+        Title: work.Title,
+        JobKind: work.JobKind?.DisplayValue,
+        Duration: work.Duration,
+        Comment: work.Comment
+      })),
+    [works]
+  );
 
   return (
-    <div className='preformed-work-details-grid'>
-      <div className='preformed-work-details-grid__top-buttons'>
-        <button className='preformed-work-details-grid__add-new-button' onClick={handleAddEntryClick}>{t('performedWorkDetailsGrid.buttons.add')}</button>
+    <div className={styles.performedWorkDetailsGrid}>
+      <div className={styles.topButtons}>
+        <button type='button' className={styles.addNewButton} onClick={handleAddEntryClick}>
+          {t('performedWorkDetailsGrid.buttons.add')}
+        </button>
       </div>
       <DataGrid
-        className='preformed-work-details-grid__grid'
+        className={styles.grid}
         columns={columns}
         rows={data}
         rowKeyGetter={rowKeyGetter}

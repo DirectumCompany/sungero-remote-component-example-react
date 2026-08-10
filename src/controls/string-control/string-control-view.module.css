@@ -1,0 +1,32 @@
+.stringControl {
+  height: 55px;
+  display: flex;
+  flex-direction: column;
+  margin-left: 3px;
+}
+
+.label {
+  margin-bottom: 10px;
+  color: var(--theme_label-enabled-color);
+}
+
+.labelDisabled {
+  color: var(--theme_label-disabled-color);
+}
+
+.input {
+  border-radius: 3px;
+  border: 1px solid var(--theme_border-color-dark);
+  height: 30px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: transparent;
+  padding: 5px;
+  color: var(--theme_text-primary);
+}
+
+.input:focus {
+  border-color: var(--theme_focused-editor-border-color);
+  border-width: 2px;
+  outline: none;
+}

@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "lib": [
-      "es6",
-      "dom",
-      "es2016.array.include"
-    ],
+    "target": "es2018",
+    "lib": ["es2018", "dom"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -13,25 +9,21 @@
     "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
-    "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": ["node"]
   },
-  "exclude": [
-    "dist",
-    "locales",
-    "images",
-    "node_modules",
-    "etc"
-  ],
-  "include": [
-    "./src/**/*",
-  ],
-  "types": [
-    "node",
-    "webpack-env"
-  ]
+  "exclude": ["dist", "locales", "images", "node_modules", "etc"],
+  "include": ["src/**/*", "webpack.config.ts", "component.manifest.js"],
+  "ts-node": {
+    "compilerOptions": {
+      "module": "commonjs"
+    }
+  }
 }

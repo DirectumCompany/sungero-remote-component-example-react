@@ -1,0 +1,98 @@
+.performedWorkDetailsGrid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--theme_background);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.topButtons {
+  display: flex;
+}
+
+.addNewButton {
+  flex-grow: 1;
+  background: var(--theme_primary);
+  display: flex;
+  border-radius: 0;
+  border-width: 0;
+  margin: 0 0 5px 11px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  font-weight: var(--theme_font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  color: var(--theme_button-background-text);
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.rowButton {
+  flex-grow: 1;
+  align-self: center;
+  background: var(--theme_primary);
+  display: flex;
+  border-radius: 0;
+  border-width: 0;
+  padding: 0 10px;
+  box-sizing: border-box;
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  font-weight: var(--theme_font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  color: var(--theme_button-background-text);
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.addNewButton:hover,
+.rowButton:hover {
+  background-color: var(--theme_hovered-button-background);
+  border-color: var(--theme_button-border-color);
+}
+
+.grid {
+  background-color: transparent;
+  border: none;
+}
+
+.grid :global(.rdg-cell[role='columnheader']) {
+  background-color: var(--theme_hover);
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  font-weight: var(--theme_font-weight-regular);
+  color: var(--theme_text-secondary);
+  border: none;
+}
+
+.grid :global(.rdg-cell[role='columnheader']:hover) {
+  background-color: var(--theme_hover-dark);
+}
+
+.grid :global(.rdg-cell[role='gridcell']) {
+  display: flex;
+  border: none;
+  font-family: var(--theme_font-family);
+  font-size: var(--theme_font-size-m);
+  font-weight: var(--theme_font-weight-regular);
+  color: var(--theme_grid-row-text-color);
+}
+
+.grid :global(.rdg-cell[role='gridcell'][aria-selected='true']) {
+  outline: 2px solid var(--theme_border-color-secondary);
+}
+
+.grid :global(.rdg-row[role='row']) {
+  background-color: transparent;
+}
+
+.grid :global(.rdg-row[role='row']:hover) {
+  background-color: var(--theme_hovered-grid-row-background);
+}
+
+.summaryCell {
+  background-color: var(--theme_background);
+}

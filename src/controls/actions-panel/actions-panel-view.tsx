@@ -1,6 +1,6 @@
 import React from 'react';
 
-import './actions-panel-view.css';
+import styles from './actions-panel-view.module.css';
 
 export interface IButtonProps {
   name: string;
@@ -9,21 +9,19 @@ export interface IButtonProps {
 }
 
 interface IProps {
-  buttons: Array<IButtonProps>;
+  buttons: IButtonProps[];
 }
 
 const ButtonsPanel: React.FC<IProps> = ({ buttons }) => {
   const panelButtons = buttons.map(b => {
-    return <button
-      className='buttons-panel__button'
-      title={b.title}
-      onClick={b.onClick}
-    >
-      {b.name}
-    </button>;
+    return (
+      <button key={b.name} className={styles.button} title={b.title} onClick={b.onClick}>
+        {b.name}
+      </button>
+    );
   });
 
-  return <div className='buttons-panel'>{panelButtons}</div>;
+  return <div className={styles.buttonsPanel}>{panelButtons}</div>;
 };
-  
+
 export default ButtonsPanel;

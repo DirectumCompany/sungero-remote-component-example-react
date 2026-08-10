@@ -1,6 +1,5 @@
-import * as React from 'react'
-import { createRoot } from 'react-dom/client';
 import { ControlCleanupCallback, ILoaderArgs } from '@directum/sungero-remote-component-types';
+import { createRoot } from 'react-dom/client';
 
 import Gantt from '../controls/gantt/gantt';
 
